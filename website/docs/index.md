@@ -14,6 +14,7 @@ description: Query, provision and manage PagerDuty incidents, services, escalati
 custom_edit_url: null
 image: /img/stackql-pagerduty-provider-featured-image.png
 id: 'provider-intro'
+softwareApplication: true
 ---
 
 import CopyableCode from '@site/src/components/CopyableCode/CopyableCode';
