@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage pagerduty resources using SQL
+description: "Query, deploy and manage the webhook_subscriptions resource in the pagerduty webhooks service using SQL"
 custom_edit_url: null
 image: /img/stackql-pagerduty-provider-featured-image.png
 ---

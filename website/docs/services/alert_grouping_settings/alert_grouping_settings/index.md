@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage pagerduty resources using SQL
+description: "Query, deploy and manage the alert_grouping_settings resource in the pagerduty alert_grouping_settings service using SQL"
 custom_edit_url: null
 image: /img/stackql-pagerduty-provider-featured-image.png
 ---
