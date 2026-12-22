@@ -283,14 +283,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Get details about a Workflow Integration.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `workflow_integrations.read`&lt;br /&gt;</td>
+    <td>Get details about a Workflow Integration.<br /><br />Scoped OAuth requires: `workflow_integrations.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-cursor"><code>cursor</code></a>, <a href="#parameter-include_deprecated"><code>include_deprecated</code></a></td>
-    <td>List available Workflow Integrations.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `workflow_integrations.read`&lt;br /&gt;</td>
+    <td>List available Workflow Integrations.<br /><br />Scoped OAuth requires: `workflow_integrations.read`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -342,7 +342,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get details about a Workflow Integration.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `workflow_integrations.read`&lt;br /&gt;
+Get details about a Workflow Integration.<br /><br />Scoped OAuth requires: `workflow_integrations.read`<br />
 
 ```sql
 SELECT
@@ -372,7 +372,7 @@ WHERE id = '{{ id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List available Workflow Integrations.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `workflow_integrations.read`&lt;br /&gt;
+List available Workflow Integrations.<br /><br />Scoped OAuth requires: `workflow_integrations.read`<br />
 
 ```sql
 SELECT

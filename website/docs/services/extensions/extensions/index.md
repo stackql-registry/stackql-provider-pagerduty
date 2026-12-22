@@ -203,42 +203,42 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td><a href="#parameter-include[]"><code>include[]</code></a></td>
-    <td>Get details about an existing extension.&lt;br /&gt;&lt;br /&gt;Extensions are representations of Extension Schema objects that are attached to Services.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#extensions)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `extensions.read`&lt;br /&gt;</td>
+    <td>Get details about an existing extension.<br /><br />Extensions are representations of Extension Schema objects that are attached to Services.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#extensions)<br /><br />Scoped OAuth requires: `extensions.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a>, <a href="#parameter-total"><code>total</code></a>, <a href="#parameter-query"><code>query</code></a>, <a href="#parameter-extension_object_id"><code>extension_object_id</code></a>, <a href="#parameter-extension_schema_id"><code>extension_schema_id</code></a>, <a href="#parameter-include[]"><code>include[]</code></a></td>
-    <td>List existing extensions.&lt;br /&gt;&lt;br /&gt;Extensions are representations of Extension Schema objects that are attached to Services.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#extensions)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `extensions.read`&lt;br /&gt;</td>
+    <td>List existing extensions.<br /><br />Extensions are representations of Extension Schema objects that are attached to Services.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#extensions)<br /><br />Scoped OAuth requires: `extensions.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-extension"><code>extension</code></a></td>
     <td></td>
-    <td>Create a new Extension.&lt;br /&gt;&lt;br /&gt;Extensions are representations of Extension Schema objects that are attached to Services.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#extensions)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `extensions.write`&lt;br /&gt;</td>
+    <td>Create a new Extension.<br /><br />Extensions are representations of Extension Schema objects that are attached to Services.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#extensions)<br /><br />Scoped OAuth requires: `extensions.write`<br /></td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-extension"><code>extension</code></a></td>
     <td></td>
-    <td>Update an existing extension.&lt;br /&gt;&lt;br /&gt;Extensions are representations of Extension Schema objects that are attached to Services.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#extensions)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `extensions.write`&lt;br /&gt;</td>
+    <td>Update an existing extension.<br /><br />Extensions are representations of Extension Schema objects that are attached to Services.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#extensions)<br /><br />Scoped OAuth requires: `extensions.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Delete an existing extension.&lt;br /&gt;&lt;br /&gt;Once the extension is deleted, it will not be accessible from the web UI and new incidents won't be able to be created for this extension.&lt;br /&gt;&lt;br /&gt;Extensions are representations of Extension Schema objects that are attached to Services.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#extensions)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `extensions.write`&lt;br /&gt;</td>
+    <td>Delete an existing extension.<br /><br />Once the extension is deleted, it will not be accessible from the web UI and new incidents won't be able to be created for this extension.<br /><br />Extensions are representations of Extension Schema objects that are attached to Services.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#extensions)<br /><br />Scoped OAuth requires: `extensions.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#enable"><CopyableCode code="enable" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Enable an extension that is temporarily disabled. (This API does not require a request body.)&lt;br /&gt;&lt;br /&gt;Extensions are representations of Extension Schema objects that are attached to Services.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#extensions)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `extensions.write`&lt;br /&gt;</td>
+    <td>Enable an extension that is temporarily disabled. (This API does not require a request body.)<br /><br />Extensions are representations of Extension Schema objects that are attached to Services.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#extensions)<br /><br />Scoped OAuth requires: `extensions.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -310,7 +310,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get details about an existing extension.&lt;br /&gt;&lt;br /&gt;Extensions are representations of Extension Schema objects that are attached to Services.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#extensions)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `extensions.read`&lt;br /&gt;
+Get details about an existing extension.<br /><br />Extensions are representations of Extension Schema objects that are attached to Services.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#extensions)<br /><br />Scoped OAuth requires: `extensions.read`<br />
 
 ```sql
 SELECT
@@ -333,7 +333,7 @@ AND include[] = '{{ include[] }}'
 </TabItem>
 <TabItem value="list">
 
-List existing extensions.&lt;br /&gt;&lt;br /&gt;Extensions are representations of Extension Schema objects that are attached to Services.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#extensions)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `extensions.read`&lt;br /&gt;
+List existing extensions.<br /><br />Extensions are representations of Extension Schema objects that are attached to Services.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#extensions)<br /><br />Scoped OAuth requires: `extensions.read`<br />
 
 ```sql
 SELECT
@@ -373,7 +373,7 @@ AND include[] = '{{ include[] }}'
 >
 <TabItem value="create">
 
-Create a new Extension.&lt;br /&gt;&lt;br /&gt;Extensions are representations of Extension Schema objects that are attached to Services.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#extensions)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `extensions.write`&lt;br /&gt;
+Create a new Extension.<br /><br />Extensions are representations of Extension Schema objects that are attached to Services.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#extensions)<br /><br />Scoped OAuth requires: `extensions.write`<br />
 
 ```sql
 INSERT INTO pagerduty.extensions.extensions (
@@ -420,20 +420,20 @@ extension
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
-Update an existing extension.&lt;br /&gt;&lt;br /&gt;Extensions are representations of Extension Schema objects that are attached to Services.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#extensions)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `extensions.write`&lt;br /&gt;
+Update an existing extension.<br /><br />Extensions are representations of Extension Schema objects that are attached to Services.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#extensions)<br /><br />Scoped OAuth requires: `extensions.write`<br />
 
 ```sql
-UPDATE pagerduty.extensions.extensions
+REPLACE pagerduty.extensions.extensions
 SET 
 extension = '{{ extension }}'
 WHERE 
@@ -456,7 +456,7 @@ extension;
 >
 <TabItem value="delete">
 
-Delete an existing extension.&lt;br /&gt;&lt;br /&gt;Once the extension is deleted, it will not be accessible from the web UI and new incidents won't be able to be created for this extension.&lt;br /&gt;&lt;br /&gt;Extensions are representations of Extension Schema objects that are attached to Services.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#extensions)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `extensions.write`&lt;br /&gt;
+Delete an existing extension.<br /><br />Once the extension is deleted, it will not be accessible from the web UI and new incidents won't be able to be created for this extension.<br /><br />Extensions are representations of Extension Schema objects that are attached to Services.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#extensions)<br /><br />Scoped OAuth requires: `extensions.write`<br />
 
 ```sql
 DELETE FROM pagerduty.extensions.extensions
@@ -477,7 +477,7 @@ WHERE id = '{{ id }}' --required
 >
 <TabItem value="enable">
 
-Enable an extension that is temporarily disabled. (This API does not require a request body.)&lt;br /&gt;&lt;br /&gt;Extensions are representations of Extension Schema objects that are attached to Services.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#extensions)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `extensions.write`&lt;br /&gt;
+Enable an extension that is temporarily disabled. (This API does not require a request body.)<br /><br />Extensions are representations of Extension Schema objects that are attached to Services.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#extensions)<br /><br />Scoped OAuth requires: `extensions.write`<br />
 
 ```sql
 EXEC pagerduty.extensions.extensions.enable 

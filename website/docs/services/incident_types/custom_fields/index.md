@@ -243,35 +243,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-type_id_or_name"><code>type_id_or_name</code></a>, <a href="#parameter-field_id"><code>field_id</code></a></td>
     <td><a href="#parameter-include[]"><code>include[]</code></a></td>
-    <td>Get a custom field for an incident type.&lt;br /&gt;&lt;br /&gt;Custom Fields (CF) are a feature which will allow customers to extend Incidents with their own custom data,&lt;br /&gt;to provide additional context and support features such as customized filtering, search and analytics.&lt;br /&gt;Custom Fields can be applied to different incident types.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.read`&lt;br /&gt;</td>
+    <td>Get a custom field for an incident type.<br /><br />Custom Fields (CF) are a feature which will allow customers to extend Incidents with their own custom data,<br />to provide additional context and support features such as customized filtering, search and analytics.<br />Custom Fields can be applied to different incident types.<br /><br />Scoped OAuth requires: `custom_fields.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-type_id_or_name"><code>type_id_or_name</code></a></td>
     <td><a href="#parameter-include[]"><code>include[]</code></a></td>
-    <td>List the custom fields for an incident type.&lt;br /&gt;&lt;br /&gt;Custom Fields (CF) are a feature which will allow customers to extend Incidents with their own custom data,&lt;br /&gt;to provide additional context and support features such as customized filtering, search and analytics.&lt;br /&gt;Custom Fields can be applied to different incident types.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.read`&lt;br /&gt;</td>
+    <td>List the custom fields for an incident type.<br /><br />Custom Fields (CF) are a feature which will allow customers to extend Incidents with their own custom data,<br />to provide additional context and support features such as customized filtering, search and analytics.<br />Custom Fields can be applied to different incident types.<br /><br />Scoped OAuth requires: `custom_fields.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-type_id_or_name"><code>type_id_or_name</code></a>, <a href="#parameter-field"><code>field</code></a></td>
     <td></td>
-    <td>Create a Custom Field for an Incident Type&lt;br /&gt;&lt;br /&gt;Custom Fields (CF) are a feature which will allow customers to extend Incidents with their own custom data,&lt;br /&gt;to provide additional context and support features such as customized filtering, search and analytics.&lt;br /&gt;Custom Fields can be applied to different incident types.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.write`&lt;br /&gt;</td>
+    <td>Create a Custom Field for an Incident Type<br /><br />Custom Fields (CF) are a feature which will allow customers to extend Incidents with their own custom data,<br />to provide additional context and support features such as customized filtering, search and analytics.<br />Custom Fields can be applied to different incident types.<br /><br />Scoped OAuth requires: `custom_fields.write`<br /></td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-type_id_or_name"><code>type_id_or_name</code></a>, <a href="#parameter-field_id"><code>field_id</code></a>, <a href="#parameter-field"><code>field</code></a></td>
     <td></td>
-    <td>Update a custom field for an incident type. Field Options can also be updated within the same call.&lt;br /&gt;&lt;br /&gt;Custom Fields (CF) are a feature which will allow customers to extend Incidents with their own custom data,&lt;br /&gt;to provide additional context and support features such as customized filtering, search and analytics.&lt;br /&gt;Custom Fields can be applied to different incident types.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.write`&lt;br /&gt;</td>
+    <td>Update a custom field for an incident type. Field Options can also be updated within the same call.<br /><br />Custom Fields (CF) are a feature which will allow customers to extend Incidents with their own custom data,<br />to provide additional context and support features such as customized filtering, search and analytics.<br />Custom Fields can be applied to different incident types.<br /><br />Scoped OAuth requires: `custom_fields.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-type_id_or_name"><code>type_id_or_name</code></a>, <a href="#parameter-field_id"><code>field_id</code></a></td>
     <td></td>
-    <td>Delete a custom field for an incident type.&lt;br /&gt;&lt;br /&gt;Custom Fields (CF) are a feature which will allow customers to extend Incidents with their own custom data,&lt;br /&gt;to provide additional context and support features such as customized filtering, search and analytics.&lt;br /&gt;Custom Fields can be applied to different incident types.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.write`&lt;br /&gt;</td>
+    <td>Delete a custom field for an incident type.<br /><br />Custom Fields (CF) are a feature which will allow customers to extend Incidents with their own custom data,<br />to provide additional context and support features such as customized filtering, search and analytics.<br />Custom Fields can be applied to different incident types.<br /><br />Scoped OAuth requires: `custom_fields.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -318,7 +318,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a custom field for an incident type.&lt;br /&gt;&lt;br /&gt;Custom Fields (CF) are a feature which will allow customers to extend Incidents with their own custom data,&lt;br /&gt;to provide additional context and support features such as customized filtering, search and analytics.&lt;br /&gt;Custom Fields can be applied to different incident types.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.read`&lt;br /&gt;
+Get a custom field for an incident type.<br /><br />Custom Fields (CF) are a feature which will allow customers to extend Incidents with their own custom data,<br />to provide additional context and support features such as customized filtering, search and analytics.<br />Custom Fields can be applied to different incident types.<br /><br />Scoped OAuth requires: `custom_fields.read`<br />
 
 ```sql
 SELECT
@@ -346,7 +346,7 @@ AND include[] = '{{ include[] }}'
 </TabItem>
 <TabItem value="list">
 
-List the custom fields for an incident type.&lt;br /&gt;&lt;br /&gt;Custom Fields (CF) are a feature which will allow customers to extend Incidents with their own custom data,&lt;br /&gt;to provide additional context and support features such as customized filtering, search and analytics.&lt;br /&gt;Custom Fields can be applied to different incident types.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.read`&lt;br /&gt;
+List the custom fields for an incident type.<br /><br />Custom Fields (CF) are a feature which will allow customers to extend Incidents with their own custom data,<br />to provide additional context and support features such as customized filtering, search and analytics.<br />Custom Fields can be applied to different incident types.<br /><br />Scoped OAuth requires: `custom_fields.read`<br />
 
 ```sql
 SELECT
@@ -385,7 +385,7 @@ AND include[] = '{{ include[] }}'
 >
 <TabItem value="create">
 
-Create a Custom Field for an Incident Type&lt;br /&gt;&lt;br /&gt;Custom Fields (CF) are a feature which will allow customers to extend Incidents with their own custom data,&lt;br /&gt;to provide additional context and support features such as customized filtering, search and analytics.&lt;br /&gt;Custom Fields can be applied to different incident types.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.write`&lt;br /&gt;
+Create a Custom Field for an Incident Type<br /><br />Custom Fields (CF) are a feature which will allow customers to extend Incidents with their own custom data,<br />to provide additional context and support features such as customized filtering, search and analytics.<br />Custom Fields can be applied to different incident types.<br /><br />Scoped OAuth requires: `custom_fields.write`<br />
 
 ```sql
 INSERT INTO pagerduty.incident_types.custom_fields (
@@ -433,20 +433,20 @@ field
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
-Update a custom field for an incident type. Field Options can also be updated within the same call.&lt;br /&gt;&lt;br /&gt;Custom Fields (CF) are a feature which will allow customers to extend Incidents with their own custom data,&lt;br /&gt;to provide additional context and support features such as customized filtering, search and analytics.&lt;br /&gt;Custom Fields can be applied to different incident types.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.write`&lt;br /&gt;
+Update a custom field for an incident type. Field Options can also be updated within the same call.<br /><br />Custom Fields (CF) are a feature which will allow customers to extend Incidents with their own custom data,<br />to provide additional context and support features such as customized filtering, search and analytics.<br />Custom Fields can be applied to different incident types.<br /><br />Scoped OAuth requires: `custom_fields.write`<br />
 
 ```sql
-UPDATE pagerduty.incident_types.custom_fields
+REPLACE pagerduty.incident_types.custom_fields
 SET 
 field = '{{ field }}'
 WHERE 
@@ -470,7 +470,7 @@ field;
 >
 <TabItem value="delete">
 
-Delete a custom field for an incident type.&lt;br /&gt;&lt;br /&gt;Custom Fields (CF) are a feature which will allow customers to extend Incidents with their own custom data,&lt;br /&gt;to provide additional context and support features such as customized filtering, search and analytics.&lt;br /&gt;Custom Fields can be applied to different incident types.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.write`&lt;br /&gt;
+Delete a custom field for an incident type.<br /><br />Custom Fields (CF) are a feature which will allow customers to extend Incidents with their own custom data,<br />to provide additional context and support features such as customized filtering, search and analytics.<br />Custom Fields can be applied to different incident types.<br /><br />Scoped OAuth requires: `custom_fields.write`<br />
 
 ```sql
 DELETE FROM pagerduty.incident_types.custom_fields

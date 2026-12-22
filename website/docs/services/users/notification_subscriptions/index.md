@@ -84,21 +84,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Retrieve a list of Notification Subscriptions the given User has.&lt;br /&gt;&lt;br /&gt;&lt;!-- theme: warning --&gt;&lt;br /&gt;&gt; Users must be added through `POST /users/&#123;id&#125;/notification_subscriptions` to be returned from this endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `subscribers.read`&lt;br /&gt;</td>
+    <td>Retrieve a list of Notification Subscriptions the given User has.<br /><br />&lt;!-- theme: warning --&gt;<br />&gt; Users must be added through `POST /users/&#123;id&#125;/notification_subscriptions` to be returned from this endpoint.<br /><br />Scoped OAuth requires: `subscribers.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-subscribables"><code>subscribables</code></a></td>
     <td></td>
-    <td>Create new Notification Subscriptions for the given User.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `subscribers.write`&lt;br /&gt;</td>
+    <td>Create new Notification Subscriptions for the given User.<br /><br />Scoped OAuth requires: `subscribers.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#unsubscribe"><CopyableCode code="unsubscribe" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-subscribables"><code>subscribables</code></a></td>
     <td></td>
-    <td>Unsubscribe the given User from Notifications on the matching Subscribable entities.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `subscribers.write`&lt;br /&gt;</td>
+    <td>Unsubscribe the given User from Notifications on the matching Subscribable entities.<br /><br />Scoped OAuth requires: `subscribers.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -134,7 +134,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Retrieve a list of Notification Subscriptions the given User has.&lt;br /&gt;&lt;br /&gt;&lt;!-- theme: warning --&gt;&lt;br /&gt;&gt; Users must be added through `POST /users/&#123;id&#125;/notification_subscriptions` to be returned from this endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `subscribers.read`&lt;br /&gt;
+Retrieve a list of Notification Subscriptions the given User has.<br /><br />&lt;!-- theme: warning --&gt;<br />&gt; Users must be added through `POST /users/&#123;id&#125;/notification_subscriptions` to be returned from this endpoint.<br /><br />Scoped OAuth requires: `subscribers.read`<br />
 
 ```sql
 SELECT
@@ -159,7 +159,7 @@ WHERE id = '{{ id }}' -- required
 >
 <TabItem value="create">
 
-Create new Notification Subscriptions for the given User.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `subscribers.write`&lt;br /&gt;
+Create new Notification Subscriptions for the given User.<br /><br />Scoped OAuth requires: `subscribers.write`<br />
 
 ```sql
 INSERT INTO pagerduty.users.notification_subscriptions (
@@ -202,7 +202,7 @@ subscriptions
 >
 <TabItem value="unsubscribe">
 
-Unsubscribe the given User from Notifications on the matching Subscribable entities.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `subscribers.write`&lt;br /&gt;
+Unsubscribe the given User from Notifications on the matching Subscribable entities.<br /><br />Scoped OAuth requires: `subscribers.write`<br />
 
 ```sql
 EXEC pagerduty.users.notification_subscriptions.unsubscribe 

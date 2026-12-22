@@ -121,7 +121,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-cursor"><code>cursor</code></a>, <a href="#parameter-since"><code>since</code></a>, <a href="#parameter-until"><code>until</code></a></td>
-    <td>The response will include audit records with changes that are made to the given IP allow list.&lt;br /&gt;&lt;br /&gt;The returned records are sorted by the `execution_time` from newest to oldest.&lt;br /&gt;&lt;br /&gt;See &#91;`Cursor-based pagination`&#93;(https:​//developer.pagerduty.com/docs/rest-api-v2/pagination/) for instructions on how to paginate through the result set.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;Audit API Document&#93;(https:​//developer.pagerduty.com/docs/rest-api-v2/audit-records-api/).&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `audit_records.read`&lt;br /&gt;</td>
+    <td>The response will include audit records with changes that are made to the given IP allow list.<br /><br />The returned records are sorted by the `execution_time` from newest to oldest.<br /><br />See &#91;`Cursor-based pagination`&#93;(https:​//developer.pagerduty.com/docs/rest-api-v2/pagination/) for instructions on how to paginate through the result set.<br /><br />For more information see the &#91;Audit API Document&#93;(https:​//developer.pagerduty.com/docs/rest-api-v2/audit-records-api/).<br /><br />Scoped OAuth requires: `audit_records.read`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -177,7 +177,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-The response will include audit records with changes that are made to the given IP allow list.&lt;br /&gt;&lt;br /&gt;The returned records are sorted by the `execution_time` from newest to oldest.&lt;br /&gt;&lt;br /&gt;See &#91;`Cursor-based pagination`&#93;(https:​//developer.pagerduty.com/docs/rest-api-v2/pagination/) for instructions on how to paginate through the result set.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;Audit API Document&#93;(https:​//developer.pagerduty.com/docs/rest-api-v2/audit-records-api/).&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `audit_records.read`&lt;br /&gt;
+The response will include audit records with changes that are made to the given IP allow list.<br /><br />The returned records are sorted by the `execution_time` from newest to oldest.<br /><br />See &#91;`Cursor-based pagination`&#93;(https:​//developer.pagerduty.com/docs/rest-api-v2/pagination/) for instructions on how to paginate through the result set.<br /><br />For more information see the &#91;Audit API Document&#93;(https:​//developer.pagerduty.com/docs/rest-api-v2/audit-records-api/).<br /><br />Scoped OAuth requires: `audit_records.read`<br />
 
 ```sql
 SELECT

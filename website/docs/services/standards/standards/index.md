@@ -114,14 +114,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-active"><code>active</code></a>, <a href="#parameter-resource_type"><code>resource_type</code></a></td>
-    <td>Get all standards of an account.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `standards.read`&lt;br /&gt;</td>
+    <td>Get all standards of an account.<br /><br />Scoped OAuth requires: `standards.read`<br /></td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Updates a standard&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `standards.write`&lt;br /&gt;</td>
+    <td>Updates a standard<br /><br />Scoped OAuth requires: `standards.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -167,7 +167,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Get all standards of an account.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `standards.read`&lt;br /&gt;
+Get all standards of an account.<br /><br />Scoped OAuth requires: `standards.read`<br />
 
 ```sql
 SELECT
@@ -188,20 +188,20 @@ AND resource_type = '{{ resource_type }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
-Updates a standard&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `standards.write`&lt;br /&gt;
+Updates a standard<br /><br />Scoped OAuth requires: `standards.write`<br />
 
 ```sql
-UPDATE pagerduty.standards.standards
+REPLACE pagerduty.standards.standards
 SET 
 active = {{ active }},
 values = '{{ values }}',

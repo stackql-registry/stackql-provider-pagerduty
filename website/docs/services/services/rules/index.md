@@ -173,42 +173,42 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-rule_id"><code>rule_id</code></a></td>
     <td></td>
-    <td>Get an Event Rule from a Service.&lt;br /&gt;&lt;!-- theme: warning --&gt;&lt;br /&gt;&gt; ### End-of-life&lt;br /&gt;&gt; Rulesets and Event Rules will end-of-life soon. We highly recommend that you &#91;migrate to Event Orchestration&#93;(https:​//support.pagerduty.com/docs/migrate-to-event-orchestration) as soon as possible so you can take advantage of the new functionality, such as improved UI, rule creation, APIs and Terraform support, advanced conditions, and rule nesting.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.read`&lt;br /&gt;</td>
+    <td>Get an Event Rule from a Service.<br />&lt;!-- theme: warning --&gt;<br />&gt; ### End-of-life<br />&gt; Rulesets and Event Rules will end-of-life soon. We highly recommend that you &#91;migrate to Event Orchestration&#93;(https:​//support.pagerduty.com/docs/migrate-to-event-orchestration) as soon as possible so you can take advantage of the new functionality, such as improved UI, rule creation, APIs and Terraform support, advanced conditions, and rule nesting.<br /><br />Scoped OAuth requires: `services.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a>, <a href="#parameter-total"><code>total</code></a>, <a href="#parameter-include[]"><code>include[]</code></a></td>
-    <td>List Event Rules on a Service.&lt;br /&gt;&lt;!-- theme: warning --&gt;&lt;br /&gt;&gt; ### End-of-life&lt;br /&gt;&gt; Rulesets and Event Rules will end-of-life soon. We highly recommend that you &#91;migrate to Event Orchestration&#93;(https:​//support.pagerduty.com/docs/migrate-to-event-orchestration) as soon as possible so you can take advantage of the new functionality, such as improved UI, rule creation, APIs and Terraform support, advanced conditions, and rule nesting.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.read`&lt;br /&gt;</td>
+    <td>List Event Rules on a Service.<br />&lt;!-- theme: warning --&gt;<br />&gt; ### End-of-life<br />&gt; Rulesets and Event Rules will end-of-life soon. We highly recommend that you &#91;migrate to Event Orchestration&#93;(https:​//support.pagerduty.com/docs/migrate-to-event-orchestration) as soon as possible so you can take advantage of the new functionality, such as improved UI, rule creation, APIs and Terraform support, advanced conditions, and rule nesting.<br /><br />Scoped OAuth requires: `services.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-rule"><code>rule</code></a></td>
     <td></td>
-    <td>Create a new Event Rule on a Service.&lt;br /&gt;&lt;!-- theme: warning --&gt;&lt;br /&gt;&gt; ### End-of-life&lt;br /&gt;&gt; Rulesets and Event Rules will end-of-life soon. We highly recommend that you &#91;migrate to Event Orchestration&#93;(https:​//support.pagerduty.com/docs/migrate-to-event-orchestration) as soon as possible so you can take advantage of the new functionality, such as improved UI, rule creation, APIs and Terraform support, advanced conditions, and rule nesting.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;</td>
+    <td>Create a new Event Rule on a Service.<br />&lt;!-- theme: warning --&gt;<br />&gt; ### End-of-life<br />&gt; Rulesets and Event Rules will end-of-life soon. We highly recommend that you &#91;migrate to Event Orchestration&#93;(https:​//support.pagerduty.com/docs/migrate-to-event-orchestration) as soon as possible so you can take advantage of the new functionality, such as improved UI, rule creation, APIs and Terraform support, advanced conditions, and rule nesting.<br /><br />Scoped OAuth requires: `services.write`<br /></td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-rule_id"><code>rule_id</code></a>, <a href="#parameter-rule_id"><code>rule_id</code></a></td>
     <td></td>
-    <td>Update an Event Rule on a Service. Note that the endpoint supports partial updates, so any number of the writable fields can be provided.&lt;br /&gt;&lt;!-- theme: warning --&gt;&lt;br /&gt;&gt; ### End-of-life&lt;br /&gt;&gt; Rulesets and Event Rules will end-of-life soon. We highly recommend that you &#91;migrate to Event Orchestration&#93;(https:​//support.pagerduty.com/docs/migrate-to-event-orchestration) as soon as possible so you can take advantage of the new functionality, such as improved UI, rule creation, APIs and Terraform support, advanced conditions, and rule nesting.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;</td>
+    <td>Update an Event Rule on a Service. Note that the endpoint supports partial updates, so any number of the writable fields can be provided.<br />&lt;!-- theme: warning --&gt;<br />&gt; ### End-of-life<br />&gt; Rulesets and Event Rules will end-of-life soon. We highly recommend that you &#91;migrate to Event Orchestration&#93;(https:​//support.pagerduty.com/docs/migrate-to-event-orchestration) as soon as possible so you can take advantage of the new functionality, such as improved UI, rule creation, APIs and Terraform support, advanced conditions, and rule nesting.<br /><br />Scoped OAuth requires: `services.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-rule_id"><code>rule_id</code></a></td>
     <td></td>
-    <td>Delete an Event Rule from a Service.&lt;br /&gt;&lt;!-- theme: warning --&gt;&lt;br /&gt;&gt; ### End-of-life&lt;br /&gt;&gt; Rulesets and Event Rules will end-of-life soon. We highly recommend that you &#91;migrate to Event Orchestration&#93;(https:​//support.pagerduty.com/docs/migrate-to-event-orchestration) as soon as possible so you can take advantage of the new functionality, such as improved UI, rule creation, APIs and Terraform support, advanced conditions, and rule nesting.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;</td>
+    <td>Delete an Event Rule from a Service.<br />&lt;!-- theme: warning --&gt;<br />&gt; ### End-of-life<br />&gt; Rulesets and Event Rules will end-of-life soon. We highly recommend that you &#91;migrate to Event Orchestration&#93;(https:​//support.pagerduty.com/docs/migrate-to-event-orchestration) as soon as possible so you can take advantage of the new functionality, such as improved UI, rule creation, APIs and Terraform support, advanced conditions, and rule nesting.<br /><br />Scoped OAuth requires: `services.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#convert"><CopyableCode code="convert" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Convert this Service's Event Rules into functionally equivalent Event Orchestration Rules.&lt;br /&gt;&lt;br /&gt;Sending a request to this API endpoint has several effects:&lt;br /&gt;&lt;br /&gt;1. Automatically creates Event Orchestration Rules for this Service that will behave identically as this Service's currently configured Event Rules.&lt;br /&gt;2. Makes all existing Event Rules for this Service read-only. All future updates need to be made via the newly created Event Orchestration rules.&lt;br /&gt;&lt;br /&gt;Sending a request to this API endpoint will **not** change how future events will be processed. If past events for this Service have been evaluated via Event Rules then new events sent to this Service will also continue to be evaluated via the (now read-only) Event Rules. To change this Service so that new events start being evaluated via the newly created Event Orchestration Rules use the &#91;Update the Service Orchestration active status for a Service API&#93;(https:​//developer.pagerduty.com/api-reference/855659be83d9e-update-the-service-orchestration-active-status-for-a-service).&lt;br /&gt;&lt;br /&gt;&gt; ### End-of-life&lt;br /&gt;&gt; Event Rules will end-of-life soon. We highly recommend that you use this API to &#91;migrate to Event Orchestration&#93;(https:​//support.pagerduty.com/docs/migrate-to-event-orchestration) as soon as possible so you can take advantage of the new functionality, such as improved UI, rule creation, APIs and Terraform support, advanced conditions, and rule nesting.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;</td>
+    <td>Convert this Service's Event Rules into functionally equivalent Event Orchestration Rules.<br /><br />Sending a request to this API endpoint has several effects:<br /><br />1. Automatically creates Event Orchestration Rules for this Service that will behave identically as this Service's currently configured Event Rules.<br />2. Makes all existing Event Rules for this Service read-only. All future updates need to be made via the newly created Event Orchestration rules.<br /><br />Sending a request to this API endpoint will **not** change how future events will be processed. If past events for this Service have been evaluated via Event Rules then new events sent to this Service will also continue to be evaluated via the (now read-only) Event Rules. To change this Service so that new events start being evaluated via the newly created Event Orchestration Rules use the &#91;Update the Service Orchestration active status for a Service API&#93;(https:​//developer.pagerduty.com/api-reference/855659be83d9e-update-the-service-orchestration-active-status-for-a-service).<br /><br />&gt; ### End-of-life<br />&gt; Event Rules will end-of-life soon. We highly recommend that you use this API to &#91;migrate to Event Orchestration&#93;(https:​//support.pagerduty.com/docs/migrate-to-event-orchestration) as soon as possible so you can take advantage of the new functionality, such as improved UI, rule creation, APIs and Terraform support, advanced conditions, and rule nesting.<br /><br />Scoped OAuth requires: `services.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -270,7 +270,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get an Event Rule from a Service.&lt;br /&gt;&lt;!-- theme: warning --&gt;&lt;br /&gt;&gt; ### End-of-life&lt;br /&gt;&gt; Rulesets and Event Rules will end-of-life soon. We highly recommend that you &#91;migrate to Event Orchestration&#93;(https:​//support.pagerduty.com/docs/migrate-to-event-orchestration) as soon as possible so you can take advantage of the new functionality, such as improved UI, rule creation, APIs and Terraform support, advanced conditions, and rule nesting.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.read`&lt;br /&gt;
+Get an Event Rule from a Service.<br />&lt;!-- theme: warning --&gt;<br />&gt; ### End-of-life<br />&gt; Rulesets and Event Rules will end-of-life soon. We highly recommend that you &#91;migrate to Event Orchestration&#93;(https:​//support.pagerduty.com/docs/migrate-to-event-orchestration) as soon as possible so you can take advantage of the new functionality, such as improved UI, rule creation, APIs and Terraform support, advanced conditions, and rule nesting.<br /><br />Scoped OAuth requires: `services.read`<br />
 
 ```sql
 SELECT
@@ -290,7 +290,7 @@ AND rule_id = '{{ rule_id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List Event Rules on a Service.&lt;br /&gt;&lt;!-- theme: warning --&gt;&lt;br /&gt;&gt; ### End-of-life&lt;br /&gt;&gt; Rulesets and Event Rules will end-of-life soon. We highly recommend that you &#91;migrate to Event Orchestration&#93;(https:​//support.pagerduty.com/docs/migrate-to-event-orchestration) as soon as possible so you can take advantage of the new functionality, such as improved UI, rule creation, APIs and Terraform support, advanced conditions, and rule nesting.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.read`&lt;br /&gt;
+List Event Rules on a Service.<br />&lt;!-- theme: warning --&gt;<br />&gt; ### End-of-life<br />&gt; Rulesets and Event Rules will end-of-life soon. We highly recommend that you &#91;migrate to Event Orchestration&#93;(https:​//support.pagerduty.com/docs/migrate-to-event-orchestration) as soon as possible so you can take advantage of the new functionality, such as improved UI, rule creation, APIs and Terraform support, advanced conditions, and rule nesting.<br /><br />Scoped OAuth requires: `services.read`<br />
 
 ```sql
 SELECT
@@ -325,7 +325,7 @@ AND include[] = '{{ include[] }}'
 >
 <TabItem value="create">
 
-Create a new Event Rule on a Service.&lt;br /&gt;&lt;!-- theme: warning --&gt;&lt;br /&gt;&gt; ### End-of-life&lt;br /&gt;&gt; Rulesets and Event Rules will end-of-life soon. We highly recommend that you &#91;migrate to Event Orchestration&#93;(https:​//support.pagerduty.com/docs/migrate-to-event-orchestration) as soon as possible so you can take advantage of the new functionality, such as improved UI, rule creation, APIs and Terraform support, advanced conditions, and rule nesting.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;
+Create a new Event Rule on a Service.<br />&lt;!-- theme: warning --&gt;<br />&gt; ### End-of-life<br />&gt; Rulesets and Event Rules will end-of-life soon. We highly recommend that you &#91;migrate to Event Orchestration&#93;(https:​//support.pagerduty.com/docs/migrate-to-event-orchestration) as soon as possible so you can take advantage of the new functionality, such as improved UI, rule creation, APIs and Terraform support, advanced conditions, and rule nesting.<br /><br />Scoped OAuth requires: `services.write`<br />
 
 ```sql
 INSERT INTO pagerduty.services.rules (
@@ -401,20 +401,20 @@ rule
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
-Update an Event Rule on a Service. Note that the endpoint supports partial updates, so any number of the writable fields can be provided.&lt;br /&gt;&lt;!-- theme: warning --&gt;&lt;br /&gt;&gt; ### End-of-life&lt;br /&gt;&gt; Rulesets and Event Rules will end-of-life soon. We highly recommend that you &#91;migrate to Event Orchestration&#93;(https:​//support.pagerduty.com/docs/migrate-to-event-orchestration) as soon as possible so you can take advantage of the new functionality, such as improved UI, rule creation, APIs and Terraform support, advanced conditions, and rule nesting.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;
+Update an Event Rule on a Service. Note that the endpoint supports partial updates, so any number of the writable fields can be provided.<br />&lt;!-- theme: warning --&gt;<br />&gt; ### End-of-life<br />&gt; Rulesets and Event Rules will end-of-life soon. We highly recommend that you &#91;migrate to Event Orchestration&#93;(https:​//support.pagerduty.com/docs/migrate-to-event-orchestration) as soon as possible so you can take advantage of the new functionality, such as improved UI, rule creation, APIs and Terraform support, advanced conditions, and rule nesting.<br /><br />Scoped OAuth requires: `services.write`<br />
 
 ```sql
-UPDATE pagerduty.services.rules
+REPLACE pagerduty.services.rules
 SET 
 rule = '{{ rule }}',
 rule_id = '{{ rule_id }}'
@@ -439,7 +439,7 @@ rule;
 >
 <TabItem value="delete">
 
-Delete an Event Rule from a Service.&lt;br /&gt;&lt;!-- theme: warning --&gt;&lt;br /&gt;&gt; ### End-of-life&lt;br /&gt;&gt; Rulesets and Event Rules will end-of-life soon. We highly recommend that you &#91;migrate to Event Orchestration&#93;(https:​//support.pagerduty.com/docs/migrate-to-event-orchestration) as soon as possible so you can take advantage of the new functionality, such as improved UI, rule creation, APIs and Terraform support, advanced conditions, and rule nesting.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;
+Delete an Event Rule from a Service.<br />&lt;!-- theme: warning --&gt;<br />&gt; ### End-of-life<br />&gt; Rulesets and Event Rules will end-of-life soon. We highly recommend that you &#91;migrate to Event Orchestration&#93;(https:​//support.pagerduty.com/docs/migrate-to-event-orchestration) as soon as possible so you can take advantage of the new functionality, such as improved UI, rule creation, APIs and Terraform support, advanced conditions, and rule nesting.<br /><br />Scoped OAuth requires: `services.write`<br />
 
 ```sql
 DELETE FROM pagerduty.services.rules
@@ -461,7 +461,7 @@ AND rule_id = '{{ rule_id }}' --required
 >
 <TabItem value="convert">
 
-Convert this Service's Event Rules into functionally equivalent Event Orchestration Rules.&lt;br /&gt;&lt;br /&gt;Sending a request to this API endpoint has several effects:&lt;br /&gt;&lt;br /&gt;1. Automatically creates Event Orchestration Rules for this Service that will behave identically as this Service's currently configured Event Rules.&lt;br /&gt;2. Makes all existing Event Rules for this Service read-only. All future updates need to be made via the newly created Event Orchestration rules.&lt;br /&gt;&lt;br /&gt;Sending a request to this API endpoint will **not** change how future events will be processed. If past events for this Service have been evaluated via Event Rules then new events sent to this Service will also continue to be evaluated via the (now read-only) Event Rules. To change this Service so that new events start being evaluated via the newly created Event Orchestration Rules use the &#91;Update the Service Orchestration active status for a Service API&#93;(https:​//developer.pagerduty.com/api-reference/855659be83d9e-update-the-service-orchestration-active-status-for-a-service).&lt;br /&gt;&lt;br /&gt;&gt; ### End-of-life&lt;br /&gt;&gt; Event Rules will end-of-life soon. We highly recommend that you use this API to &#91;migrate to Event Orchestration&#93;(https:​//support.pagerduty.com/docs/migrate-to-event-orchestration) as soon as possible so you can take advantage of the new functionality, such as improved UI, rule creation, APIs and Terraform support, advanced conditions, and rule nesting.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;
+Convert this Service's Event Rules into functionally equivalent Event Orchestration Rules.<br /><br />Sending a request to this API endpoint has several effects:<br /><br />1. Automatically creates Event Orchestration Rules for this Service that will behave identically as this Service's currently configured Event Rules.<br />2. Makes all existing Event Rules for this Service read-only. All future updates need to be made via the newly created Event Orchestration rules.<br /><br />Sending a request to this API endpoint will **not** change how future events will be processed. If past events for this Service have been evaluated via Event Rules then new events sent to this Service will also continue to be evaluated via the (now read-only) Event Rules. To change this Service so that new events start being evaluated via the newly created Event Orchestration Rules use the &#91;Update the Service Orchestration active status for a Service API&#93;(https:​//developer.pagerduty.com/api-reference/855659be83d9e-update-the-service-orchestration-active-status-for-a-service).<br /><br />&gt; ### End-of-life<br />&gt; Event Rules will end-of-life soon. We highly recommend that you use this API to &#91;migrate to Event Orchestration&#93;(https:​//support.pagerduty.com/docs/migrate-to-event-orchestration) as soon as possible so you can take advantage of the new functionality, such as improved UI, rule creation, APIs and Terraform support, advanced conditions, and rule nesting.<br /><br />Scoped OAuth requires: `services.write`<br />
 
 ```sql
 EXEC pagerduty.services.rules.convert 

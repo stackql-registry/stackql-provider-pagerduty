@@ -173,49 +173,49 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Gets details about an existing webhook subscription.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `webhook_subscriptions.read`&lt;br /&gt;</td>
+    <td>Gets details about an existing webhook subscription.<br /><br />Scoped OAuth requires: `webhook_subscriptions.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a>, <a href="#parameter-total"><code>total</code></a>, <a href="#parameter-filter_type"><code>filter_type</code></a>, <a href="#parameter-filter_id"><code>filter_id</code></a></td>
-    <td>List existing webhook subscriptions.&lt;br /&gt;&lt;br /&gt;The `filter_type` and `filter_id` query parameters may be used to only show subscriptions&lt;br /&gt;for a particular _service_ or _team_.&lt;br /&gt;&lt;br /&gt;For more information on webhook subscriptions and how they are used to configure v3 webhooks&lt;br /&gt;see the &#91;Webhooks v3 Developer Documentation&#93;(https:​//developer.pagerduty.com/docs/webhooks/v3-overview/).&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `webhook_subscriptions.read`&lt;br /&gt;</td>
+    <td>List existing webhook subscriptions.<br /><br />The `filter_type` and `filter_id` query parameters may be used to only show subscriptions<br />for a particular _service_ or _team_.<br /><br />For more information on webhook subscriptions and how they are used to configure v3 webhooks<br />see the &#91;Webhooks v3 Developer Documentation&#93;(https:​//developer.pagerduty.com/docs/webhooks/v3-overview/).<br /><br />Scoped OAuth requires: `webhook_subscriptions.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-webhook_subscription"><code>webhook_subscription</code></a></td>
     <td></td>
-    <td>Creates a new webhook subscription.&lt;br /&gt;&lt;br /&gt;For more information on webhook subscriptions and how they are used to configure v3 webhooks&lt;br /&gt;see the &#91;Webhooks v3 Developer Documentation&#93;(https:​//developer.pagerduty.com/docs/webhooks/v3-overview/).&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `webhook_subscriptions.write`&lt;br /&gt;</td>
+    <td>Creates a new webhook subscription.<br /><br />For more information on webhook subscriptions and how they are used to configure v3 webhooks<br />see the &#91;Webhooks v3 Developer Documentation&#93;(https:​//developer.pagerduty.com/docs/webhooks/v3-overview/).<br /><br />Scoped OAuth requires: `webhook_subscriptions.write`<br /></td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Updates an existing webhook subscription.&lt;br /&gt;&lt;br /&gt;Only the fields being updated need to be included on the request.  This operation does not&lt;br /&gt;support updating the `delivery_method` of the webhook subscription.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `webhook_subscriptions.write`&lt;br /&gt;</td>
+    <td>Updates an existing webhook subscription.<br /><br />Only the fields being updated need to be included on the request.  This operation does not<br />support updating the `delivery_method` of the webhook subscription.<br /><br />Scoped OAuth requires: `webhook_subscriptions.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Deletes a webhook subscription.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `webhook_subscriptions.write`&lt;br /&gt;</td>
+    <td>Deletes a webhook subscription.<br /><br />Scoped OAuth requires: `webhook_subscriptions.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#enable"><CopyableCode code="enable" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Enable a webhook subscription that is temporarily disabled. (This API does not require a request body.)&lt;br /&gt;&lt;br /&gt;Webhook subscriptions can become temporarily disabled when the subscription's delivery method is repeatedly rejected by the server.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `webhook_subscriptions.write`&lt;br /&gt;</td>
+    <td>Enable a webhook subscription that is temporarily disabled. (This API does not require a request body.)<br /><br />Webhook subscriptions can become temporarily disabled when the subscription's delivery method is repeatedly rejected by the server.<br /><br />Scoped OAuth requires: `webhook_subscriptions.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#ping"><CopyableCode code="ping" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Test a webhook subscription.&lt;br /&gt;&lt;br /&gt;Fires a test event against the webhook subscription.  If properly configured,&lt;br /&gt;this will deliver the `pagey.ping` webhook event to the destination.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `webhook_subscriptions.write`&lt;br /&gt;</td>
+    <td>Test a webhook subscription.<br /><br />Fires a test event against the webhook subscription.  If properly configured,<br />this will deliver the `pagey.ping` webhook event to the destination.<br /><br />Scoped OAuth requires: `webhook_subscriptions.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -277,7 +277,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Gets details about an existing webhook subscription.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `webhook_subscriptions.read`&lt;br /&gt;
+Gets details about an existing webhook subscription.<br /><br />Scoped OAuth requires: `webhook_subscriptions.read`<br />
 
 ```sql
 SELECT
@@ -296,7 +296,7 @@ WHERE id = '{{ id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List existing webhook subscriptions.&lt;br /&gt;&lt;br /&gt;The `filter_type` and `filter_id` query parameters may be used to only show subscriptions&lt;br /&gt;for a particular _service_ or _team_.&lt;br /&gt;&lt;br /&gt;For more information on webhook subscriptions and how they are used to configure v3 webhooks&lt;br /&gt;see the &#91;Webhooks v3 Developer Documentation&#93;(https:​//developer.pagerduty.com/docs/webhooks/v3-overview/).&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `webhook_subscriptions.read`&lt;br /&gt;
+List existing webhook subscriptions.<br /><br />The `filter_type` and `filter_id` query parameters may be used to only show subscriptions<br />for a particular _service_ or _team_.<br /><br />For more information on webhook subscriptions and how they are used to configure v3 webhooks<br />see the &#91;Webhooks v3 Developer Documentation&#93;(https:​//developer.pagerduty.com/docs/webhooks/v3-overview/).<br /><br />Scoped OAuth requires: `webhook_subscriptions.read`<br />
 
 ```sql
 SELECT
@@ -331,7 +331,7 @@ AND filter_id = '{{ filter_id }}'
 >
 <TabItem value="create">
 
-Creates a new webhook subscription.&lt;br /&gt;&lt;br /&gt;For more information on webhook subscriptions and how they are used to configure v3 webhooks&lt;br /&gt;see the &#91;Webhooks v3 Developer Documentation&#93;(https:​//developer.pagerduty.com/docs/webhooks/v3-overview/).&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `webhook_subscriptions.write`&lt;br /&gt;
+Creates a new webhook subscription.<br /><br />For more information on webhook subscriptions and how they are used to configure v3 webhooks<br />see the &#91;Webhooks v3 Developer Documentation&#93;(https:​//developer.pagerduty.com/docs/webhooks/v3-overview/).<br /><br />Scoped OAuth requires: `webhook_subscriptions.write`<br />
 
 ```sql
 INSERT INTO pagerduty.webhooks.webhook_subscriptions (
@@ -379,20 +379,20 @@ webhook_subscription
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
-Updates an existing webhook subscription.&lt;br /&gt;&lt;br /&gt;Only the fields being updated need to be included on the request.  This operation does not&lt;br /&gt;support updating the `delivery_method` of the webhook subscription.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `webhook_subscriptions.write`&lt;br /&gt;
+Updates an existing webhook subscription.<br /><br />Only the fields being updated need to be included on the request.  This operation does not<br />support updating the `delivery_method` of the webhook subscription.<br /><br />Scoped OAuth requires: `webhook_subscriptions.write`<br />
 
 ```sql
-UPDATE pagerduty.webhooks.webhook_subscriptions
+REPLACE pagerduty.webhooks.webhook_subscriptions
 SET 
 webhook_subscription = '{{ webhook_subscription }}'
 WHERE 
@@ -414,7 +414,7 @@ webhook_subscription;
 >
 <TabItem value="delete">
 
-Deletes a webhook subscription.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `webhook_subscriptions.write`&lt;br /&gt;
+Deletes a webhook subscription.<br /><br />Scoped OAuth requires: `webhook_subscriptions.write`<br />
 
 ```sql
 DELETE FROM pagerduty.webhooks.webhook_subscriptions
@@ -436,7 +436,7 @@ WHERE id = '{{ id }}' --required
 >
 <TabItem value="enable">
 
-Enable a webhook subscription that is temporarily disabled. (This API does not require a request body.)&lt;br /&gt;&lt;br /&gt;Webhook subscriptions can become temporarily disabled when the subscription's delivery method is repeatedly rejected by the server.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `webhook_subscriptions.write`&lt;br /&gt;
+Enable a webhook subscription that is temporarily disabled. (This API does not require a request body.)<br /><br />Webhook subscriptions can become temporarily disabled when the subscription's delivery method is repeatedly rejected by the server.<br /><br />Scoped OAuth requires: `webhook_subscriptions.write`<br />
 
 ```sql
 EXEC pagerduty.webhooks.webhook_subscriptions.enable 
@@ -446,7 +446,7 @@ EXEC pagerduty.webhooks.webhook_subscriptions.enable
 </TabItem>
 <TabItem value="ping">
 
-Test a webhook subscription.&lt;br /&gt;&lt;br /&gt;Fires a test event against the webhook subscription.  If properly configured,&lt;br /&gt;this will deliver the `pagey.ping` webhook event to the destination.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `webhook_subscriptions.write`&lt;br /&gt;
+Test a webhook subscription.<br /><br />Fires a test event against the webhook subscription.  If properly configured,<br />this will deliver the `pagey.ping` webhook event to the destination.<br /><br />Scoped OAuth requires: `webhook_subscriptions.write`<br />
 
 ```sql
 EXEC pagerduty.webhooks.webhook_subscriptions.ping 

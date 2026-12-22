@@ -99,14 +99,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Retrieve a list of Business Services that are being impacted by the given Incident.&lt;br /&gt;Scoped OAuth requires: `incidents.read`&lt;br /&gt;</td>
+    <td>Retrieve a list of Business Services that are being impacted by the given Incident.<br />Scoped OAuth requires: `incidents.read`<br /></td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-business_service_id"><code>business_service_id</code></a>, <a href="#parameter-relation"><code>relation</code></a></td>
     <td></td>
-    <td>Change Impact of an Incident on a Business Service.&lt;br /&gt;Scoped OAuth requires: `incidents.write`&lt;br /&gt;</td>
+    <td>Change Impact of an Incident on a Business Service.<br />Scoped OAuth requires: `incidents.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -147,7 +147,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Retrieve a list of Business Services that are being impacted by the given Incident.&lt;br /&gt;Scoped OAuth requires: `incidents.read`&lt;br /&gt;
+Retrieve a list of Business Services that are being impacted by the given Incident.<br />Scoped OAuth requires: `incidents.read`<br />
 
 ```sql
 SELECT
@@ -164,20 +164,20 @@ WHERE id = '{{ id }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
-Change Impact of an Incident on a Business Service.&lt;br /&gt;Scoped OAuth requires: `incidents.write`&lt;br /&gt;
+Change Impact of an Incident on a Business Service.<br />Scoped OAuth requires: `incidents.write`<br />
 
 ```sql
-UPDATE pagerduty.incidents.business_service_impacts
+REPLACE pagerduty.incidents.business_service_impacts
 SET 
 relation = '{{ relation }}'
 WHERE 

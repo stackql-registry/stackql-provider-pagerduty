@@ -121,7 +121,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Get the License allocated to a User&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `licenses.read`&lt;br /&gt;</td>
+    <td>Get the License allocated to a User<br /><br />Scoped OAuth requires: `licenses.read`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -157,7 +157,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get the License allocated to a User&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `licenses.read`&lt;br /&gt;
+Get the License allocated to a User<br /><br />Scoped OAuth requires: `licenses.read`<br />
 
 ```sql
 SELECT

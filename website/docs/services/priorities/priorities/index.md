@@ -111,7 +111,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a>, <a href="#parameter-total"><code>total</code></a></td>
-    <td>List existing priorities, in order (most to least severe).&lt;br /&gt;&lt;br /&gt;A priority is a label representing the importance and impact of an incident.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#priorities)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `priorities.read`&lt;br /&gt;</td>
+    <td>List existing priorities, in order (most to least severe).<br /><br />A priority is a label representing the importance and impact of an incident.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#priorities)<br /><br />Scoped OAuth requires: `priorities.read`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -157,7 +157,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-List existing priorities, in order (most to least severe).&lt;br /&gt;&lt;br /&gt;A priority is a label representing the importance and impact of an incident.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#priorities)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `priorities.read`&lt;br /&gt;
+List existing priorities, in order (most to least severe).<br /><br />A priority is a label representing the importance and impact of an incident.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#priorities)<br /><br />Scoped OAuth requires: `priorities.read`<br />
 
 ```sql
 SELECT

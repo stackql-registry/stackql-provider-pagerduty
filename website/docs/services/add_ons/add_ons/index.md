@@ -163,35 +163,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Get details about an existing Add-on.&lt;br /&gt;&lt;br /&gt;Addon's are pieces of functionality that developers can write to insert new functionality into PagerDuty's UI.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#add-ons)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `addons.read`&lt;br /&gt;</td>
+    <td>Get details about an existing Add-on.<br /><br />Addon's are pieces of functionality that developers can write to insert new functionality into PagerDuty's UI.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#add-ons)<br /><br />Scoped OAuth requires: `addons.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a>, <a href="#parameter-total"><code>total</code></a>, <a href="#parameter-include[]"><code>include[]</code></a>, <a href="#parameter-service_ids[]"><code>service_ids[]</code></a>, <a href="#parameter-filter"><code>filter</code></a></td>
-    <td>List all of the Add-ons installed on your account.&lt;br /&gt;&lt;br /&gt;Addon's are pieces of functionality that developers can write to insert new functionality into PagerDuty's UI.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#add-ons)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `addons.read`&lt;br /&gt;</td>
+    <td>List all of the Add-ons installed on your account.<br /><br />Addon's are pieces of functionality that developers can write to insert new functionality into PagerDuty's UI.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#add-ons)<br /><br />Scoped OAuth requires: `addons.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-addon"><code>addon</code></a></td>
     <td></td>
-    <td>Install an Add-on for your account.&lt;br /&gt;&lt;br /&gt;Addon's are pieces of functionality that developers can write to insert new functionality into PagerDuty's UI.&lt;br /&gt;&lt;br /&gt;Given a configuration containing a `src` parameter, that URL will be embedded in an `iframe` on a page that's available to users from a drop-down menu.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#add-ons)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `addons.write`&lt;br /&gt;</td>
+    <td>Install an Add-on for your account.<br /><br />Addon's are pieces of functionality that developers can write to insert new functionality into PagerDuty's UI.<br /><br />Given a configuration containing a `src` parameter, that URL will be embedded in an `iframe` on a page that's available to users from a drop-down menu.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#add-ons)<br /><br />Scoped OAuth requires: `addons.write`<br /></td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-addon"><code>addon</code></a></td>
     <td></td>
-    <td>Update an existing Add-on.&lt;br /&gt;&lt;br /&gt;Addon's are pieces of functionality that developers can write to insert new functionality into PagerDuty's UI.&lt;br /&gt;&lt;br /&gt;Given a configuration containing a `src` parameter, that URL will be embedded in an `iframe` on a page that's available to users from a drop-down menu.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#add-ons)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `addons.write`&lt;br /&gt;</td>
+    <td>Update an existing Add-on.<br /><br />Addon's are pieces of functionality that developers can write to insert new functionality into PagerDuty's UI.<br /><br />Given a configuration containing a `src` parameter, that URL will be embedded in an `iframe` on a page that's available to users from a drop-down menu.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#add-ons)<br /><br />Scoped OAuth requires: `addons.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Remove an existing Add-on.&lt;br /&gt;&lt;br /&gt;Addon's are pieces of functionality that developers can write to insert new functionality into PagerDuty's UI.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#add-ons)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `addons.write`&lt;br /&gt;</td>
+    <td>Remove an existing Add-on.<br /><br />Addon's are pieces of functionality that developers can write to insert new functionality into PagerDuty's UI.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#add-ons)<br /><br />Scoped OAuth requires: `addons.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -258,7 +258,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get details about an existing Add-on.&lt;br /&gt;&lt;br /&gt;Addon's are pieces of functionality that developers can write to insert new functionality into PagerDuty's UI.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#add-ons)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `addons.read`&lt;br /&gt;
+Get details about an existing Add-on.<br /><br />Addon's are pieces of functionality that developers can write to insert new functionality into PagerDuty's UI.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#add-ons)<br /><br />Scoped OAuth requires: `addons.read`<br />
 
 ```sql
 SELECT
@@ -276,7 +276,7 @@ WHERE id = '{{ id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List all of the Add-ons installed on your account.&lt;br /&gt;&lt;br /&gt;Addon's are pieces of functionality that developers can write to insert new functionality into PagerDuty's UI.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#add-ons)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `addons.read`&lt;br /&gt;
+List all of the Add-ons installed on your account.<br /><br />Addon's are pieces of functionality that developers can write to insert new functionality into PagerDuty's UI.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#add-ons)<br /><br />Scoped OAuth requires: `addons.read`<br />
 
 ```sql
 SELECT
@@ -311,7 +311,7 @@ AND filter = '{{ filter }}'
 >
 <TabItem value="create">
 
-Install an Add-on for your account.&lt;br /&gt;&lt;br /&gt;Addon's are pieces of functionality that developers can write to insert new functionality into PagerDuty's UI.&lt;br /&gt;&lt;br /&gt;Given a configuration containing a `src` parameter, that URL will be embedded in an `iframe` on a page that's available to users from a drop-down menu.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#add-ons)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `addons.write`&lt;br /&gt;
+Install an Add-on for your account.<br /><br />Addon's are pieces of functionality that developers can write to insert new functionality into PagerDuty's UI.<br /><br />Given a configuration containing a `src` parameter, that URL will be embedded in an `iframe` on a page that's available to users from a drop-down menu.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#add-ons)<br /><br />Scoped OAuth requires: `addons.write`<br />
 
 ```sql
 INSERT INTO pagerduty.add_ons.add_ons (
@@ -344,20 +344,20 @@ addon
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
-Update an existing Add-on.&lt;br /&gt;&lt;br /&gt;Addon's are pieces of functionality that developers can write to insert new functionality into PagerDuty's UI.&lt;br /&gt;&lt;br /&gt;Given a configuration containing a `src` parameter, that URL will be embedded in an `iframe` on a page that's available to users from a drop-down menu.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#add-ons)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `addons.write`&lt;br /&gt;
+Update an existing Add-on.<br /><br />Addon's are pieces of functionality that developers can write to insert new functionality into PagerDuty's UI.<br /><br />Given a configuration containing a `src` parameter, that URL will be embedded in an `iframe` on a page that's available to users from a drop-down menu.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#add-ons)<br /><br />Scoped OAuth requires: `addons.write`<br />
 
 ```sql
-UPDATE pagerduty.add_ons.add_ons
+REPLACE pagerduty.add_ons.add_ons
 SET 
 addon = '{{ addon }}'
 WHERE 
@@ -380,7 +380,7 @@ addon;
 >
 <TabItem value="delete">
 
-Remove an existing Add-on.&lt;br /&gt;&lt;br /&gt;Addon's are pieces of functionality that developers can write to insert new functionality into PagerDuty's UI.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#add-ons)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `addons.write`&lt;br /&gt;
+Remove an existing Add-on.<br /><br />Addon's are pieces of functionality that developers can write to insert new functionality into PagerDuty's UI.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#add-ons)<br /><br />Scoped OAuth requires: `addons.write`<br />
 
 ```sql
 DELETE FROM pagerduty.add_ons.add_ons

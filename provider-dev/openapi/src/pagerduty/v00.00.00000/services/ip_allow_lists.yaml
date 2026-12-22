@@ -1155,7 +1155,7 @@ components:
             mediaType: application/json
             openAPIDocKey: '200'
             objectKey: $.ip_allow_list
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -1176,11 +1176,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/ip_allow_lists/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/ip_allow_lists/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/ip_allow_lists/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/ip_allow_lists/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/ip_allow_lists/methods/replace'
     audit_records:
       id: pagerduty.ip_allow_lists.audit_records
       name: audit_records

@@ -18,7 +18,8 @@
 //   GET single ({<key>: {...}})      -> SELECT  <resource>.get,  objectKey $.<key>
 //   GET single (bare fields)         -> SELECT  <resource>.get   (no object key)
 //   POST create                      -> INSERT  <resource>.create
-//   PUT / PATCH update               -> UPDATE  <resource>.update
+//   PATCH update                     -> UPDATE  <resource>.update
+//   PUT update                       -> REPLACE <resource>.replace  (fleet rule 2026-12-22)
 //   DELETE                           -> DELETE  <resource>.delete
 //   POST action segments             -> EXEC    <parent>.<action>   (snooze, merge, render,
 //     (POST_EXEC_SEGMENTS)                                            preview, enable, ping, ...)
@@ -163,12 +164,9 @@ const METHOD_RULES = [
   { verb: 'delete', re: /^\/recommendations\/event_orchestrations\/services\/\{\}\/accepted_rules\/\{\}$/, method: 'delete_accepted_rule', sqlVerb: 'exec', objectKey: '' },
   // review action items are listed account-wide and per incident: one resource, two reads
   { verb: 'get', re: /^\/incidents\/\{\}\/review\/action_items$/, method: 'list_by_incident', sqlVerb: 'select', objectKey: '$.action_items' },
-  // the postmortem PUT is create-or-update
-  { verb: 'put', re: /^\/status_pages\/\{\}\/posts\/\{\}\/postmortem$/, method: 'update', sqlVerb: 'update', objectKey: '' },
-  // post-incident review PUT (new in the 2026-12 refresh): fleet rule set by
-  // the user on 2026-12-22, PUT maps to REPLACE and PATCH to UPDATE. Applied
-  // to operations a refresh adds; existing PUT -> UPDATE mappings are unchanged
-  { verb: 'put', re: /^\/incidents\/\{\}\/review$/, method: 'replace', sqlVerb: 'replace', objectKey: '' }
+  // the postmortem PUT is create-or-update; a PUT that modifies properties is
+  // REPLACE (fleet rule, 2026-12-22)
+  { verb: 'put', re: /^\/status_pages\/\{\}\/posts\/\{\}\/postmortem$/, method: 'replace', sqlVerb: 'replace', objectKey: '' }
 ];
 
 function normalizePath(pathKey) {
@@ -240,6 +238,9 @@ function mapOperation(filename, pathKey, verb) {
   if (verb === 'delete') return { resource, method: 'delete', sqlVerb: 'delete', objectKey: '' };
   if (verb === 'patch' || verb === 'put') {
     if (PUT_EXEC_SEGMENTS.has(lastStatic)) return { resource, method: EXEC_METHOD_NAMES[lastStatic] || camelToSnake(lastStatic), sqlVerb: 'exec', objectKey: '' };
+    // fleet rule (2026-12-22): a PUT that modifies properties is REPLACE, a
+    // PATCH is UPDATE; command segments above stay EXEC
+    if (verb === 'put') return { resource, method: 'replace', sqlVerb: 'replace', objectKey: '' };
     return { resource, method: 'update', sqlVerb: 'update', objectKey: '' };
   }
   // post
@@ -351,7 +352,7 @@ for (const row of rows.slice(1)) {
 }
 disambiguate(mapped);
 
-const stats = { select: 0, insert: 0, update: 0, delete: 0, exec: 0, skipped: 0 };
+const stats = { select: 0, insert: 0, update: 0, replace: 0, delete: 0, exec: 0, skipped: 0 };
 const skipsByReason = {};
 const changes = [];
 for (const m of mapped) {
@@ -438,7 +439,7 @@ for (const row of rows.slice(1)) {
   if (!resourcesByService.has(service)) resourcesByService.set(service, new Set());
   resourcesByService.get(service).add(resource);
 }
-console.log(`Mapped: select ${stats.select}, insert ${stats.insert}, update ${stats.update}, delete ${stats.delete}, exec ${stats.exec}; skipped ${stats.skipped} (${Object.entries(skipsByReason).map(([k, v]) => `${k}: ${v}`).join(', ') || 'none'})`);
+console.log(`Mapped: select ${stats.select}, insert ${stats.insert}, update ${stats.update}, replace ${stats.replace}, delete ${stats.delete}, exec ${stats.exec}; skipped ${stats.skipped} (${Object.entries(skipsByReason).map(([k, v]) => `${k}: ${v}`).join(', ') || 'none'})`);
 if (changes.length > 0) {
   console.log(`Mapping changes against the previous CSV (${changes.length}) - review before committing:`);
   for (const c of changes) console.log(`  ${c}`);

@@ -3210,7 +3210,7 @@ components:
             mediaType: application/json
             openAPIDocKey: '200'
             objectKey: $.schedule
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -3231,11 +3231,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/schedules/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/schedules/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/schedules/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/schedules/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/schedules/methods/replace'
     audit_records:
       id: pagerduty.schedules_v3.audit_records
       name: audit_records
@@ -3295,7 +3295,7 @@ components:
             mediaType: application/json
             openAPIDocKey: '200'
             objectKey: $.custom_shift
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -3316,11 +3316,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/custom_shifts/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/custom_shifts/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/custom_shifts/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/custom_shifts/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/custom_shifts/methods/replace'
     overrides:
       id: pagerduty.schedules_v3.overrides
       name: overrides
@@ -3349,7 +3349,7 @@ components:
             mediaType: application/json
             openAPIDocKey: '200'
             objectKey: $.override
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -3370,11 +3370,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/overrides/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/overrides/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/overrides/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/overrides/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/overrides/methods/replace'
     rotations:
       id: pagerduty.schedules_v3.rotations
       name: rotations
@@ -3457,7 +3457,7 @@ components:
             mediaType: application/json
             openAPIDocKey: '200'
             objectKey: $.event
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -3478,11 +3478,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/events/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/events/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/events/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/events/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/events/methods/replace'
 servers:
   - url: https://api.pagerduty.com
     description: PagerDuty REST API v2 (US service region). The EU service region (https://api.eu.pagerduty.com) is documented in NOTES.md - a server variable cannot carry it without becoming a required parameter on every query.

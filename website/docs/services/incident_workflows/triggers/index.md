@@ -243,35 +243,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Retrieve an existing Incident Workflows Trigger&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_workflows.read`&lt;br /&gt;</td>
+    <td>Retrieve an existing Incident Workflows Trigger<br /><br />Scoped OAuth requires: `incident_workflows.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-workflow_id"><code>workflow_id</code></a>, <a href="#parameter-incident_id"><code>incident_id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-trigger_type"><code>trigger_type</code></a>, <a href="#parameter-workflow_name_contains"><code>workflow_name_contains</code></a>, <a href="#parameter-is_disabled"><code>is_disabled</code></a>, <a href="#parameter-sort_by"><code>sort_by</code></a>, <a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-cursor"><code>cursor</code></a></td>
-    <td>List existing Incident Workflow Triggers&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_workflows.read`&lt;br /&gt;</td>
+    <td>List existing Incident Workflow Triggers<br /><br />Scoped OAuth requires: `incident_workflows.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-trigger"><code>trigger</code></a></td>
     <td></td>
-    <td>Create new Incident Workflow Trigger&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_workflows.write`&lt;br /&gt;</td>
+    <td>Create new Incident Workflow Trigger<br /><br />Scoped OAuth requires: `incident_workflows.write`<br /></td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-trigger"><code>trigger</code></a></td>
     <td></td>
-    <td>Update an existing Incident Workflow Trigger&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_workflows.write`&lt;br /&gt;</td>
+    <td>Update an existing Incident Workflow Trigger<br /><br />Scoped OAuth requires: `incident_workflows.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Delete an existing Incident Workflow Trigger&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_workflows.write`&lt;br /&gt;</td>
+    <td>Delete an existing Incident Workflow Trigger<br /><br />Scoped OAuth requires: `incident_workflows.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -353,7 +353,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Retrieve an existing Incident Workflows Trigger&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_workflows.read`&lt;br /&gt;
+Retrieve an existing Incident Workflows Trigger<br /><br />Scoped OAuth requires: `incident_workflows.read`<br />
 
 ```sql
 SELECT
@@ -379,7 +379,7 @@ WHERE id = '{{ id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List existing Incident Workflow Triggers&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_workflows.read`&lt;br /&gt;
+List existing Incident Workflow Triggers<br /><br />Scoped OAuth requires: `incident_workflows.read`<br />
 
 ```sql
 SELECT
@@ -425,7 +425,7 @@ AND cursor = '{{ cursor }}'
 >
 <TabItem value="create">
 
-Create new Incident Workflow Trigger&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_workflows.write`&lt;br /&gt;
+Create new Incident Workflow Trigger<br /><br />Scoped OAuth requires: `incident_workflows.write`<br />
 
 ```sql
 INSERT INTO pagerduty.incident_workflows.triggers (
@@ -470,20 +470,20 @@ trigger
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
-Update an existing Incident Workflow Trigger&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_workflows.write`&lt;br /&gt;
+Update an existing Incident Workflow Trigger<br /><br />Scoped OAuth requires: `incident_workflows.write`<br />
 
 ```sql
-UPDATE pagerduty.incident_workflows.triggers
+REPLACE pagerduty.incident_workflows.triggers
 SET 
 trigger = '{{ trigger }}'
 WHERE 
@@ -506,7 +506,7 @@ trigger;
 >
 <TabItem value="delete">
 
-Delete an existing Incident Workflow Trigger&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_workflows.write`&lt;br /&gt;
+Delete an existing Incident Workflow Trigger<br /><br />Scoped OAuth requires: `incident_workflows.write`<br />
 
 ```sql
 DELETE FROM pagerduty.incident_workflows.triggers

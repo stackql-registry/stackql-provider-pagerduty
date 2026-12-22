@@ -116,7 +116,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-since"><code>since</code></a>, <a href="#parameter-until"><code>until</code></a></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a>, <a href="#parameter-total"><code>total</code></a>, <a href="#parameter-time_zone"><code>time_zone</code></a>, <a href="#parameter-filter"><code>filter</code></a>, <a href="#parameter-include[]"><code>include[]</code></a></td>
-    <td>List notifications for a given time range, optionally filtered by type (sms_notification, email_notification, phone_notification, or push_notification).&lt;br /&gt;&lt;br /&gt;A Notification is created when an Incident is triggered or escalated.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#notifications)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `users:notifications.read`&lt;br /&gt;</td>
+    <td>List notifications for a given time range, optionally filtered by type (sms_notification, email_notification, phone_notification, or push_notification).<br /><br />A Notification is created when an Incident is triggered or escalated.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#notifications)<br /><br />Scoped OAuth requires: `users:notifications.read`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -187,7 +187,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-List notifications for a given time range, optionally filtered by type (sms_notification, email_notification, phone_notification, or push_notification).&lt;br /&gt;&lt;br /&gt;A Notification is created when an Incident is triggered or escalated.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#notifications)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `users:notifications.read`&lt;br /&gt;
+List notifications for a given time range, optionally filtered by type (sms_notification, email_notification, phone_notification, or push_notification).<br /><br />A Notification is created when an Incident is triggered or escalated.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#notifications)<br /><br />Scoped OAuth requires: `users:notifications.read`<br />
 
 ```sql
 SELECT

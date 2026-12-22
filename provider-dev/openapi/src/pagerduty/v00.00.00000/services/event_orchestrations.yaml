@@ -5611,7 +5611,7 @@ components:
             mediaType: application/json
             openAPIDocKey: '200'
             objectKey: $.orchestration
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5632,11 +5632,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/event_orchestrations/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/event_orchestrations/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/event_orchestrations/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/event_orchestrations/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/event_orchestrations/methods/replace'
     integrations:
       id: pagerduty.event_orchestrations.integrations
       name: integrations
@@ -5665,7 +5665,7 @@ components:
             mediaType: application/json
             openAPIDocKey: '200'
             objectKey: $.integration
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5695,11 +5695,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/integrations/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/integrations/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/integrations/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/integrations/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/integrations/methods/replace'
     global_paths:
       id: pagerduty.event_orchestrations.global_paths
       name: global_paths
@@ -5712,7 +5712,7 @@ components:
             mediaType: application/json
             openAPIDocKey: '200'
             objectKey: $.orchestration_path
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5725,10 +5725,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/global_paths/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/global_paths/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/global_paths/methods/replace'
     router_paths:
       id: pagerduty.event_orchestrations.router_paths
       name: router_paths
@@ -5741,7 +5741,7 @@ components:
             mediaType: application/json
             openAPIDocKey: '200'
             objectKey: $.orchestration_path
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5754,10 +5754,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/router_paths/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/router_paths/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/router_paths/methods/replace'
     unrouted_paths:
       id: pagerduty.event_orchestrations.unrouted_paths
       name: unrouted_paths
@@ -5770,7 +5770,7 @@ components:
             mediaType: application/json
             openAPIDocKey: '200'
             objectKey: $.orchestration_path
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5783,10 +5783,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/unrouted_paths/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/unrouted_paths/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/unrouted_paths/methods/replace'
     service_paths:
       id: pagerduty.event_orchestrations.service_paths
       name: service_paths
@@ -5799,7 +5799,7 @@ components:
             mediaType: application/json
             openAPIDocKey: '200'
             objectKey: $.orchestration_path
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5812,10 +5812,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/service_paths/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/service_paths/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/service_paths/methods/replace'
     service_active_statuses:
       id: pagerduty.event_orchestrations.service_active_statuses
       name: service_active_statuses
@@ -5827,7 +5827,7 @@ components:
           response:
             mediaType: application/json
             openAPIDocKey: '200'
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5840,10 +5840,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/service_active_statuses/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/service_active_statuses/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/service_active_statuses/methods/replace'
     cache_variables:
       id: pagerduty.event_orchestrations.cache_variables
       name: cache_variables
@@ -5872,7 +5872,7 @@ components:
             mediaType: application/json
             openAPIDocKey: '200'
             objectKey: $.cache_variable
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5893,11 +5893,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/cache_variables/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/cache_variables/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/cache_variables/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/cache_variables/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/cache_variables/methods/replace'
     cache_variable_data:
       id: pagerduty.event_orchestrations.cache_variable_data
       name: cache_variable_data
@@ -5909,7 +5909,7 @@ components:
           response:
             mediaType: application/json
             openAPIDocKey: '200'
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5928,11 +5928,11 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/cache_variable_data/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/cache_variable_data/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/cache_variable_data/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/cache_variable_data/methods/replace'
     service_cache_variables:
       id: pagerduty.event_orchestrations.service_cache_variables
       name: service_cache_variables
@@ -5961,7 +5961,7 @@ components:
             mediaType: application/json
             openAPIDocKey: '200'
             objectKey: $.cache_variable
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -5982,11 +5982,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/service_cache_variables/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/service_cache_variables/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/service_cache_variables/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/service_cache_variables/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/service_cache_variables/methods/replace'
     service_cache_variable_data:
       id: pagerduty.event_orchestrations.service_cache_variable_data
       name: service_cache_variable_data
@@ -5998,7 +5998,7 @@ components:
           response:
             mediaType: application/json
             openAPIDocKey: '200'
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -6017,11 +6017,11 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/service_cache_variable_data/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/service_cache_variable_data/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/service_cache_variable_data/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/service_cache_variable_data/methods/replace'
     enablements:
       id: pagerduty.event_orchestrations.enablements
       name: enablements
@@ -6034,7 +6034,7 @@ components:
             mediaType: application/json
             openAPIDocKey: '200'
             objectKey: $.enablements
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -6047,10 +6047,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/enablements/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/enablements/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/enablements/methods/replace'
 servers:
   - url: https://api.pagerduty.com
     description: PagerDuty REST API v2 (US service region). The EU service region (https://api.eu.pagerduty.com) is documented in NOTES.md - a server variable cannot carry it without becoming a required parameter on every query.

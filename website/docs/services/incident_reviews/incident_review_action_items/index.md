@@ -233,14 +233,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-cursor"><code>cursor</code></a></td>
-    <td>List the action items on the Post-Incident Review for the specified Incident, oldest first by creation time.&lt;br /&gt;&lt;br /&gt;Returns an empty list for a Post-Incident Review that has no action items, and `404` when the Incident has no Post-Incident Review, or if the caller cannot see it.&lt;br /&gt;&lt;br /&gt;This endpoint uses cursor pagination. Omit `cursor` for the first page, then pass the `next_cursor` from the previous response until it is `null`.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_reviews.read`&lt;br /&gt;</td>
+    <td>List the action items on the Post-Incident Review for the specified Incident, oldest first by creation time.<br /><br />Returns an empty list for a Post-Incident Review that has no action items, and `404` when the Incident has no Post-Incident Review, or if the caller cannot see it.<br /><br />This endpoint uses cursor pagination. Omit `cursor` for the first page, then pass the `next_cursor` from the previous response until it is `null`.<br /><br />Scoped OAuth requires: `incident_reviews.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-cursor"><code>cursor</code></a>, <a href="#parameter-assignee"><code>assignee</code></a>, <a href="#parameter-assignee_not"><code>assignee_not</code></a>, <a href="#parameter-assignee_not_empty"><code>assignee_not_empty</code></a>, <a href="#parameter-status"><code>status</code></a>, <a href="#parameter-status_not"><code>status_not</code></a>, <a href="#parameter-status_not_empty"><code>status_not_empty</code></a>, <a href="#parameter-created_since"><code>created_since</code></a>, <a href="#parameter-created_until"><code>created_until</code></a></td>
-    <td>List the action items across every Post-Incident Review on the account, oldest first by creation time.&lt;br /&gt;&lt;br /&gt;Only action items on Post-Incident Reviews the caller can see are returned. Each action item's `incident_id` identifies the Post-Incident Review it belongs to.&lt;br /&gt;&lt;br /&gt;This endpoint uses cursor pagination. Omit `cursor` for the first page, then pass the `next_cursor` from the previous response until it is `null`.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_reviews.read`&lt;br /&gt;</td>
+    <td>List the action items across every Post-Incident Review on the account, oldest first by creation time.<br /><br />Only action items on Post-Incident Reviews the caller can see are returned. Each action item's `incident_id` identifies the Post-Incident Review it belongs to.<br /><br />This endpoint uses cursor pagination. Omit `cursor` for the first page, then pass the `next_cursor` from the previous response until it is `null`.<br /><br />Scoped OAuth requires: `incident_reviews.read`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -327,7 +327,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list_by_incident">
 
-List the action items on the Post-Incident Review for the specified Incident, oldest first by creation time.&lt;br /&gt;&lt;br /&gt;Returns an empty list for a Post-Incident Review that has no action items, and `404` when the Incident has no Post-Incident Review, or if the caller cannot see it.&lt;br /&gt;&lt;br /&gt;This endpoint uses cursor pagination. Omit `cursor` for the first page, then pass the `next_cursor` from the previous response until it is `null`.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_reviews.read`&lt;br /&gt;
+List the action items on the Post-Incident Review for the specified Incident, oldest first by creation time.<br /><br />Returns an empty list for a Post-Incident Review that has no action items, and `404` when the Incident has no Post-Incident Review, or if the caller cannot see it.<br /><br />This endpoint uses cursor pagination. Omit `cursor` for the first page, then pass the `next_cursor` from the previous response until it is `null`.<br /><br />Scoped OAuth requires: `incident_reviews.read`<br />
 
 ```sql
 SELECT
@@ -354,7 +354,7 @@ AND cursor = '{{ cursor }}'
 </TabItem>
 <TabItem value="list">
 
-List the action items across every Post-Incident Review on the account, oldest first by creation time.&lt;br /&gt;&lt;br /&gt;Only action items on Post-Incident Reviews the caller can see are returned. Each action item's `incident_id` identifies the Post-Incident Review it belongs to.&lt;br /&gt;&lt;br /&gt;This endpoint uses cursor pagination. Omit `cursor` for the first page, then pass the `next_cursor` from the previous response until it is `null`.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_reviews.read`&lt;br /&gt;
+List the action items across every Post-Incident Review on the account, oldest first by creation time.<br /><br />Only action items on Post-Incident Reviews the caller can see are returned. Each action item's `incident_id` identifies the Post-Incident Review it belongs to.<br /><br />This endpoint uses cursor pagination. Omit `cursor` for the first page, then pass the `next_cursor` from the previous response until it is `null`.<br /><br />Scoped OAuth requires: `incident_reviews.read`<br />
 
 ```sql
 SELECT

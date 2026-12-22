@@ -174,9 +174,9 @@ tests:
       contains: ["{{ team_name }}", "stackql smoke test team"]
 
   - name: team_update
-    description: "UPDATE the team description (PUT {team: {...}})"
+    description: "REPLACE the team description (PUT {team: {...}})"
     sql: >-
-      UPDATE pagerduty.teams.teams SET team = '{"type": "team", "name": "{{ team_name }}", "description": "stackql smoke updated"}' WHERE id = '{{ team_find.team_id }}'
+      REPLACE pagerduty.teams.teams SET team = '{"type": "team", "name": "{{ team_name }}", "description": "stackql smoke updated"}' WHERE id = '{{ team_find.team_id }}'
 
   - name: team_verify
     description: re-read shows the updated description
@@ -257,9 +257,9 @@ tests:
       INSERT INTO pagerduty.services.integrations (id, integration) SELECT '{{ service_find.service_id }}', '{"type": "events_api_v2_inbound_integration", "name": "stackql smoke events"}'
 
   - name: service_update
-    description: UPDATE the service description
+    description: REPLACE the service description
     sql: >-
-      UPDATE pagerduty.services.services SET service = '{"type": "service", "name": "{{ service_name }}", "description": "stackql smoke updated",
+      REPLACE pagerduty.services.services SET service = '{"type": "service", "name": "{{ service_name }}", "description": "stackql smoke updated",
       "escalation_policy": {"id": "{{ escalation_policy_find.ep_id }}", "type": "escalation_policy_reference"}}'
       WHERE id = '{{ service_find.service_id }}'
 
@@ -319,9 +319,9 @@ tests:
       EXEC pagerduty.incidents.incidents.snooze @id = '{{ incident_find.incident_id }}'{% if from_email %}, @"From" = '{{ from_email }}'{% endif %} @@json='{"duration": 600}'
 
   - name: incident_acknowledge
-    description: UPDATE the incident status to acknowledged
+    description: REPLACE the incident status to acknowledged
     sql: >-
-      UPDATE pagerduty.incidents.incidents SET incident = '{"type": "incident_reference", "status": "acknowledged"}'{% if from_email %}, "From" = '{{ from_email }}'{% endif %} WHERE id = '{{ incident_find.incident_id }}'
+      REPLACE pagerduty.incidents.incidents SET incident = '{"type": "incident_reference", "status": "acknowledged"}'{% if from_email %}, "From" = '{{ from_email }}'{% endif %} WHERE id = '{{ incident_find.incident_id }}'
 
   - name: incident_verify_acknowledged
     description: re-read shows acknowledged
@@ -334,10 +334,10 @@ tests:
       contains: ["acknowledged"]
 
   - name: incident_resolve
-    description: UPDATE the incident status to resolved
+    description: REPLACE the incident status to resolved
     always_run: true
     sql: >-
-      UPDATE pagerduty.incidents.incidents SET incident = '{"type": "incident_reference", "status": "resolved"}'{% if from_email %}, "From" = '{{ from_email }}'{% endif %} WHERE id = '{{ incident_find.incident_id }}'
+      REPLACE pagerduty.incidents.incidents SET incident = '{"type": "incident_reference", "status": "resolved"}'{% if from_email %}, "From" = '{{ from_email }}'{% endif %} WHERE id = '{{ incident_find.incident_id }}'
 
   - name: incident_verify_resolved
     description: re-read shows resolved

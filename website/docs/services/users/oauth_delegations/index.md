@@ -173,14 +173,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-delegation_id"><code>delegation_id</code></a></td>
     <td></td>
-    <td>Get details about a specific OAuth delegation.&lt;br /&gt;&lt;br /&gt;This endpoint replaces the deprecated `/users/&#123;id&#125;/sessions/&#123;session_id&#125;` endpoint.&lt;br /&gt;&lt;br /&gt;**Required OAuth Scope:** For Scoped OAuth requests, this operation requires the `oauth_delegations.read` scope.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `oauth_delegations.read`&lt;br /&gt;</td>
+    <td>Get details about a specific OAuth delegation.<br /><br />This endpoint replaces the deprecated `/users/&#123;id&#125;/sessions/&#123;session_id&#125;` endpoint.<br /><br />**Required OAuth Scope:** For Scoped OAuth requests, this operation requires the `oauth_delegations.read` scope.<br /><br />Scoped OAuth requires: `oauth_delegations.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td><a href="#parameter-delegation_type"><code>delegation_type</code></a>, <a href="#parameter-status"><code>status</code></a>, <a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-cursor"><code>cursor</code></a></td>
-    <td>Get a list of OAuth delegations for a specific user.&lt;br /&gt;&lt;br /&gt;This endpoint replaces the deprecated `/users/&#123;id&#125;/sessions` endpoint.&lt;br /&gt;&lt;br /&gt;**Required OAuth Scope:** For Scoped OAuth requests, this operation requires the `oauth_delegations.read` scope.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `oauth_delegations.read`&lt;br /&gt;</td>
+    <td>Get a list of OAuth delegations for a specific user.<br /><br />This endpoint replaces the deprecated `/users/&#123;id&#125;/sessions` endpoint.<br /><br />**Required OAuth Scope:** For Scoped OAuth requests, this operation requires the `oauth_delegations.read` scope.<br /><br />Scoped OAuth requires: `oauth_delegations.read`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -242,7 +242,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get details about a specific OAuth delegation.&lt;br /&gt;&lt;br /&gt;This endpoint replaces the deprecated `/users/&#123;id&#125;/sessions/&#123;session_id&#125;` endpoint.&lt;br /&gt;&lt;br /&gt;**Required OAuth Scope:** For Scoped OAuth requests, this operation requires the `oauth_delegations.read` scope.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `oauth_delegations.read`&lt;br /&gt;
+Get details about a specific OAuth delegation.<br /><br />This endpoint replaces the deprecated `/users/&#123;id&#125;/sessions/&#123;session_id&#125;` endpoint.<br /><br />**Required OAuth Scope:** For Scoped OAuth requests, this operation requires the `oauth_delegations.read` scope.<br /><br />Scoped OAuth requires: `oauth_delegations.read`<br />
 
 ```sql
 SELECT
@@ -262,7 +262,7 @@ AND delegation_id = '{{ delegation_id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-Get a list of OAuth delegations for a specific user.&lt;br /&gt;&lt;br /&gt;This endpoint replaces the deprecated `/users/&#123;id&#125;/sessions` endpoint.&lt;br /&gt;&lt;br /&gt;**Required OAuth Scope:** For Scoped OAuth requests, this operation requires the `oauth_delegations.read` scope.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `oauth_delegations.read`&lt;br /&gt;
+Get a list of OAuth delegations for a specific user.<br /><br />This endpoint replaces the deprecated `/users/&#123;id&#125;/sessions` endpoint.<br /><br />**Required OAuth Scope:** For Scoped OAuth requests, this operation requires the `oauth_delegations.read` scope.<br /><br />Scoped OAuth requires: `oauth_delegations.read`<br />
 
 ```sql
 SELECT

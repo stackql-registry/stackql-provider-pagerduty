@@ -203,35 +203,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Get an existing Incident Workflow&lt;br /&gt;&lt;br /&gt;An Incident Workflow is a sequence of configurable Steps and associated Triggers that can execute automated Actions for a given Incident.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_workflows.read`&lt;br /&gt;</td>
+    <td>Get an existing Incident Workflow<br /><br />An Incident Workflow is a sequence of configurable Steps and associated Triggers that can execute automated Actions for a given Incident.<br /><br />Scoped OAuth requires: `incident_workflows.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a>, <a href="#parameter-total"><code>total</code></a>, <a href="#parameter-query"><code>query</code></a>, <a href="#parameter-include[]"><code>include[]</code></a></td>
-    <td>List existing Incident Workflows.&lt;br /&gt;&lt;br /&gt;This is the best method to use to list all Incident Workflows in your account. If your use case requires listing Incident Workflows associated with a particular Service, you can use the "List Triggers" method to find Incident Workflows configured to start for Incidents in a given Service.&lt;br /&gt;&lt;br /&gt;An Incident Workflow is a sequence of configurable Steps and associated Triggers that can execute automated Actions for a given Incident.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_workflows.read`&lt;br /&gt;</td>
+    <td>List existing Incident Workflows.<br /><br />This is the best method to use to list all Incident Workflows in your account. If your use case requires listing Incident Workflows associated with a particular Service, you can use the "List Triggers" method to find Incident Workflows configured to start for Incidents in a given Service.<br /><br />An Incident Workflow is a sequence of configurable Steps and associated Triggers that can execute automated Actions for a given Incident.<br /><br />Scoped OAuth requires: `incident_workflows.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-incident_workflow"><code>incident_workflow</code></a></td>
     <td></td>
-    <td>Create a new Incident Workflow&lt;br /&gt;&lt;br /&gt;An Incident Workflow is a sequence of configurable Steps and associated Triggers that can execute automated Actions for a given Incident.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_workflows.write`&lt;br /&gt;</td>
+    <td>Create a new Incident Workflow<br /><br />An Incident Workflow is a sequence of configurable Steps and associated Triggers that can execute automated Actions for a given Incident.<br /><br />Scoped OAuth requires: `incident_workflows.write`<br /></td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-incident_workflow"><code>incident_workflow</code></a></td>
     <td></td>
-    <td>Update an Incident Workflow&lt;br /&gt;&lt;br /&gt;An Incident Workflow is a sequence of configurable Steps and associated Triggers that can execute automated Actions for a given Incident.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_workflows.write`&lt;br /&gt;</td>
+    <td>Update an Incident Workflow<br /><br />An Incident Workflow is a sequence of configurable Steps and associated Triggers that can execute automated Actions for a given Incident.<br /><br />Scoped OAuth requires: `incident_workflows.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Delete an existing Incident Workflow&lt;br /&gt;&lt;br /&gt;An Incident Workflow is a sequence of configurable Steps and associated Triggers that can execute automated Actions for a given Incident.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_workflows.write`&lt;br /&gt;</td>
+    <td>Delete an existing Incident Workflow<br /><br />An Incident Workflow is a sequence of configurable Steps and associated Triggers that can execute automated Actions for a given Incident.<br /><br />Scoped OAuth requires: `incident_workflows.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -293,7 +293,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get an existing Incident Workflow&lt;br /&gt;&lt;br /&gt;An Incident Workflow is a sequence of configurable Steps and associated Triggers that can execute automated Actions for a given Incident.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_workflows.read`&lt;br /&gt;
+Get an existing Incident Workflow<br /><br />An Incident Workflow is a sequence of configurable Steps and associated Triggers that can execute automated Actions for a given Incident.<br /><br />Scoped OAuth requires: `incident_workflows.read`<br />
 
 ```sql
 SELECT
@@ -315,7 +315,7 @@ WHERE id = '{{ id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List existing Incident Workflows.&lt;br /&gt;&lt;br /&gt;This is the best method to use to list all Incident Workflows in your account. If your use case requires listing Incident Workflows associated with a particular Service, you can use the "List Triggers" method to find Incident Workflows configured to start for Incidents in a given Service.&lt;br /&gt;&lt;br /&gt;An Incident Workflow is a sequence of configurable Steps and associated Triggers that can execute automated Actions for a given Incident.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_workflows.read`&lt;br /&gt;
+List existing Incident Workflows.<br /><br />This is the best method to use to list all Incident Workflows in your account. If your use case requires listing Incident Workflows associated with a particular Service, you can use the "List Triggers" method to find Incident Workflows configured to start for Incidents in a given Service.<br /><br />An Incident Workflow is a sequence of configurable Steps and associated Triggers that can execute automated Actions for a given Incident.<br /><br />Scoped OAuth requires: `incident_workflows.read`<br />
 
 ```sql
 SELECT
@@ -353,7 +353,7 @@ AND include[] = '{{ include[] }}'
 >
 <TabItem value="create">
 
-Create a new Incident Workflow&lt;br /&gt;&lt;br /&gt;An Incident Workflow is a sequence of configurable Steps and associated Triggers that can execute automated Actions for a given Incident.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_workflows.write`&lt;br /&gt;
+Create a new Incident Workflow<br /><br />An Incident Workflow is a sequence of configurable Steps and associated Triggers that can execute automated Actions for a given Incident.<br /><br />Scoped OAuth requires: `incident_workflows.write`<br />
 
 ```sql
 INSERT INTO pagerduty.incident_workflows.incident_workflows (
@@ -414,20 +414,20 @@ incident_workflow
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
-Update an Incident Workflow&lt;br /&gt;&lt;br /&gt;An Incident Workflow is a sequence of configurable Steps and associated Triggers that can execute automated Actions for a given Incident.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_workflows.write`&lt;br /&gt;
+Update an Incident Workflow<br /><br />An Incident Workflow is a sequence of configurable Steps and associated Triggers that can execute automated Actions for a given Incident.<br /><br />Scoped OAuth requires: `incident_workflows.write`<br />
 
 ```sql
-UPDATE pagerduty.incident_workflows.incident_workflows
+REPLACE pagerduty.incident_workflows.incident_workflows
 SET 
 incident_workflow = '{{ incident_workflow }}'
 WHERE 
@@ -450,7 +450,7 @@ incident_workflow;
 >
 <TabItem value="delete">
 
-Delete an existing Incident Workflow&lt;br /&gt;&lt;br /&gt;An Incident Workflow is a sequence of configurable Steps and associated Triggers that can execute automated Actions for a given Incident.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_workflows.write`&lt;br /&gt;
+Delete an existing Incident Workflow<br /><br />An Incident Workflow is a sequence of configurable Steps and associated Triggers that can execute automated Actions for a given Incident.<br /><br />Scoped OAuth requires: `incident_workflows.write`<br />
 
 ```sql
 DELETE FROM pagerduty.incident_workflows.incident_workflows

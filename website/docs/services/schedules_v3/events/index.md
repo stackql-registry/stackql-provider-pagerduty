@@ -90,7 +90,7 @@ Event retrieved successfully
 <tr>
     <td><CopyableCode code="recurrence" /></td>
     <td><code>array</code></td>
-    <td>RFC 5545 recurrence rules defining the repeating pattern. This must be an array containing:  &lt;br /&gt; - Exactly one &lt;b&gt;RRULE&lt;/b&gt; &lt;br /&gt;- Zero or more &lt;b&gt;EXDATE&lt;/b&gt; &lt;br /&gt;- Zero or more &lt;b&gt;RDATE&lt;/b&gt;</td>
+    <td>RFC 5545 recurrence rules defining the repeating pattern. This must be an array containing:  <br /> - Exactly one &lt;b&gt;RRULE&lt;/b&gt; <br />- Zero or more &lt;b&gt;EXDATE&lt;/b&gt; <br />- Zero or more &lt;b&gt;RDATE&lt;/b&gt;</td>
 </tr>
 <tr>
     <td><CopyableCode code="self" /></td>
@@ -161,7 +161,7 @@ Events retrieved successfully
 <tr>
     <td><CopyableCode code="recurrence" /></td>
     <td><code>array</code></td>
-    <td>RFC 5545 recurrence rules defining the repeating pattern. This must be an array containing:  &lt;br /&gt; - Exactly one &lt;b&gt;RRULE&lt;/b&gt; &lt;br /&gt;- Zero or more &lt;b&gt;EXDATE&lt;/b&gt; &lt;br /&gt;- Zero or more &lt;b&gt;RDATE&lt;/b&gt;</td>
+    <td>RFC 5545 recurrence rules defining the repeating pattern. This must be an array containing:  <br /> - Exactly one &lt;b&gt;RRULE&lt;/b&gt; <br />- Zero or more &lt;b&gt;EXDATE&lt;/b&gt; <br />- Zero or more &lt;b&gt;RDATE&lt;/b&gt;</td>
 </tr>
 <tr>
     <td><CopyableCode code="self" /></td>
@@ -203,35 +203,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-rotation_id"><code>rotation_id</code></a>, <a href="#parameter-event_id"><code>event_id</code></a></td>
     <td></td>
-    <td>&lt;!-- theme: info --&gt;&lt;br /&gt;&lt;br /&gt;&gt; **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**&lt;br /&gt;&gt;&lt;br /&gt;&gt; 1. **Update your automations** to use the V3 API for all new shift-based schedules&lt;br /&gt;&gt; 2. **Keep the V2 endpoint** for your existing schedules&lt;br /&gt;&gt;&lt;br /&gt;&gt; An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. &#91;Learn more&#93;(https:​//support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).&lt;br /&gt;&lt;br /&gt;Retrieve a specific event by ID.&lt;br /&gt;</td>
+    <td>&lt;!-- theme: info --&gt;<br /><br />&gt; **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**<br />&gt;<br />&gt; 1. **Update your automations** to use the V3 API for all new shift-based schedules<br />&gt; 2. **Keep the V2 endpoint** for your existing schedules<br />&gt;<br />&gt; An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. &#91;Learn more&#93;(https:​//support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).<br /><br />Retrieve a specific event by ID.<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-rotation_id"><code>rotation_id</code></a></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a></td>
-    <td>&lt;!-- theme: info --&gt;&lt;br /&gt;&lt;br /&gt;&gt; **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**&lt;br /&gt;&gt;&lt;br /&gt;&gt; 1. **Update your automations** to use the V3 API for all new shift-based schedules&lt;br /&gt;&gt; 2. **Keep the V2 endpoint** for your existing schedules&lt;br /&gt;&gt;&lt;br /&gt;&gt; An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. &#91;Learn more&#93;(https:​//support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).&lt;br /&gt;&lt;br /&gt;Retrieve all events for a rotation, ordered by start time.&lt;br /&gt;</td>
+    <td>&lt;!-- theme: info --&gt;<br /><br />&gt; **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**<br />&gt;<br />&gt; 1. **Update your automations** to use the V3 API for all new shift-based schedules<br />&gt; 2. **Keep the V2 endpoint** for your existing schedules<br />&gt;<br />&gt; An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. &#91;Learn more&#93;(https:​//support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).<br /><br />Retrieve all events for a rotation, ordered by start time.<br /></td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-rotation_id"><code>rotation_id</code></a>, <a href="#parameter-event"><code>event</code></a></td>
     <td></td>
-    <td>&lt;!-- theme: info --&gt;&lt;br /&gt;&lt;br /&gt;&gt; **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**&lt;br /&gt;&gt;&lt;br /&gt;&gt; 1. **Update your automations** to use the V3 API for all new shift-based schedules&lt;br /&gt;&gt; 2. **Keep the V2 endpoint** for your existing schedules&lt;br /&gt;&gt;&lt;br /&gt;&gt; An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. &#91;Learn more&#93;(https:​//support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).&lt;br /&gt;&lt;br /&gt;Create a new event that defines when and how users are on-call within&lt;br /&gt;a rotation.&lt;br /&gt;&lt;br /&gt;**Constraints:**&lt;br /&gt;- Maximum 5 events per rotation&lt;br /&gt;- Events within a rotation cannot overlap&lt;br /&gt;- `effective_since` must be in the future (past values are clamped to now)&lt;br /&gt;- All users referenced in `assignment_strategy.members` must exist and&lt;br /&gt;  belong to the account&lt;br /&gt;</td>
+    <td>&lt;!-- theme: info --&gt;<br /><br />&gt; **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**<br />&gt;<br />&gt; 1. **Update your automations** to use the V3 API for all new shift-based schedules<br />&gt; 2. **Keep the V2 endpoint** for your existing schedules<br />&gt;<br />&gt; An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. &#91;Learn more&#93;(https:​//support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).<br /><br />Create a new event that defines when and how users are on-call within<br />a rotation.<br /><br />**Constraints:**<br />- Maximum 5 events per rotation<br />- Events within a rotation cannot overlap<br />- `effective_since` must be in the future (past values are clamped to now)<br />- All users referenced in `assignment_strategy.members` must exist and<br />  belong to the account<br /></td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-rotation_id"><code>rotation_id</code></a>, <a href="#parameter-event_id"><code>event_id</code></a>, <a href="#parameter-event"><code>event</code></a></td>
     <td></td>
-    <td>&lt;!-- theme: info --&gt;&lt;br /&gt;&lt;br /&gt;&gt; **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**&lt;br /&gt;&gt;&lt;br /&gt;&gt; 1. **Update your automations** to use the V3 API for all new shift-based schedules&lt;br /&gt;&gt; 2. **Keep the V2 endpoint** for your existing schedules&lt;br /&gt;&gt;&lt;br /&gt;&gt; An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. &#91;Learn more&#93;(https:​//support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).&lt;br /&gt;&lt;br /&gt;Update an existing event.&lt;br /&gt;&lt;br /&gt;**Restrictions based on event timing:**&lt;br /&gt;- **Past events** (effective_until in the past): Cannot be modified&lt;br /&gt;- **Active events** (currently producing shifts): Can only update&lt;br /&gt;  `effective_until`&lt;br /&gt;- **Future events** (effective_since in the future): All fields can&lt;br /&gt;  be updated&lt;br /&gt;</td>
+    <td>&lt;!-- theme: info --&gt;<br /><br />&gt; **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**<br />&gt;<br />&gt; 1. **Update your automations** to use the V3 API for all new shift-based schedules<br />&gt; 2. **Keep the V2 endpoint** for your existing schedules<br />&gt;<br />&gt; An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. &#91;Learn more&#93;(https:​//support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).<br /><br />Update an existing event.<br /><br />**Restrictions based on event timing:**<br />- **Past events** (effective_until in the past): Cannot be modified<br />- **Active events** (currently producing shifts): Can only update<br />  `effective_until`<br />- **Future events** (effective_since in the future): All fields can<br />  be updated<br /></td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-rotation_id"><code>rotation_id</code></a>, <a href="#parameter-event_id"><code>event_id</code></a></td>
     <td></td>
-    <td>&lt;!-- theme: info --&gt;&lt;br /&gt;&lt;br /&gt;&gt; **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**&lt;br /&gt;&gt;&lt;br /&gt;&gt; 1. **Update your automations** to use the V3 API for all new shift-based schedules&lt;br /&gt;&gt; 2. **Keep the V2 endpoint** for your existing schedules&lt;br /&gt;&gt;&lt;br /&gt;&gt; An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. &#91;Learn more&#93;(https:​//support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).&lt;br /&gt;&lt;br /&gt;Delete an event from a rotation.&lt;br /&gt;</td>
+    <td>&lt;!-- theme: info --&gt;<br /><br />&gt; **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**<br />&gt;<br />&gt; 1. **Update your automations** to use the V3 API for all new shift-based schedules<br />&gt; 2. **Keep the V2 endpoint** for your existing schedules<br />&gt;<br />&gt; An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. &#91;Learn more&#93;(https:​//support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).<br /><br />Delete an event from a rotation.<br /></td>
 </tr>
 </tbody>
 </table>
@@ -288,7 +288,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-&lt;!-- theme: info --&gt;&lt;br /&gt;&lt;br /&gt;&gt; **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**&lt;br /&gt;&gt;&lt;br /&gt;&gt; 1. **Update your automations** to use the V3 API for all new shift-based schedules&lt;br /&gt;&gt; 2. **Keep the V2 endpoint** for your existing schedules&lt;br /&gt;&gt;&lt;br /&gt;&gt; An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. &#91;Learn more&#93;(https:​//support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).&lt;br /&gt;&lt;br /&gt;Retrieve a specific event by ID.&lt;br /&gt;
+&lt;!-- theme: info --&gt;<br /><br />&gt; **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**<br />&gt;<br />&gt; 1. **Update your automations** to use the V3 API for all new shift-based schedules<br />&gt; 2. **Keep the V2 endpoint** for your existing schedules<br />&gt;<br />&gt; An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. &#91;Learn more&#93;(https:​//support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).<br /><br />Retrieve a specific event by ID.<br />
 
 ```sql
 SELECT
@@ -312,7 +312,7 @@ AND event_id = '{{ event_id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-&lt;!-- theme: info --&gt;&lt;br /&gt;&lt;br /&gt;&gt; **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**&lt;br /&gt;&gt;&lt;br /&gt;&gt; 1. **Update your automations** to use the V3 API for all new shift-based schedules&lt;br /&gt;&gt; 2. **Keep the V2 endpoint** for your existing schedules&lt;br /&gt;&gt;&lt;br /&gt;&gt; An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. &#91;Learn more&#93;(https:​//support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).&lt;br /&gt;&lt;br /&gt;Retrieve all events for a rotation, ordered by start time.&lt;br /&gt;
+&lt;!-- theme: info --&gt;<br /><br />&gt; **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**<br />&gt;<br />&gt; 1. **Update your automations** to use the V3 API for all new shift-based schedules<br />&gt; 2. **Keep the V2 endpoint** for your existing schedules<br />&gt;<br />&gt; An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. &#91;Learn more&#93;(https:​//support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).<br /><br />Retrieve all events for a rotation, ordered by start time.<br />
 
 ```sql
 SELECT
@@ -349,7 +349,7 @@ AND offset = '{{ offset }}'
 >
 <TabItem value="create">
 
-&lt;!-- theme: info --&gt;&lt;br /&gt;&lt;br /&gt;&gt; **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**&lt;br /&gt;&gt;&lt;br /&gt;&gt; 1. **Update your automations** to use the V3 API for all new shift-based schedules&lt;br /&gt;&gt; 2. **Keep the V2 endpoint** for your existing schedules&lt;br /&gt;&gt;&lt;br /&gt;&gt; An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. &#91;Learn more&#93;(https:​//support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).&lt;br /&gt;&lt;br /&gt;Create a new event that defines when and how users are on-call within&lt;br /&gt;a rotation.&lt;br /&gt;&lt;br /&gt;**Constraints:**&lt;br /&gt;- Maximum 5 events per rotation&lt;br /&gt;- Events within a rotation cannot overlap&lt;br /&gt;- `effective_since` must be in the future (past values are clamped to now)&lt;br /&gt;- All users referenced in `assignment_strategy.members` must exist and&lt;br /&gt;  belong to the account&lt;br /&gt;
+&lt;!-- theme: info --&gt;<br /><br />&gt; **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**<br />&gt;<br />&gt; 1. **Update your automations** to use the V3 API for all new shift-based schedules<br />&gt; 2. **Keep the V2 endpoint** for your existing schedules<br />&gt;<br />&gt; An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. &#91;Learn more&#93;(https:​//support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).<br /><br />Create a new event that defines when and how users are on-call within<br />a rotation.<br /><br />**Constraints:**<br />- Maximum 5 events per rotation<br />- Events within a rotation cannot overlap<br />- `effective_since` must be in the future (past values are clamped to now)<br />- All users referenced in `assignment_strategy.members` must exist and<br />  belong to the account<br />
 
 ```sql
 INSERT INTO pagerduty.schedules_v3.events (
@@ -402,20 +402,20 @@ event
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
-&lt;!-- theme: info --&gt;&lt;br /&gt;&lt;br /&gt;&gt; **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**&lt;br /&gt;&gt;&lt;br /&gt;&gt; 1. **Update your automations** to use the V3 API for all new shift-based schedules&lt;br /&gt;&gt; 2. **Keep the V2 endpoint** for your existing schedules&lt;br /&gt;&gt;&lt;br /&gt;&gt; An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. &#91;Learn more&#93;(https:​//support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).&lt;br /&gt;&lt;br /&gt;Update an existing event.&lt;br /&gt;&lt;br /&gt;**Restrictions based on event timing:**&lt;br /&gt;- **Past events** (effective_until in the past): Cannot be modified&lt;br /&gt;- **Active events** (currently producing shifts): Can only update&lt;br /&gt;  `effective_until`&lt;br /&gt;- **Future events** (effective_since in the future): All fields can&lt;br /&gt;  be updated&lt;br /&gt;
+&lt;!-- theme: info --&gt;<br /><br />&gt; **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**<br />&gt;<br />&gt; 1. **Update your automations** to use the V3 API for all new shift-based schedules<br />&gt; 2. **Keep the V2 endpoint** for your existing schedules<br />&gt;<br />&gt; An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. &#91;Learn more&#93;(https:​//support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).<br /><br />Update an existing event.<br /><br />**Restrictions based on event timing:**<br />- **Past events** (effective_until in the past): Cannot be modified<br />- **Active events** (currently producing shifts): Can only update<br />  `effective_until`<br />- **Future events** (effective_since in the future): All fields can<br />  be updated<br />
 
 ```sql
-UPDATE pagerduty.schedules_v3.events
+REPLACE pagerduty.schedules_v3.events
 SET 
 event = '{{ event }}'
 WHERE 
@@ -440,7 +440,7 @@ event;
 >
 <TabItem value="delete">
 
-&lt;!-- theme: info --&gt;&lt;br /&gt;&lt;br /&gt;&gt; **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**&lt;br /&gt;&gt;&lt;br /&gt;&gt; 1. **Update your automations** to use the V3 API for all new shift-based schedules&lt;br /&gt;&gt; 2. **Keep the V2 endpoint** for your existing schedules&lt;br /&gt;&gt;&lt;br /&gt;&gt; An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. &#91;Learn more&#93;(https:​//support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).&lt;br /&gt;&lt;br /&gt;Delete an event from a rotation.&lt;br /&gt;
+&lt;!-- theme: info --&gt;<br /><br />&gt; **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**<br />&gt;<br />&gt; 1. **Update your automations** to use the V3 API for all new shift-based schedules<br />&gt; 2. **Keep the V2 endpoint** for your existing schedules<br />&gt;<br />&gt; An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. &#91;Learn more&#93;(https:​//support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).<br /><br />Delete an event from a rotation.<br />
 
 ```sql
 DELETE FROM pagerduty.schedules_v3.events

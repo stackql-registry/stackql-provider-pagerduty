@@ -94,21 +94,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Retrieve a list of Notification Subscribers on the Incident.&lt;br /&gt;&lt;br /&gt;&lt;!-- theme: warning --&gt;&lt;br /&gt;&gt; Users must be added through `POST /incident/&#123;id&#125;/status_updates/subscribers` to be returned from this endpoint.&lt;br /&gt;Scoped OAuth requires: `subscribers.read`&lt;br /&gt;</td>
+    <td>Retrieve a list of Notification Subscribers on the Incident.<br /><br />&lt;!-- theme: warning --&gt;<br />&gt; Users must be added through `POST /incident/&#123;id&#125;/status_updates/subscribers` to be returned from this endpoint.<br />Scoped OAuth requires: `subscribers.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-subscribers"><code>subscribers</code></a></td>
     <td></td>
-    <td>Subscribe the given entities to Incident Status Update Notifications.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `subscribers.write`&lt;br /&gt;</td>
+    <td>Subscribe the given entities to Incident Status Update Notifications.<br /><br />Scoped OAuth requires: `subscribers.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#unsubscribe"><CopyableCode code="unsubscribe" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-subscribers"><code>subscribers</code></a></td>
     <td></td>
-    <td>Unsubscribes the matching Subscribers from Incident Status Update Notifications.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `subscribers.write`&lt;br /&gt;</td>
+    <td>Unsubscribes the matching Subscribers from Incident Status Update Notifications.<br /><br />Scoped OAuth requires: `subscribers.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -144,7 +144,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Retrieve a list of Notification Subscribers on the Incident.&lt;br /&gt;&lt;br /&gt;&lt;!-- theme: warning --&gt;&lt;br /&gt;&gt; Users must be added through `POST /incident/&#123;id&#125;/status_updates/subscribers` to be returned from this endpoint.&lt;br /&gt;Scoped OAuth requires: `subscribers.read`&lt;br /&gt;
+Retrieve a list of Notification Subscribers on the Incident.<br /><br />&lt;!-- theme: warning --&gt;<br />&gt; Users must be added through `POST /incident/&#123;id&#125;/status_updates/subscribers` to be returned from this endpoint.<br />Scoped OAuth requires: `subscribers.read`<br />
 
 ```sql
 SELECT
@@ -171,7 +171,7 @@ WHERE id = '{{ id }}' -- required
 >
 <TabItem value="create">
 
-Subscribe the given entities to Incident Status Update Notifications.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `subscribers.write`&lt;br /&gt;
+Subscribe the given entities to Incident Status Update Notifications.<br /><br />Scoped OAuth requires: `subscribers.write`<br />
 
 ```sql
 INSERT INTO pagerduty.incidents.status_update_subscribers (
@@ -214,7 +214,7 @@ subscriptions
 >
 <TabItem value="unsubscribe">
 
-Unsubscribes the matching Subscribers from Incident Status Update Notifications.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `subscribers.write`&lt;br /&gt;
+Unsubscribes the matching Subscribers from Incident Status Update Notifications.<br /><br />Scoped OAuth requires: `subscribers.write`<br />
 
 ```sql
 EXEC pagerduty.incidents.status_update_subscribers.unsubscribe 

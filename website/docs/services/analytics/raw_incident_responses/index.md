@@ -109,7 +109,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Provides enriched responder data for a single incident.&lt;br /&gt;&lt;br /&gt;Example metrics include Time to Respond, Responder Type, and Response Status. See metric definitions below.&lt;br /&gt;&lt;br /&gt;&lt;!-- theme: info --&gt;&lt;br /&gt;&gt; **Note:** Data availability reflects &#91;pipeline processing cycles&#93;(https:​//support.pagerduty.com/main/docs/insights#:~:text=Data%20Update%20Schedule) and is generally within 24 hours under normal conditions.&lt;br /&gt;Scoped OAuth requires: `analytics.read`&lt;br /&gt;</td>
+    <td>Provides enriched responder data for a single incident.<br /><br />Example metrics include Time to Respond, Responder Type, and Response Status. See metric definitions below.<br /><br />&lt;!-- theme: info --&gt;<br />&gt; **Note:** Data availability reflects &#91;pipeline processing cycles&#93;(https:​//support.pagerduty.com/main/docs/insights#:~:text=Data%20Update%20Schedule) and is generally within 24 hours under normal conditions.<br />Scoped OAuth requires: `analytics.read`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -145,7 +145,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Provides enriched responder data for a single incident.&lt;br /&gt;&lt;br /&gt;Example metrics include Time to Respond, Responder Type, and Response Status. See metric definitions below.&lt;br /&gt;&lt;br /&gt;&lt;!-- theme: info --&gt;&lt;br /&gt;&gt; **Note:** Data availability reflects &#91;pipeline processing cycles&#93;(https:​//support.pagerduty.com/main/docs/insights#:~:text=Data%20Update%20Schedule) and is generally within 24 hours under normal conditions.&lt;br /&gt;Scoped OAuth requires: `analytics.read`&lt;br /&gt;
+Provides enriched responder data for a single incident.<br /><br />Example metrics include Time to Respond, Responder Type, and Response Status. See metric definitions below.<br /><br />&lt;!-- theme: info --&gt;<br />&gt; **Note:** Data availability reflects &#91;pipeline processing cycles&#93;(https:​//support.pagerduty.com/main/docs/insights#:~:text=Data%20Update%20Schedule) and is generally within 24 hours under normal conditions.<br />Scoped OAuth requires: `analytics.read`<br />
 
 ```sql
 SELECT

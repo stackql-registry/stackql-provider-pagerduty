@@ -173,35 +173,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Get details of a specific OAuth client by ID.&lt;br /&gt;&lt;br /&gt;Requires admin or owner role permissions.&lt;br /&gt;</td>
+    <td>Get details of a specific OAuth client by ID.<br /><br />Requires admin or owner role permissions.<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>List all OAuth clients for webhook subscriptions. Maximum of 10 clients per account.&lt;br /&gt;&lt;br /&gt;Requires admin or owner role permissions.&lt;br /&gt;</td>
+    <td>List all OAuth clients for webhook subscriptions. Maximum of 10 clients per account.<br /><br />Requires admin or owner role permissions.<br /></td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-oauth_client"><code>oauth_client</code></a></td>
     <td></td>
-    <td>Create a new OAuth client for webhook subscriptions. The client credentials will be validated by attempting to obtain an access token before creation.&lt;br /&gt;&lt;br /&gt;Requires admin or owner role permissions.&lt;br /&gt;&lt;br /&gt;Maximum of 10 OAuth clients per account.&lt;br /&gt;</td>
+    <td>Create a new OAuth client for webhook subscriptions. The client credentials will be validated by attempting to obtain an access token before creation.<br /><br />Requires admin or owner role permissions.<br /><br />Maximum of 10 OAuth clients per account.<br /></td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-oauth_client"><code>oauth_client</code></a></td>
     <td></td>
-    <td>Update an existing OAuth client. Any change will trigger token validation with the OAuth server.&lt;br /&gt;&lt;br /&gt;Requires admin or owner role permissions.&lt;br /&gt;</td>
+    <td>Update an existing OAuth client. Any change will trigger token validation with the OAuth server.<br /><br />Requires admin or owner role permissions.<br /></td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Delete an OAuth client. This will also remove the OAuth client association from any webhook subscriptions using it.&lt;br /&gt;&lt;br /&gt;Requires admin or owner role permissions.&lt;br /&gt;</td>
+    <td>Delete an OAuth client. This will also remove the OAuth client association from any webhook subscriptions using it.<br /><br />Requires admin or owner role permissions.<br /></td>
 </tr>
 </tbody>
 </table>
@@ -238,7 +238,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get details of a specific OAuth client by ID.&lt;br /&gt;&lt;br /&gt;Requires admin or owner role permissions.&lt;br /&gt;
+Get details of a specific OAuth client by ID.<br /><br />Requires admin or owner role permissions.<br />
 
 ```sql
 SELECT
@@ -257,7 +257,7 @@ WHERE id = '{{ id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List all OAuth clients for webhook subscriptions. Maximum of 10 clients per account.&lt;br /&gt;&lt;br /&gt;Requires admin or owner role permissions.&lt;br /&gt;
+List all OAuth clients for webhook subscriptions. Maximum of 10 clients per account.<br /><br />Requires admin or owner role permissions.<br />
 
 ```sql
 SELECT
@@ -287,7 +287,7 @@ FROM pagerduty.webhooks.oauth_clients
 >
 <TabItem value="create">
 
-Create a new OAuth client for webhook subscriptions. The client credentials will be validated by attempting to obtain an access token before creation.&lt;br /&gt;&lt;br /&gt;Requires admin or owner role permissions.&lt;br /&gt;&lt;br /&gt;Maximum of 10 OAuth clients per account.&lt;br /&gt;
+Create a new OAuth client for webhook subscriptions. The client credentials will be validated by attempting to obtain an access token before creation.<br /><br />Requires admin or owner role permissions.<br /><br />Maximum of 10 OAuth clients per account.<br />
 
 ```sql
 INSERT INTO pagerduty.webhooks.oauth_clients (
@@ -319,20 +319,20 @@ oauth_client
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
-Update an existing OAuth client. Any change will trigger token validation with the OAuth server.&lt;br /&gt;&lt;br /&gt;Requires admin or owner role permissions.&lt;br /&gt;
+Update an existing OAuth client. Any change will trigger token validation with the OAuth server.<br /><br />Requires admin or owner role permissions.<br />
 
 ```sql
-UPDATE pagerduty.webhooks.oauth_clients
+REPLACE pagerduty.webhooks.oauth_clients
 SET 
 oauth_client = '{{ oauth_client }}'
 WHERE 
@@ -355,7 +355,7 @@ oauth_client;
 >
 <TabItem value="delete">
 
-Delete an OAuth client. This will also remove the OAuth client association from any webhook subscriptions using it.&lt;br /&gt;&lt;br /&gt;Requires admin or owner role permissions.&lt;br /&gt;
+Delete an OAuth client. This will also remove the OAuth client association from any webhook subscriptions using it.<br /><br />Requires admin or owner role permissions.<br />
 
 ```sql
 DELETE FROM pagerduty.webhooks.oauth_clients

@@ -185,7 +185,7 @@ WHERE since = '2026-09-08T00:00:00Z' AND until = '2026-09-15T00:00:00Z';
 
 ### Provision, mutate and tear down
 
-Mutations use the same SQL grammar - `INSERT` creates a resource, `UPDATE` changes it and `DELETE` removes it. Request bodies keep the API's wrapper shape (`{"team": {...}}`), passed as a JSON string in the wrapper column. A team, an escalation policy and a service end to end:
+Mutations use the same SQL grammar - `INSERT` creates a resource, `REPLACE` changes it (PagerDuty updates are PUTs, which map to `REPLACE`) and `DELETE` removes it. Request bodies keep the API's wrapper shape (`{"team": {...}}`), passed as a JSON string in the wrapper column. A team, an escalation policy and a service end to end:
 
 ```sql
 -- create a team
@@ -213,7 +213,7 @@ INSERT INTO pagerduty.services.integrations (id, integration)
 SELECT 'PSVCXXX', '{"type": "events_api_v2_inbound_integration", "name": "Checkout monitors"}';
 
 -- change the service description
-UPDATE pagerduty.services.services
+REPLACE pagerduty.services.services
 SET service = '{"type": "service", "description": "Customer checkout and payment flow",
                 "escalation_policy": {"id": "PEPXXXX", "type": "escalation_policy_reference"}}'
 WHERE id = 'PSVCXXX';
@@ -240,7 +240,7 @@ DELETE FROM pagerduty.teams.members WHERE id = 'PTEAMXX' AND user_id = 'PUSERXX'
 Acknowledge and resolve are status updates on the incident; snooze is an `EXEC` whose body is passed as raw JSON because its `duration` attribute is integer-typed:
 
 ```sql
-UPDATE pagerduty.incidents.incidents
+REPLACE pagerduty.incidents.incidents
 SET incident = '{"type": "incident_reference", "status": "acknowledged"}', "From" = 'ops@example.com'
 WHERE id = 'PINCXXX';
 
@@ -249,7 +249,7 @@ EXEC pagerduty.incidents.incidents.snooze @id = 'PINCXXX', @"From" = 'ops@exampl
 INSERT INTO pagerduty.incidents.notes (id, note, "From")
 SELECT 'PINCXXX', '{"content": "Rolling back the 14:05 deploy"}', 'ops@example.com';
 
-UPDATE pagerduty.incidents.incidents
+REPLACE pagerduty.incidents.incidents
 SET incident = '{"type": "incident_reference", "status": "resolved"}', "From" = 'ops@example.com'
 WHERE id = 'PINCXXX';
 ```

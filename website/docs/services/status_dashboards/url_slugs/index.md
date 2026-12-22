@@ -89,7 +89,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-url_slug"><code>url_slug</code></a></td>
     <td></td>
-    <td>Get a Status Dashboard by its PagerDuty `url_slug`.  A `url_slug` is a human-readable reference&lt;br /&gt;for a custom Status Dashboard that may be created or changed in the UI. It will generally be a `dash-separated-string-like-this`.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_dashboards.read`&lt;br /&gt;</td>
+    <td>Get a Status Dashboard by its PagerDuty `url_slug`.  A `url_slug` is a human-readable reference<br />for a custom Status Dashboard that may be created or changed in the UI. It will generally be a `dash-separated-string-like-this`.<br /><br />Scoped OAuth requires: `status_dashboards.read`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -125,7 +125,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a Status Dashboard by its PagerDuty `url_slug`.  A `url_slug` is a human-readable reference&lt;br /&gt;for a custom Status Dashboard that may be created or changed in the UI. It will generally be a `dash-separated-string-like-this`.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_dashboards.read`&lt;br /&gt;
+Get a Status Dashboard by its PagerDuty `url_slug`.  A `url_slug` is a human-readable reference<br />for a custom Status Dashboard that may be created or changed in the UI. It will generally be a `dash-separated-string-like-this`.<br /><br />Scoped OAuth requires: `status_dashboards.read`<br />
 
 ```sql
 SELECT

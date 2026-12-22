@@ -11,7 +11,7 @@
 //   - array query parameters (statuses[]) reaching the wire
 //   - cursor pagination (audit records: two pages followed via next_cursor)
 //   - ORDER BY / LIMIT pushdown to sort_by / limit (reported, not required)
-//   - a full team INSERT / SELECT / UPDATE / DELETE lifecycle with the
+//   - a full team INSERT / SELECT / REPLACE / DELETE lifecycle with the
 //     {team: {...}} wire body (naive request body translate)
 //   - team membership add (PUT mapped as INSERT) and remove
 //   - an incident INSERT carrying the From header through the from_email alias
@@ -176,7 +176,7 @@ try {
   check('audit records: 3 rows across 2 cursor pages', r.rows && r.rows.length === 3, r.err || `got ${r.rows?.length}`);
   check('second page requested with cursor=next_cursor', auditCalls.length === 2 && qget(auditCalls[1], 'cursor')[0] === AUDIT_CURSOR, JSON.stringify(auditCalls.map((c) => c.query)));
 
-  // --- team lifecycle (INSERT / SELECT / UPDATE / DELETE)
+  // --- team lifecycle (INSERT / SELECT / REPLACE / DELETE)
   mark = log.length;
   r = await runSql(`INSERT INTO pagerduty.teams.teams (team) SELECT '{"type": "team", "name": "stackql-smoke-int", "description": "integration test"}'`);
   const postTeam = calls(mark, 'POST', '/teams');
@@ -188,11 +188,11 @@ try {
   const newTeamId = created?.id;
   if (newTeamId) {
     mark = log.length;
-    r = await runSql(`UPDATE pagerduty.teams.teams SET team = '{"type": "team", "name": "stackql-smoke-int-renamed"}' WHERE id = '${newTeamId}'`);
+    r = await runSql(`REPLACE pagerduty.teams.teams SET team = '{"type": "team", "name": "stackql-smoke-int-renamed"}' WHERE id = '${newTeamId}'`);
     const putTeam = calls(mark, 'PUT', `/teams/${newTeamId}`);
-    check('team UPDATE puts {team: {...}} to /teams/{id}', !r.err && putTeam.length === 1 && putTeam[0].body?.team?.name === 'stackql-smoke-int-renamed', r.err || JSON.stringify(putTeam.map((c) => c.body)));
+    check('team REPLACE puts {team: {...}} to /teams/{id}', !r.err && putTeam.length === 1 && putTeam[0].body?.team?.name === 'stackql-smoke-int-renamed', r.err || JSON.stringify(putTeam.map((c) => c.body)));
     r = await runSql(`SELECT name, description FROM pagerduty.teams.teams WHERE id = '${newTeamId}'`);
-    check('team reflects UPDATE', r.rows && r.rows.length === 1 && r.rows[0].name === 'stackql-smoke-int-renamed', r.err || JSON.stringify(r.rows));
+    check('team reflects REPLACE', r.rows && r.rows.length === 1 && r.rows[0].name === 'stackql-smoke-int-renamed', r.err || JSON.stringify(r.rows));
     mark = log.length;
     r = await runSql(`DELETE FROM pagerduty.teams.teams WHERE id = '${newTeamId}'`);
     check('team DELETE -> DELETE /teams/{id} (204)', !r.err && calls(mark, 'DELETE', `/teams/${newTeamId}`).length === 1, r.err || JSON.stringify(log.slice(mark)));
@@ -226,9 +226,9 @@ try {
     const snooze = calls(mark, 'POST', `/incidents/${smokeInc.id}/snooze`);
     check('EXEC snooze with @@json posts {duration: 3600} as an integer', !r.err && snooze.length === 1 && snooze[0].body?.duration === 3600, r.err || JSON.stringify(log.slice(mark)));
     mark = log.length;
-    r = await runSql(`UPDATE pagerduty.incidents.incidents SET incident = '{"type": "incident_reference", "status": "resolved"}', "From" = 'mock.user@example.com' WHERE id = '${smokeInc.id}'`);
+    r = await runSql(`REPLACE pagerduty.incidents.incidents SET incident = '{"type": "incident_reference", "status": "resolved"}', "From" = 'mock.user@example.com' WHERE id = '${smokeInc.id}'`);
     const putInc = calls(mark, 'PUT', `/incidents/${smokeInc.id}`);
-    check('incident UPDATE (resolve) puts {incident: {status}} with From', !r.err && putInc.length === 1 && putInc[0].body?.incident?.status === 'resolved' && putInc[0].from === 'mock.user@example.com', r.err || JSON.stringify(log.slice(mark)));
+    check('incident REPLACE (resolve) puts {incident: {status}} with From', !r.err && putInc.length === 1 && putInc[0].body?.incident?.status === 'resolved' && putInc[0].from === 'mock.user@example.com', r.err || JSON.stringify(log.slice(mark)));
     r = await runSql(`SELECT status, resolved_at FROM pagerduty.incidents.incidents WHERE id = '${smokeInc.id}'`);
     check('incident reflects resolve', r.rows && r.rows[0]?.status === 'resolved' && !!r.rows[0].resolved_at, r.err || JSON.stringify(r.rows));
     mark = log.length;

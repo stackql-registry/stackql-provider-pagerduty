@@ -95,7 +95,7 @@ Invocation information
 <tr>
     <td><CopyableCode code="state" /></td>
     <td><code>string</code></td>
-    <td>prepared -- the invocation exists and can be referenced, but is NOT available to a Runner &lt;br /&gt; created -- the invocation exists and is waiting for a Runner &lt;br /&gt; sent -- invocation sent to a Runner &lt;br /&gt; queued -- invocation queued by a Runner &lt;br /&gt; running -- invocation is being ran by a Runner &lt;br /&gt; aborted -- invocation was aborted on a Runner &lt;br /&gt; completed -- invocation completed on a Runner &lt;br /&gt; error -- invocation encountered an error on a Runner unknown -- transient error encountered when fetching invocation state (prepared, created, sent, queued, running, aborted, completed, error, unknown) (example: sent)</td>
+    <td>prepared -- the invocation exists and can be referenced, but is NOT available to a Runner <br /> created -- the invocation exists and is waiting for a Runner <br /> sent -- invocation sent to a Runner <br /> queued -- invocation queued by a Runner <br /> running -- invocation is being ran by a Runner <br /> aborted -- invocation was aborted on a Runner <br /> completed -- invocation completed on a Runner <br /> error -- invocation encountered an error on a Runner unknown -- transient error encountered when fetching invocation state (prepared, created, sent, queued, running, aborted, completed, error, unknown) (example: sent)</td>
 </tr>
 <tr>
     <td><CopyableCode code="summary" /></td>
@@ -171,7 +171,7 @@ Invocations matching the criteria
 <tr>
     <td><CopyableCode code="state" /></td>
     <td><code>string</code></td>
-    <td>prepared -- the invocation exists and can be referenced, but is NOT available to a Runner &lt;br /&gt; created -- the invocation exists and is waiting for a Runner &lt;br /&gt; sent -- invocation sent to a Runner &lt;br /&gt; queued -- invocation queued by a Runner &lt;br /&gt; running -- invocation is being ran by a Runner &lt;br /&gt; aborted -- invocation was aborted on a Runner &lt;br /&gt; completed -- invocation completed on a Runner &lt;br /&gt; error -- invocation encountered an error on a Runner unknown -- transient error encountered when fetching invocation state (prepared, created, sent, queued, running, aborted, completed, error, unknown) (example: sent)</td>
+    <td>prepared -- the invocation exists and can be referenced, but is NOT available to a Runner <br /> created -- the invocation exists and is waiting for a Runner <br /> sent -- invocation sent to a Runner <br /> queued -- invocation queued by a Runner <br /> running -- invocation is being ran by a Runner <br /> aborted -- invocation was aborted on a Runner <br /> completed -- invocation completed on a Runner <br /> error -- invocation encountered an error on a Runner unknown -- transient error encountered when fetching invocation state (prepared, created, sent, queued, running, aborted, completed, error, unknown) (example: sent)</td>
 </tr>
 <tr>
     <td><CopyableCode code="summary" /></td>
@@ -213,21 +213,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Get an Automation Action Invocation&lt;br /&gt;</td>
+    <td>Get an Automation Action Invocation<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-invocation_state"><code>invocation_state</code></a>, <a href="#parameter-not_invocation_state"><code>not_invocation_state</code></a>, <a href="#parameter-incident_id"><code>incident_id</code></a>, <a href="#parameter-action_id"><code>action_id</code></a></td>
-    <td>List Invocations&lt;br /&gt;</td>
+    <td>List Invocations<br /></td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-invocation"><code>invocation</code></a></td>
     <td></td>
-    <td>Invokes an Action&lt;br /&gt;</td>
+    <td>Invokes an Action<br /></td>
 </tr>
 </tbody>
 </table>
@@ -284,7 +284,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get an Automation Action Invocation&lt;br /&gt;
+Get an Automation Action Invocation<br />
 
 ```sql
 SELECT
@@ -307,7 +307,7 @@ WHERE id = '{{ id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List Invocations&lt;br /&gt;
+List Invocations<br />
 
 ```sql
 SELECT
@@ -345,7 +345,7 @@ AND action_id = '{{ action_id }}'
 >
 <TabItem value="create">
 
-Invokes an Action&lt;br /&gt;
+Invokes an Action<br />
 
 ```sql
 INSERT INTO pagerduty.automation_actions.invocations (

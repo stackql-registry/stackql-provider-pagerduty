@@ -157,14 +157,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service"><code>service</code></a></td>
     <td></td>
-    <td>Associate an Automation Action with a service&lt;br /&gt;</td>
+    <td>Associate an Automation Action with a service<br /></td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a></td>
     <td></td>
-    <td>Disassociate an Automation Action from a service&lt;br /&gt;</td>
+    <td>Disassociate an Automation Action from a service<br /></td>
 </tr>
 </tbody>
 </table>
@@ -251,7 +251,7 @@ WHERE id = '{{ id }}' -- required
 >
 <TabItem value="create">
 
-Associate an Automation Action with a service&lt;br /&gt;
+Associate an Automation Action with a service<br />
 
 ```sql
 INSERT INTO pagerduty.automation_actions.action_services (
@@ -299,7 +299,7 @@ service
 >
 <TabItem value="delete">
 
-Disassociate an Automation Action from a service&lt;br /&gt;
+Disassociate an Automation Action from a service<br />
 
 ```sql
 DELETE FROM pagerduty.automation_actions.action_services

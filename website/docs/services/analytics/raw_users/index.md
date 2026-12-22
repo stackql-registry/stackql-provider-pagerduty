@@ -179,7 +179,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Allows users to retrieve a raw list of user analytics data within their account. This endpoint provides detailed data about user activity and account configuration.&lt;br /&gt;&lt;br /&gt;&lt;!-- theme: info --&gt;&lt;br /&gt;&gt; **Note:** Data availability reflects &#91;pipeline processing cycles&#93;(https:​//support.pagerduty.com/main/docs/insights#:~:text=Data%20Update%20Schedule) and is generally within 24 hours under normal conditions.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `analytics.write`&lt;br /&gt;</td>
+    <td>Allows users to retrieve a raw list of user analytics data within their account. This endpoint provides detailed data about user activity and account configuration.<br /><br />&lt;!-- theme: info --&gt;<br />&gt; **Note:** Data availability reflects &#91;pipeline processing cycles&#93;(https:​//support.pagerduty.com/main/docs/insights#:~:text=Data%20Update%20Schedule) and is generally within 24 hours under normal conditions.<br /><br />Scoped OAuth requires: `analytics.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -210,7 +210,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Allows users to retrieve a raw list of user analytics data within their account. This endpoint provides detailed data about user activity and account configuration.&lt;br /&gt;&lt;br /&gt;&lt;!-- theme: info --&gt;&lt;br /&gt;&gt; **Note:** Data availability reflects &#91;pipeline processing cycles&#93;(https:​//support.pagerduty.com/main/docs/insights#:~:text=Data%20Update%20Schedule) and is generally within 24 hours under normal conditions.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `analytics.write`&lt;br /&gt;
+Allows users to retrieve a raw list of user analytics data within their account. This endpoint provides detailed data about user activity and account configuration.<br /><br />&lt;!-- theme: info --&gt;<br />&gt; **Note:** Data availability reflects &#91;pipeline processing cycles&#93;(https:​//support.pagerduty.com/main/docs/insights#:~:text=Data%20Update%20Schedule) and is generally within 24 hours under normal conditions.<br /><br />Scoped OAuth requires: `analytics.write`<br />
 
 ```sql
 SELECT

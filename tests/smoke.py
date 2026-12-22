@@ -7,7 +7,7 @@ with `stackql exec --output json`, and checked against its expectations.
 Tests run in manifest order and share a variable map: a test's `exports`
 publish values under `{test_name}.{export_name}`, which later templates
 reference as `{{ test_name.export_name }}` - so a lifecycle can INSERT,
-capture the id from a follow-up SELECT, then UPDATE / DELETE with it.
+capture the id from a follow-up SELECT, then REPLACE / DELETE with it.
 
 Everything the suite creates is named `stackql-smoke-<stamp>`; cleanup steps
 carry `always_run: true`, and a failed or interrupted run rolls back its
@@ -224,7 +224,7 @@ def rollback(stackql, registry_path, gvars, timeout=180):
         _, _, _, acks = q("SELECT id, status FROM pagerduty.incidents.incidents WHERE \"service_ids[]\" = '%s' AND \"statuses[]\" = 'acknowledged'" % s["id"])
         for inc in (incs or []) + (acks or []):
             log("resolving incident %s on %s" % (inc["id"], s["name"]))
-            q("UPDATE pagerduty.incidents.incidents SET incident = '{\"type\": \"incident_reference\", \"status\": \"resolved\"}'%s WHERE id = '%s'" % (from_set, inc["id"]), tolerate=False)
+            q("REPLACE pagerduty.incidents.incidents SET incident = '{\"type\": \"incident_reference\", \"status\": \"resolved\"}'%s WHERE id = '%s'" % (from_set, inc["id"]), tolerate=False)
         _, _, _, mws = q("SELECT id, description FROM pagerduty.maintenance_windows.maintenance_windows WHERE \"service_ids[]\" = '%s'" % s["id"])
         for mw in mws or []:
             if str(mw.get("description", "")).startswith(SMOKE_PREFIX):

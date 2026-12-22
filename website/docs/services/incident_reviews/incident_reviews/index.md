@@ -213,28 +213,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Get the Post-Incident Review for the specified Incident.&lt;br /&gt;&lt;br /&gt;A Post-Incident Review is a structured, post-resolution record of what happened during an Incident. Each Incident has at most one Post-Incident Review.&lt;br /&gt;&lt;br /&gt;Returns `404` if the Incident has no Post-Incident Review, or if the caller cannot see it.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_reviews.read`&lt;br /&gt;</td>
+    <td>Get the Post-Incident Review for the specified Incident.<br /><br />A Post-Incident Review is a structured, post-resolution record of what happened during an Incident. Each Incident has at most one Post-Incident Review.<br /><br />Returns `404` if the Incident has no Post-Incident Review, or if the caller cannot see it.<br /><br />Scoped OAuth requires: `incident_reviews.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-cursor"><code>cursor</code></a>, <a href="#parameter-status"><code>status</code></a>, <a href="#parameter-status_not"><code>status_not</code></a>, <a href="#parameter-status_not_empty"><code>status_not_empty</code></a>, <a href="#parameter-created_since"><code>created_since</code></a>, <a href="#parameter-created_until"><code>created_until</code></a>, <a href="#parameter-has_open_action_items"><code>has_open_action_items</code></a></td>
-    <td>List the Post-Incident Reviews on the account, newest first by creation time.&lt;br /&gt;&lt;br /&gt;Only Post-Incident Reviews on Incidents the caller can see are returned. Each entry is a summary; fetch the Post-Incident Review by its Incident to get its sections.&lt;br /&gt;&lt;br /&gt;This endpoint uses cursor pagination. Omit `cursor` for the first page, then pass the `next_cursor` from the previous response until it is `null`.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_reviews.read`&lt;br /&gt;</td>
+    <td>List the Post-Incident Reviews on the account, newest first by creation time.<br /><br />Only Post-Incident Reviews on Incidents the caller can see are returned. Each entry is a summary; fetch the Post-Incident Review by its Incident to get its sections.<br /><br />This endpoint uses cursor pagination. Omit `cursor` for the first page, then pass the `next_cursor` from the previous response until it is `null`.<br /><br />Scoped OAuth requires: `incident_reviews.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-title"><code>title</code></a></td>
     <td></td>
-    <td>Create a Post-Incident Review for the specified Incident.&lt;br /&gt;&lt;br /&gt;An Incident can have at most one Post-Incident Review, so this returns `400` if the Incident already has one. A caller that wants create-or-fetch behaviour should fall back to `GET` on failure.&lt;br /&gt;&lt;br /&gt;The new Post-Incident Review follows the account's default template, which determines its sections.&lt;br /&gt;&lt;br /&gt;When called with a User API token, the caller owns the new Post-Incident Review. An account API key may name an owner with `owner_user_id`.&lt;br /&gt;&lt;br /&gt;Returns `400` if `owner_user_id` is not a User on the account, or if a User API token names someone other than the caller.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_reviews.write`&lt;br /&gt;</td>
+    <td>Create a Post-Incident Review for the specified Incident.<br /><br />An Incident can have at most one Post-Incident Review, so this returns `400` if the Incident already has one. A caller that wants create-or-fetch behaviour should fall back to `GET` on failure.<br /><br />The new Post-Incident Review follows the account's default template, which determines its sections.<br /><br />When called with a User API token, the caller owns the new Post-Incident Review. An account API key may name an owner with `owner_user_id`.<br /><br />Returns `400` if `owner_user_id` is not a User on the account, or if a User API token names someone other than the caller.<br /><br />Scoped OAuth requires: `incident_reviews.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#replace"><CopyableCode code="replace" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Update the Post-Incident Review for the specified Incident.&lt;br /&gt;&lt;br /&gt;This is a partial update: an omitted field leaves the current value unchanged.&lt;br /&gt;&lt;br /&gt;Moving `status` to `completed` is rejected with `409` while any required section is still unfilled.&lt;br /&gt;&lt;br /&gt;On accounts where completed Post-Incident Reviews are read-only, any other change to a `completed` Post-Incident Review is rejected with `409` until it is reopened by setting `status` to another value. Completing or reopening a Post-Incident Review requires permission to complete it, or the request is rejected with `403`.&lt;br /&gt;&lt;br /&gt;`409` is also returned if the Post-Incident Review is locked, or if it uses a format this version of the API cannot edit.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_reviews.write`&lt;br /&gt;</td>
+    <td>Update the Post-Incident Review for the specified Incident.<br /><br />This is a partial update: an omitted field leaves the current value unchanged.<br /><br />Moving `status` to `completed` is rejected with `409` while any required section is still unfilled.<br /><br />On accounts where completed Post-Incident Reviews are read-only, any other change to a `completed` Post-Incident Review is rejected with `409` until it is reopened by setting `status` to another value. Completing or reopening a Post-Incident Review requires permission to complete it, or the request is rejected with `403`.<br /><br />`409` is also returned if the Post-Incident Review is locked, or if it uses a format this version of the API cannot edit.<br /><br />Scoped OAuth requires: `incident_reviews.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -311,7 +311,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get the Post-Incident Review for the specified Incident.&lt;br /&gt;&lt;br /&gt;A Post-Incident Review is a structured, post-resolution record of what happened during an Incident. Each Incident has at most one Post-Incident Review.&lt;br /&gt;&lt;br /&gt;Returns `404` if the Incident has no Post-Incident Review, or if the caller cannot see it.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_reviews.read`&lt;br /&gt;
+Get the Post-Incident Review for the specified Incident.<br /><br />A Post-Incident Review is a structured, post-resolution record of what happened during an Incident. Each Incident has at most one Post-Incident Review.<br /><br />Returns `404` if the Incident has no Post-Incident Review, or if the caller cannot see it.<br /><br />Scoped OAuth requires: `incident_reviews.read`<br />
 
 ```sql
 SELECT
@@ -337,7 +337,7 @@ WHERE id = '{{ id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List the Post-Incident Reviews on the account, newest first by creation time.&lt;br /&gt;&lt;br /&gt;Only Post-Incident Reviews on Incidents the caller can see are returned. Each entry is a summary; fetch the Post-Incident Review by its Incident to get its sections.&lt;br /&gt;&lt;br /&gt;This endpoint uses cursor pagination. Omit `cursor` for the first page, then pass the `next_cursor` from the previous response until it is `null`.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_reviews.read`&lt;br /&gt;
+List the Post-Incident Reviews on the account, newest first by creation time.<br /><br />Only Post-Incident Reviews on Incidents the caller can see are returned. Each entry is a summary; fetch the Post-Incident Review by its Incident to get its sections.<br /><br />This endpoint uses cursor pagination. Omit `cursor` for the first page, then pass the `next_cursor` from the previous response until it is `null`.<br /><br />Scoped OAuth requires: `incident_reviews.read`<br />
 
 ```sql
 SELECT
@@ -376,7 +376,7 @@ AND has_open_action_items = '{{ has_open_action_items }}'
 >
 <TabItem value="create">
 
-Create a Post-Incident Review for the specified Incident.&lt;br /&gt;&lt;br /&gt;An Incident can have at most one Post-Incident Review, so this returns `400` if the Incident already has one. A caller that wants create-or-fetch behaviour should fall back to `GET` on failure.&lt;br /&gt;&lt;br /&gt;The new Post-Incident Review follows the account's default template, which determines its sections.&lt;br /&gt;&lt;br /&gt;When called with a User API token, the caller owns the new Post-Incident Review. An account API key may name an owner with `owner_user_id`.&lt;br /&gt;&lt;br /&gt;Returns `400` if `owner_user_id` is not a User on the account, or if a User API token names someone other than the caller.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_reviews.write`&lt;br /&gt;
+Create a Post-Incident Review for the specified Incident.<br /><br />An Incident can have at most one Post-Incident Review, so this returns `400` if the Incident already has one. A caller that wants create-or-fetch behaviour should fall back to `GET` on failure.<br /><br />The new Post-Incident Review follows the account's default template, which determines its sections.<br /><br />When called with a User API token, the caller owns the new Post-Incident Review. An account API key may name an owner with `owner_user_id`.<br /><br />Returns `400` if `owner_user_id` is not a User on the account, or if a User API token names someone other than the caller.<br /><br />Scoped OAuth requires: `incident_reviews.write`<br />
 
 ```sql
 INSERT INTO pagerduty.incident_reviews.incident_reviews (
@@ -426,7 +426,7 @@ warnings
 >
 <TabItem value="replace">
 
-Update the Post-Incident Review for the specified Incident.&lt;br /&gt;&lt;br /&gt;This is a partial update: an omitted field leaves the current value unchanged.&lt;br /&gt;&lt;br /&gt;Moving `status` to `completed` is rejected with `409` while any required section is still unfilled.&lt;br /&gt;&lt;br /&gt;On accounts where completed Post-Incident Reviews are read-only, any other change to a `completed` Post-Incident Review is rejected with `409` until it is reopened by setting `status` to another value. Completing or reopening a Post-Incident Review requires permission to complete it, or the request is rejected with `403`.&lt;br /&gt;&lt;br /&gt;`409` is also returned if the Post-Incident Review is locked, or if it uses a format this version of the API cannot edit.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_reviews.write`&lt;br /&gt;
+Update the Post-Incident Review for the specified Incident.<br /><br />This is a partial update: an omitted field leaves the current value unchanged.<br /><br />Moving `status` to `completed` is rejected with `409` while any required section is still unfilled.<br /><br />On accounts where completed Post-Incident Reviews are read-only, any other change to a `completed` Post-Incident Review is rejected with `409` until it is reopened by setting `status` to another value. Completing or reopening a Post-Incident Review requires permission to complete it, or the request is rejected with `403`.<br /><br />`409` is also returned if the Post-Incident Review is locked, or if it uses a format this version of the API cannot edit.<br /><br />Scoped OAuth requires: `incident_reviews.write`<br />
 
 ```sql
 REPLACE pagerduty.incident_reviews.incident_reviews

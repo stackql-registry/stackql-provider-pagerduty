@@ -116,14 +116,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Get custom field values for an incident.&lt;br /&gt;&lt;br /&gt;&lt;!-- theme: warning --&gt;&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incidents.read`&lt;br /&gt;</td>
+    <td>Get custom field values for an incident.<br /><br />&lt;!-- theme: warning --&gt;<br /><br />Scoped OAuth requires: `incidents.read`<br /></td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-custom_fields"><code>custom_fields</code></a></td>
     <td></td>
-    <td>Set custom field values for an incident.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incidents.write`&lt;br /&gt;</td>
+    <td>Set custom field values for an incident.<br /><br />Scoped OAuth requires: `incidents.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -159,7 +159,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Get custom field values for an incident.&lt;br /&gt;&lt;br /&gt;&lt;!-- theme: warning --&gt;&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incidents.read`&lt;br /&gt;
+Get custom field values for an incident.<br /><br />&lt;!-- theme: warning --&gt;<br /><br />Scoped OAuth requires: `incidents.read`<br />
 
 ```sql
 SELECT
@@ -179,20 +179,20 @@ WHERE id = '{{ id }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
-Set custom field values for an incident.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incidents.write`&lt;br /&gt;
+Set custom field values for an incident.<br /><br />Scoped OAuth requires: `incidents.write`<br />
 
 ```sql
-UPDATE pagerduty.incidents.custom_field_values
+REPLACE pagerduty.incidents.custom_field_values
 SET 
 custom_fields = '{{ custom_fields }}'
 WHERE 

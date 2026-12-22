@@ -143,35 +143,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-field_id"><code>field_id</code></a>, <a href="#parameter-field_option_id"><code>field_option_id</code></a></td>
     <td></td>
-    <td>Get a field option for a given field.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.read`&lt;br /&gt;</td>
+    <td>Get a field option for a given field.<br /><br />Scoped OAuth requires: `custom_fields.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-field_id"><code>field_id</code></a></td>
     <td></td>
-    <td>List all options for a given field.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.read`&lt;br /&gt;</td>
+    <td>List all options for a given field.<br /><br />Scoped OAuth requires: `custom_fields.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-field_id"><code>field_id</code></a>, <a href="#parameter-field_option"><code>field_option</code></a></td>
     <td></td>
-    <td>Create a new option for the given field.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.write`&lt;br /&gt;</td>
+    <td>Create a new option for the given field.<br /><br />Scoped OAuth requires: `custom_fields.write`<br /></td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-field_id"><code>field_id</code></a>, <a href="#parameter-field_option_id"><code>field_option_id</code></a>, <a href="#parameter-field_option"><code>field_option</code></a></td>
     <td></td>
-    <td>Update a field option for a given field.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.write`&lt;br /&gt;</td>
+    <td>Update a field option for a given field.<br /><br />Scoped OAuth requires: `custom_fields.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-field_id"><code>field_id</code></a>, <a href="#parameter-field_option_id"><code>field_option_id</code></a></td>
     <td></td>
-    <td>Delete a field option.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.write`&lt;br /&gt;</td>
+    <td>Delete a field option.<br /><br />Scoped OAuth requires: `custom_fields.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -213,7 +213,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a field option for a given field.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.read`&lt;br /&gt;
+Get a field option for a given field.<br /><br />Scoped OAuth requires: `custom_fields.read`<br />
 
 ```sql
 SELECT
@@ -230,7 +230,7 @@ AND field_option_id = '{{ field_option_id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List all options for a given field.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.read`&lt;br /&gt;
+List all options for a given field.<br /><br />Scoped OAuth requires: `custom_fields.read`<br />
 
 ```sql
 SELECT
@@ -258,7 +258,7 @@ WHERE field_id = '{{ field_id }}' -- required
 >
 <TabItem value="create">
 
-Create a new option for the given field.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.write`&lt;br /&gt;
+Create a new option for the given field.<br /><br />Scoped OAuth requires: `custom_fields.write`<br />
 
 ```sql
 INSERT INTO pagerduty.custom_fields.service_field_options (
@@ -294,20 +294,20 @@ field_option
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
-Update a field option for a given field.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.write`&lt;br /&gt;
+Update a field option for a given field.<br /><br />Scoped OAuth requires: `custom_fields.write`<br />
 
 ```sql
-UPDATE pagerduty.custom_fields.service_field_options
+REPLACE pagerduty.custom_fields.service_field_options
 SET 
 field_option = '{{ field_option }}'
 WHERE 
@@ -331,7 +331,7 @@ field_option;
 >
 <TabItem value="delete">
 
-Delete a field option.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.write`&lt;br /&gt;
+Delete a field option.<br /><br />Scoped OAuth requires: `custom_fields.write`<br />
 
 ```sql
 DELETE FROM pagerduty.custom_fields.service_field_options

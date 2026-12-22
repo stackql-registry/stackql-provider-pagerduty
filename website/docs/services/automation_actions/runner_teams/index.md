@@ -153,14 +153,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-team"><code>team</code></a></td>
     <td></td>
-    <td>Associate a runner with a team&lt;br /&gt;</td>
+    <td>Associate a runner with a team<br /></td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-team_id"><code>team_id</code></a></td>
     <td></td>
-    <td>Disassociates a runner from a team&lt;br /&gt;</td>
+    <td>Disassociates a runner from a team<br /></td>
 </tr>
 </tbody>
 </table>
@@ -247,7 +247,7 @@ WHERE id = '{{ id }}' -- required
 >
 <TabItem value="create">
 
-Associate a runner with a team&lt;br /&gt;
+Associate a runner with a team<br />
 
 ```sql
 INSERT INTO pagerduty.automation_actions.runner_teams (
@@ -295,7 +295,7 @@ team
 >
 <TabItem value="delete">
 
-Disassociates a runner from a team&lt;br /&gt;
+Disassociates a runner from a team<br />
 
 ```sql
 DELETE FROM pagerduty.automation_actions.runner_teams

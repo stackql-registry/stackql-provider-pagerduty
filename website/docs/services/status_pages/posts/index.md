@@ -199,35 +199,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-post_id"><code>post_id</code></a></td>
     <td><a href="#parameter-include[]"><code>include[]</code></a></td>
-    <td>Get a Post for a Status Page by Status Page ID and Post ID.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_pages.read`&lt;br /&gt;</td>
+    <td>Get a Post for a Status Page by Status Page ID and Post ID.<br /><br />Scoped OAuth requires: `status_pages.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td><a href="#parameter-post_type"><code>post_type</code></a>, <a href="#parameter-reviewed_status"><code>reviewed_status</code></a>, <a href="#parameter-status[]"><code>status[]</code></a>, <a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a>, <a href="#parameter-total"><code>total</code></a></td>
-    <td>List Posts for a Status Page by Status Page ID.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_pages.read`&lt;br /&gt;</td>
+    <td>List Posts for a Status Page by Status Page ID.<br /><br />Scoped OAuth requires: `status_pages.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-post"><code>post</code></a></td>
     <td></td>
-    <td>Create a Post for a Status Page by Status Page ID.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_pages.write`&lt;br /&gt;</td>
+    <td>Create a Post for a Status Page by Status Page ID.<br /><br />Scoped OAuth requires: `status_pages.write`<br /></td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-post_id"><code>post_id</code></a>, <a href="#parameter-post"><code>post</code></a></td>
     <td></td>
-    <td>Update a Post for a Status Page by Status Page ID.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_pages.write`&lt;br /&gt;</td>
+    <td>Update a Post for a Status Page by Status Page ID.<br /><br />Scoped OAuth requires: `status_pages.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-post_id"><code>post_id</code></a></td>
     <td></td>
-    <td>Delete a Post for a Status Page by Status Page ID and Post ID.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_pages.write`&lt;br /&gt;</td>
+    <td>Delete a Post for a Status Page by Status Page ID and Post ID.<br /><br />Scoped OAuth requires: `status_pages.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -304,7 +304,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a Post for a Status Page by Status Page ID and Post ID.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_pages.read`&lt;br /&gt;
+Get a Post for a Status Page by Status Page ID and Post ID.<br /><br />Scoped OAuth requires: `status_pages.read`<br />
 
 ```sql
 SELECT
@@ -328,7 +328,7 @@ AND include[] = '{{ include[] }}'
 </TabItem>
 <TabItem value="list">
 
-List Posts for a Status Page by Status Page ID.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_pages.read`&lt;br /&gt;
+List Posts for a Status Page by Status Page ID.<br /><br />Scoped OAuth requires: `status_pages.read`<br />
 
 ```sql
 SELECT
@@ -368,7 +368,7 @@ AND total = '{{ total }}'
 >
 <TabItem value="create">
 
-Create a Post for a Status Page by Status Page ID.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_pages.write`&lt;br /&gt;
+Create a Post for a Status Page by Status Page ID.<br /><br />Scoped OAuth requires: `status_pages.write`<br />
 
 ```sql
 INSERT INTO pagerduty.status_pages.posts (
@@ -423,20 +423,20 @@ post
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
-Update a Post for a Status Page by Status Page ID.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_pages.write`&lt;br /&gt;
+Update a Post for a Status Page by Status Page ID.<br /><br />Scoped OAuth requires: `status_pages.write`<br />
 
 ```sql
-UPDATE pagerduty.status_pages.posts
+REPLACE pagerduty.status_pages.posts
 SET 
 post = '{{ post }}'
 WHERE 
@@ -460,7 +460,7 @@ post;
 >
 <TabItem value="delete">
 
-Delete a Post for a Status Page by Status Page ID and Post ID.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_pages.write`&lt;br /&gt;
+Delete a Post for a Status Page by Status Page ID and Post ID.<br /><br />Scoped OAuth requires: `status_pages.write`<br />
 
 ```sql
 DELETE FROM pagerduty.status_pages.posts

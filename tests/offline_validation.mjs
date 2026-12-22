@@ -89,7 +89,7 @@ for (const [svc, expected] of Object.entries(EXPECTED_RESOURCES)) {
 r = await runSql('SHOW METHODS IN pagerduty.incidents.incidents');
 let byName = Object.fromEntries(r.rows.map((m) => [m.MethodName, m]));
 check('incidents.incidents methods (7)', r.rows.length === 7, JSON.stringify(Object.keys(byName)));
-check('incidents.incidents verbs', byName.list?.SQLVerb === 'SELECT' && byName.get?.SQLVerb === 'SELECT' && byName.create?.SQLVerb === 'INSERT' && byName.update?.SQLVerb === 'UPDATE' && byName.snooze?.SQLVerb === 'EXEC' && byName.merge?.SQLVerb === 'EXEC' && byName.update_bulk?.SQLVerb === 'EXEC', JSON.stringify(byName));
+check('incidents.incidents verbs', byName.list?.SQLVerb === 'SELECT' && byName.get?.SQLVerb === 'SELECT' && byName.create?.SQLVerb === 'INSERT' && byName.replace?.SQLVerb === 'REPLACE' && !byName.update && byName.snooze?.SQLVerb === 'EXEC' && byName.merge?.SQLVerb === 'EXEC' && byName.update_bulk?.SQLVerb === 'EXEC', JSON.stringify(byName));
 check('incidents.incidents list has no required params (headers are optional)', byName.list && !String(byName.list.RequiredParams || '').trim(), JSON.stringify(byName.list));
 check('incidents.incidents get requires id', String(byName.get?.RequiredParams || '').split(/,\s*/).includes('id'), JSON.stringify(byName.get));
 check('incidents.incidents create requires the incident body attribute', String(byName.create?.RequiredParams || '').includes('incident'), JSON.stringify(byName.create));

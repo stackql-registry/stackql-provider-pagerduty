@@ -3255,7 +3255,7 @@ components:
             mediaType: application/json
             openAPIDocKey: '200'
             objectKey: $.post
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -3276,11 +3276,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/posts/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/posts/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/posts/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/posts/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/posts/methods/replace'
     post_updates:
       id: pagerduty.status_pages.post_updates
       name: post_updates
@@ -3314,7 +3314,7 @@ components:
             mediaType: application/json
             openAPIDocKey: '200'
             objectKey: $.post_update
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -3335,11 +3335,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/post_updates/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/post_updates/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/post_updates/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/post_updates/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/post_updates/methods/replace'
     postmortems:
       id: pagerduty.status_pages.postmortems
       name: postmortems
@@ -3352,7 +3352,7 @@ components:
             mediaType: application/json
             openAPIDocKey: '200'
             objectKey: $.postmortem
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -3371,11 +3371,11 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/postmortems/methods/get'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/postmortems/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/postmortems/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/postmortems/methods/replace'
     subscriptions:
       id: pagerduty.status_pages.subscriptions
       name: subscriptions

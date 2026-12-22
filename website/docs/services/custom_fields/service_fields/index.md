@@ -223,35 +223,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-field_id"><code>field_id</code></a></td>
     <td><a href="#parameter-include[]"><code>include[]</code></a></td>
-    <td>Show detailed information about a Custom Field for Services.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.read`&lt;br /&gt;</td>
+    <td>Show detailed information about a Custom Field for Services.<br /><br />Scoped OAuth requires: `custom_fields.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-include[]"><code>include[]</code></a></td>
-    <td>List Custom Fields available for Services.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.read`&lt;br /&gt;</td>
+    <td>List Custom Fields available for Services.<br /><br />Scoped OAuth requires: `custom_fields.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-field"><code>field</code></a></td>
     <td></td>
-    <td>Creates a new Custom Field for Services, along with the Field Options if provided.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.write`&lt;br /&gt;</td>
+    <td>Creates a new Custom Field for Services, along with the Field Options if provided.<br /><br />Scoped OAuth requires: `custom_fields.write`<br /></td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-field_id"><code>field_id</code></a>, <a href="#parameter-field"><code>field</code></a></td>
     <td></td>
-    <td>Update a Custom Field for Services.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.write`&lt;br /&gt;</td>
+    <td>Update a Custom Field for Services.<br /><br />Scoped OAuth requires: `custom_fields.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-field_id"><code>field_id</code></a></td>
     <td></td>
-    <td>Delete a Custom Field from Services.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.write`&lt;br /&gt;</td>
+    <td>Delete a Custom Field from Services.<br /><br />Scoped OAuth requires: `custom_fields.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -293,7 +293,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Show detailed information about a Custom Field for Services.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.read`&lt;br /&gt;
+Show detailed information about a Custom Field for Services.<br /><br />Scoped OAuth requires: `custom_fields.read`<br />
 
 ```sql
 SELECT
@@ -318,7 +318,7 @@ AND include[] = '{{ include[] }}'
 </TabItem>
 <TabItem value="list">
 
-List Custom Fields available for Services.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.read`&lt;br /&gt;
+List Custom Fields available for Services.<br /><br />Scoped OAuth requires: `custom_fields.read`<br />
 
 ```sql
 SELECT
@@ -354,7 +354,7 @@ WHERE include[] = '{{ include[] }}'
 >
 <TabItem value="create">
 
-Creates a new Custom Field for Services, along with the Field Options if provided.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.write`&lt;br /&gt;
+Creates a new Custom Field for Services, along with the Field Options if provided.<br /><br />Scoped OAuth requires: `custom_fields.write`<br />
 
 ```sql
 INSERT INTO pagerduty.custom_fields.service_fields (
@@ -392,20 +392,20 @@ field
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
-Update a Custom Field for Services.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.write`&lt;br /&gt;
+Update a Custom Field for Services.<br /><br />Scoped OAuth requires: `custom_fields.write`<br />
 
 ```sql
-UPDATE pagerduty.custom_fields.service_fields
+REPLACE pagerduty.custom_fields.service_fields
 SET 
 field = '{{ field }}'
 WHERE 
@@ -428,7 +428,7 @@ field;
 >
 <TabItem value="delete">
 
-Delete a Custom Field from Services.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.write`&lt;br /&gt;
+Delete a Custom Field from Services.<br /><br />Scoped OAuth requires: `custom_fields.write`<br />
 
 ```sql
 DELETE FROM pagerduty.custom_fields.service_fields

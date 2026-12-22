@@ -84,7 +84,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-ids[]"><code>ids[]</code></a></td>
-    <td>Retrieve a list of Impactors for the top-level Business Services on the account. Impactors are currently limited to Incidents.&lt;br /&gt;&lt;br /&gt;This endpoint does not return an exhaustive list of Impactors but rather provides access to the highest priority Impactors for the Business Services in question up to the limit of 200.&lt;br /&gt;&lt;br /&gt;To get Impactors for a specific set of Business Services, use the `ids&#91;&#93;` parameter.&lt;br /&gt;&lt;br /&gt;The returned Impactors are sorted first by priority and secondarily by their creation date.&lt;br /&gt;Scoped OAuth requires: `services.read`&lt;br /&gt;</td>
+    <td>Retrieve a list of Impactors for the top-level Business Services on the account. Impactors are currently limited to Incidents.<br /><br />This endpoint does not return an exhaustive list of Impactors but rather provides access to the highest priority Impactors for the Business Services in question up to the limit of 200.<br /><br />To get Impactors for a specific set of Business Services, use the `ids&#91;&#93;` parameter.<br /><br />The returned Impactors are sorted first by priority and secondarily by their creation date.<br />Scoped OAuth requires: `services.read`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -120,7 +120,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Retrieve a list of Impactors for the top-level Business Services on the account. Impactors are currently limited to Incidents.&lt;br /&gt;&lt;br /&gt;This endpoint does not return an exhaustive list of Impactors but rather provides access to the highest priority Impactors for the Business Services in question up to the limit of 200.&lt;br /&gt;&lt;br /&gt;To get Impactors for a specific set of Business Services, use the `ids&#91;&#93;` parameter.&lt;br /&gt;&lt;br /&gt;The returned Impactors are sorted first by priority and secondarily by their creation date.&lt;br /&gt;Scoped OAuth requires: `services.read`&lt;br /&gt;
+Retrieve a list of Impactors for the top-level Business Services on the account. Impactors are currently limited to Incidents.<br /><br />This endpoint does not return an exhaustive list of Impactors but rather provides access to the highest priority Impactors for the Business Services in question up to the limit of 200.<br /><br />To get Impactors for a specific set of Business Services, use the `ids&#91;&#93;` parameter.<br /><br />The returned Impactors are sorted first by priority and secondarily by their creation date.<br />Scoped OAuth requires: `services.read`<br />
 
 ```sql
 SELECT

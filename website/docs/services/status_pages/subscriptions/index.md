@@ -169,28 +169,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-subscription_id"><code>subscription_id</code></a></td>
     <td></td>
-    <td>Get a Subscription for a Status Page by Status Page ID and Subscription ID.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_pages.read`&lt;br /&gt;</td>
+    <td>Get a Subscription for a Status Page by Status Page ID and Subscription ID.<br /><br />Scoped OAuth requires: `status_pages.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td><a href="#parameter-status"><code>status</code></a>, <a href="#parameter-channel"><code>channel</code></a>, <a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a>, <a href="#parameter-total"><code>total</code></a></td>
-    <td>List Subscriptions for a Status Page by Status Page ID.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_pages.read`&lt;br /&gt;</td>
+    <td>List Subscriptions for a Status Page by Status Page ID.<br /><br />Scoped OAuth requires: `status_pages.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-subscription"><code>subscription</code></a></td>
     <td></td>
-    <td>Create a Subscription for a Status Page by Status Page ID.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_pages.write`&lt;br /&gt;</td>
+    <td>Create a Subscription for a Status Page by Status Page ID.<br /><br />Scoped OAuth requires: `status_pages.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-subscription_id"><code>subscription_id</code></a></td>
     <td></td>
-    <td>Delete a Subscription for a Status Page by Status Page ID and Subscription ID.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_pages.write`&lt;br /&gt;</td>
+    <td>Delete a Subscription for a Status Page by Status Page ID and Subscription ID.<br /><br />Scoped OAuth requires: `status_pages.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -257,7 +257,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a Subscription for a Status Page by Status Page ID and Subscription ID.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_pages.read`&lt;br /&gt;
+Get a Subscription for a Status Page by Status Page ID and Subscription ID.<br /><br />Scoped OAuth requires: `status_pages.read`<br />
 
 ```sql
 SELECT
@@ -277,7 +277,7 @@ AND subscription_id = '{{ subscription_id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List Subscriptions for a Status Page by Status Page ID.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_pages.read`&lt;br /&gt;
+List Subscriptions for a Status Page by Status Page ID.<br /><br />Scoped OAuth requires: `status_pages.read`<br />
 
 ```sql
 SELECT
@@ -313,7 +313,7 @@ AND total = '{{ total }}'
 >
 <TabItem value="create">
 
-Create a Subscription for a Status Page by Status Page ID.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_pages.write`&lt;br /&gt;
+Create a Subscription for a Status Page by Status Page ID.<br /><br />Scoped OAuth requires: `status_pages.write`<br />
 
 ```sql
 INSERT INTO pagerduty.status_pages.subscriptions (
@@ -365,7 +365,7 @@ subscription
 >
 <TabItem value="delete">
 
-Delete a Subscription for a Status Page by Status Page ID and Subscription ID.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_pages.write`&lt;br /&gt;
+Delete a Subscription for a Status Page by Status Page ID and Subscription ID.<br /><br />Scoped OAuth requires: `status_pages.write`<br />
 
 ```sql
 DELETE FROM pagerduty.status_pages.subscriptions

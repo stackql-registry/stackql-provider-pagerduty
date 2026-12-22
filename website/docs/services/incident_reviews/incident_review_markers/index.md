@@ -213,21 +213,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-marker_id"><code>marker_id</code></a></td>
     <td></td>
-    <td>Get a marker in the Incident Narrative of the Post-Incident Review for the specified Incident. If a Slack channel or Microsoft Teams chat is removed from the Post-Incident Review, markers no longer return its messages.&lt;br /&gt;&lt;br /&gt;Returns `404` when the Incident has no Post-Incident Review, the marker isn't on it, or the caller can't see it.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_reviews.read`&lt;br /&gt;</td>
+    <td>Get a marker in the Incident Narrative of the Post-Incident Review for the specified Incident. If a Slack channel or Microsoft Teams chat is removed from the Post-Incident Review, markers no longer return its messages.<br /><br />Returns `404` when the Incident has no Post-Incident Review, the marker isn't on it, or the caller can't see it.<br /><br />Scoped OAuth requires: `incident_reviews.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-cursor"><code>cursor</code></a></td>
-    <td>List the markers in the Incident Narrative of the Post-Incident Review for the specified Incident, ordered by `start_time`. Markers without one come last. Each marker includes the events and attachments it cites.&lt;br /&gt;&lt;br /&gt;If a Slack channel or Microsoft Teams chat is removed from the Post-Incident Review, markers no longer return its messages.&lt;br /&gt;&lt;br /&gt;Returns an empty list when there are no markers, and `404` when the Incident has no Post-Incident Review or the caller can't see it.&lt;br /&gt;&lt;br /&gt;This endpoint uses cursor pagination. Omit `cursor` for the first page, then pass the `next_cursor` from the previous response until it is `null`.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_reviews.read`&lt;br /&gt;</td>
+    <td>List the markers in the Incident Narrative of the Post-Incident Review for the specified Incident, ordered by `start_time`. Markers without one come last. Each marker includes the events and attachments it cites.<br /><br />If a Slack channel or Microsoft Teams chat is removed from the Post-Incident Review, markers no longer return its messages.<br /><br />Returns an empty list when there are no markers, and `404` when the Incident has no Post-Incident Review or the caller can't see it.<br /><br />This endpoint uses cursor pagination. Omit `cursor` for the first page, then pass the `next_cursor` from the previous response until it is `null`.<br /><br />Scoped OAuth requires: `incident_reviews.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-title"><code>title</code></a>, <a href="#parameter-notes"><code>notes</code></a></td>
     <td></td>
-    <td>Add a marker to the Incident Narrative of the Post-Incident Review for the specified Incident. A marker highlights a key moment, such as when impact began. Each entry in `notes` becomes its own event on the marker.&lt;br /&gt;&lt;br /&gt;Returns `404` when the Incident has no Post-Incident Review, or if the caller cannot see it, and `409` when the Post-Incident Review is `completed` and must be reopened first.&lt;br /&gt;&lt;br /&gt;`409` is also returned if the Post-Incident Review is locked, or if it uses a format this version of the API cannot edit.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_reviews.write`&lt;br /&gt;</td>
+    <td>Add a marker to the Incident Narrative of the Post-Incident Review for the specified Incident. A marker highlights a key moment, such as when impact began. Each entry in `notes` becomes its own event on the marker.<br /><br />Returns `404` when the Incident has no Post-Incident Review, or if the caller cannot see it, and `409` when the Post-Incident Review is `completed` and must be reopened first.<br /><br />`409` is also returned if the Post-Incident Review is locked, or if it uses a format this version of the API cannot edit.<br /><br />Scoped OAuth requires: `incident_reviews.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -279,7 +279,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a marker in the Incident Narrative of the Post-Incident Review for the specified Incident. If a Slack channel or Microsoft Teams chat is removed from the Post-Incident Review, markers no longer return its messages.&lt;br /&gt;&lt;br /&gt;Returns `404` when the Incident has no Post-Incident Review, the marker isn't on it, or the caller can't see it.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_reviews.read`&lt;br /&gt;
+Get a marker in the Incident Narrative of the Post-Incident Review for the specified Incident. If a Slack channel or Microsoft Teams chat is removed from the Post-Incident Review, markers no longer return its messages.<br /><br />Returns `404` when the Incident has no Post-Incident Review, the marker isn't on it, or the caller can't see it.<br /><br />Scoped OAuth requires: `incident_reviews.read`<br />
 
 ```sql
 SELECT
@@ -303,7 +303,7 @@ AND marker_id = '{{ marker_id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List the markers in the Incident Narrative of the Post-Incident Review for the specified Incident, ordered by `start_time`. Markers without one come last. Each marker includes the events and attachments it cites.&lt;br /&gt;&lt;br /&gt;If a Slack channel or Microsoft Teams chat is removed from the Post-Incident Review, markers no longer return its messages.&lt;br /&gt;&lt;br /&gt;Returns an empty list when there are no markers, and `404` when the Incident has no Post-Incident Review or the caller can't see it.&lt;br /&gt;&lt;br /&gt;This endpoint uses cursor pagination. Omit `cursor` for the first page, then pass the `next_cursor` from the previous response until it is `null`.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_reviews.read`&lt;br /&gt;
+List the markers in the Incident Narrative of the Post-Incident Review for the specified Incident, ordered by `start_time`. Markers without one come last. Each marker includes the events and attachments it cites.<br /><br />If a Slack channel or Microsoft Teams chat is removed from the Post-Incident Review, markers no longer return its messages.<br /><br />Returns an empty list when there are no markers, and `404` when the Incident has no Post-Incident Review or the caller can't see it.<br /><br />This endpoint uses cursor pagination. Omit `cursor` for the first page, then pass the `next_cursor` from the previous response until it is `null`.<br /><br />Scoped OAuth requires: `incident_reviews.read`<br />
 
 ```sql
 SELECT
@@ -340,7 +340,7 @@ AND cursor = '{{ cursor }}'
 >
 <TabItem value="create">
 
-Add a marker to the Incident Narrative of the Post-Incident Review for the specified Incident. A marker highlights a key moment, such as when impact began. Each entry in `notes` becomes its own event on the marker.&lt;br /&gt;&lt;br /&gt;Returns `404` when the Incident has no Post-Incident Review, or if the caller cannot see it, and `409` when the Post-Incident Review is `completed` and must be reopened first.&lt;br /&gt;&lt;br /&gt;`409` is also returned if the Post-Incident Review is locked, or if it uses a format this version of the API cannot edit.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_reviews.write`&lt;br /&gt;
+Add a marker to the Incident Narrative of the Post-Incident Review for the specified Incident. A marker highlights a key moment, such as when impact began. Each entry in `notes` becomes its own event on the marker.<br /><br />Returns `404` when the Incident has no Post-Incident Review, or if the caller cannot see it, and `409` when the Post-Incident Review is `completed` and must be reopened first.<br /><br />`409` is also returned if the Post-Incident Review is locked, or if it uses a format this version of the API cannot edit.<br /><br />Scoped OAuth requires: `incident_reviews.write`<br />
 
 ```sql
 INSERT INTO pagerduty.incident_reviews.incident_review_markers (

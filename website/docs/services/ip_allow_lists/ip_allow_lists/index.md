@@ -143,35 +143,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Return the IP allow list with the given `id`.&lt;br /&gt;&lt;br /&gt;Only Account Owners, Global Admins, and Account API Keys can call this endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `ip_allow_lists.read`&lt;br /&gt;</td>
+    <td>Return the IP allow list with the given `id`.<br /><br />Only Account Owners, Global Admins, and Account API Keys can call this endpoint.<br /><br />Scoped OAuth requires: `ip_allow_lists.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Return all IP allow lists for the account.&lt;br /&gt;&lt;br /&gt;Only Account Owners, Global Admins, and Account API Keys can call this endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `ip_allow_lists.read`&lt;br /&gt;</td>
+    <td>Return all IP allow lists for the account.<br /><br />Only Account Owners, Global Admins, and Account API Keys can call this endpoint.<br /><br />Scoped OAuth requires: `ip_allow_lists.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-ip_allow_list"><code>ip_allow_list</code></a></td>
     <td></td>
-    <td>Create the account's IP allow list.&lt;br /&gt;&lt;br /&gt;`targets` is required. A `400` is returned when `targets` is missing or empty, contains duplicates, or contains a value other than `web` or `mobile`.&lt;br /&gt;&lt;br /&gt;Only Account Owners, Global Admins, and Account API Keys can call this endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `ip_allow_lists.write`&lt;br /&gt;</td>
+    <td>Create the account's IP allow list.<br /><br />`targets` is required. A `400` is returned when `targets` is missing or empty, contains duplicates, or contains a value other than `web` or `mobile`.<br /><br />Only Account Owners, Global Admins, and Account API Keys can call this endpoint.<br /><br />Scoped OAuth requires: `ip_allow_lists.write`<br /></td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-ip_allow_list"><code>ip_allow_list</code></a></td>
     <td></td>
-    <td>Update the IP allow list with the given `id`. Updates are applied per field: any field omitted from the request body is left unchanged, and a provided `cidr_entries` or `targets` array fully replaces the existing one.&lt;br /&gt;&lt;br /&gt;A `400` is returned when `targets` is empty, contains duplicates, or contains a value other than `web` or `mobile`.&lt;br /&gt;&lt;br /&gt;Only Account Owners, Global Admins, and Account API Keys can call this endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `ip_allow_lists.write`&lt;br /&gt;</td>
+    <td>Update the IP allow list with the given `id`. Updates are applied per field: any field omitted from the request body is left unchanged, and a provided `cidr_entries` or `targets` array fully replaces the existing one.<br /><br />A `400` is returned when `targets` is empty, contains duplicates, or contains a value other than `web` or `mobile`.<br /><br />Only Account Owners, Global Admins, and Account API Keys can call this endpoint.<br /><br />Scoped OAuth requires: `ip_allow_lists.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Delete the IP allow list with the given `id`. Subsequent `GET` and `PUT` requests for the same `id` will return `404`. The list is no longer enforced once deleted.&lt;br /&gt;&lt;br /&gt;Only Account Owners, Global Admins, and Account API Keys can call this endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `ip_allow_lists.write`&lt;br /&gt;</td>
+    <td>Delete the IP allow list with the given `id`. Subsequent `GET` and `PUT` requests for the same `id` will return `404`. The list is no longer enforced once deleted.<br /><br />Only Account Owners, Global Admins, and Account API Keys can call this endpoint.<br /><br />Scoped OAuth requires: `ip_allow_lists.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -208,7 +208,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Return the IP allow list with the given `id`.&lt;br /&gt;&lt;br /&gt;Only Account Owners, Global Admins, and Account API Keys can call this endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `ip_allow_lists.read`&lt;br /&gt;
+Return the IP allow list with the given `id`.<br /><br />Only Account Owners, Global Admins, and Account API Keys can call this endpoint.<br /><br />Scoped OAuth requires: `ip_allow_lists.read`<br />
 
 ```sql
 SELECT
@@ -224,7 +224,7 @@ WHERE id = '{{ id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-Return all IP allow lists for the account.&lt;br /&gt;&lt;br /&gt;Only Account Owners, Global Admins, and Account API Keys can call this endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `ip_allow_lists.read`&lt;br /&gt;
+Return all IP allow lists for the account.<br /><br />Only Account Owners, Global Admins, and Account API Keys can call this endpoint.<br /><br />Scoped OAuth requires: `ip_allow_lists.read`<br />
 
 ```sql
 SELECT
@@ -251,7 +251,7 @@ FROM pagerduty.ip_allow_lists.ip_allow_lists
 >
 <TabItem value="create">
 
-Create the account's IP allow list.&lt;br /&gt;&lt;br /&gt;`targets` is required. A `400` is returned when `targets` is missing or empty, contains duplicates, or contains a value other than `web` or `mobile`.&lt;br /&gt;&lt;br /&gt;Only Account Owners, Global Admins, and Account API Keys can call this endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `ip_allow_lists.write`&lt;br /&gt;
+Create the account's IP allow list.<br /><br />`targets` is required. A `400` is returned when `targets` is missing or empty, contains duplicates, or contains a value other than `web` or `mobile`.<br /><br />Only Account Owners, Global Admins, and Account API Keys can call this endpoint.<br /><br />Scoped OAuth requires: `ip_allow_lists.write`<br />
 
 ```sql
 INSERT INTO pagerduty.ip_allow_lists.ip_allow_lists (
@@ -290,20 +290,20 @@ ip_allow_list
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
-Update the IP allow list with the given `id`. Updates are applied per field: any field omitted from the request body is left unchanged, and a provided `cidr_entries` or `targets` array fully replaces the existing one.&lt;br /&gt;&lt;br /&gt;A `400` is returned when `targets` is empty, contains duplicates, or contains a value other than `web` or `mobile`.&lt;br /&gt;&lt;br /&gt;Only Account Owners, Global Admins, and Account API Keys can call this endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `ip_allow_lists.write`&lt;br /&gt;
+Update the IP allow list with the given `id`. Updates are applied per field: any field omitted from the request body is left unchanged, and a provided `cidr_entries` or `targets` array fully replaces the existing one.<br /><br />A `400` is returned when `targets` is empty, contains duplicates, or contains a value other than `web` or `mobile`.<br /><br />Only Account Owners, Global Admins, and Account API Keys can call this endpoint.<br /><br />Scoped OAuth requires: `ip_allow_lists.write`<br />
 
 ```sql
-UPDATE pagerduty.ip_allow_lists.ip_allow_lists
+REPLACE pagerduty.ip_allow_lists.ip_allow_lists
 SET 
 ip_allow_list = '{{ ip_allow_list }}'
 WHERE 
@@ -326,7 +326,7 @@ ip_allow_list;
 >
 <TabItem value="delete">
 
-Delete the IP allow list with the given `id`. Subsequent `GET` and `PUT` requests for the same `id` will return `404`. The list is no longer enforced once deleted.&lt;br /&gt;&lt;br /&gt;Only Account Owners, Global Admins, and Account API Keys can call this endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `ip_allow_lists.write`&lt;br /&gt;
+Delete the IP allow list with the given `id`. Subsequent `GET` and `PUT` requests for the same `id` will return `404`. The list is no longer enforced once deleted.<br /><br />Only Account Owners, Global Admins, and Account API Keys can call this endpoint.<br /><br />Scoped OAuth requires: `ip_allow_lists.write`<br />
 
 ```sql
 DELETE FROM pagerduty.ip_allow_lists.ip_allow_lists

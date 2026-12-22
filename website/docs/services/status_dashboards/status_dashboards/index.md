@@ -119,14 +119,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Get a Status Dashboard by its PagerDuty `id`.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_dashboards.read`&lt;br /&gt;</td>
+    <td>Get a Status Dashboard by its PagerDuty `id`.<br /><br />Scoped OAuth requires: `status_dashboards.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Get all your account's custom Status Dashboard views.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_dashboards.read`&lt;br /&gt;</td>
+    <td>Get all your account's custom Status Dashboard views.<br /><br />Scoped OAuth requires: `status_dashboards.read`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -163,7 +163,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a Status Dashboard by its PagerDuty `id`.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_dashboards.read`&lt;br /&gt;
+Get a Status Dashboard by its PagerDuty `id`.<br /><br />Scoped OAuth requires: `status_dashboards.read`<br />
 
 ```sql
 SELECT
@@ -177,7 +177,7 @@ WHERE id = '{{ id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-Get all your account's custom Status Dashboard views.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_dashboards.read`&lt;br /&gt;
+Get all your account's custom Status Dashboard views.<br /><br />Scoped OAuth requires: `status_dashboards.read`<br />
 
 ```sql
 SELECT

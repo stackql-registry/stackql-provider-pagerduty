@@ -223,35 +223,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td><a href="#parameter-include[]"><code>include[]</code></a></td>
-    <td>Get information about an existing escalation policy and its rules.&lt;br /&gt;&lt;br /&gt;Escalation policies define which user should be alerted at which time.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#escalation-policies)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `escalation_policies.read`&lt;br /&gt;</td>
+    <td>Get information about an existing escalation policy and its rules.<br /><br />Escalation policies define which user should be alerted at which time.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#escalation-policies)<br /><br />Scoped OAuth requires: `escalation_policies.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a>, <a href="#parameter-total"><code>total</code></a>, <a href="#parameter-query"><code>query</code></a>, <a href="#parameter-user_ids[]"><code>user_ids[]</code></a>, <a href="#parameter-team_ids[]"><code>team_ids[]</code></a>, <a href="#parameter-include[]"><code>include[]</code></a>, <a href="#parameter-sort_by"><code>sort_by</code></a></td>
-    <td>List all of the existing escalation policies.&lt;br /&gt;&lt;br /&gt;Escalation policies define which user should be alerted at which time.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#escalation-policies)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `escalation_policies.read`&lt;br /&gt;</td>
+    <td>List all of the existing escalation policies.<br /><br />Escalation policies define which user should be alerted at which time.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#escalation-policies)<br /><br />Scoped OAuth requires: `escalation_policies.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-escalation_policy"><code>escalation_policy</code></a></td>
     <td><a href="#parameter-From"><code>From</code></a></td>
-    <td>Creates a new escalation policy. At least one escalation rule must be provided.&lt;br /&gt;&lt;br /&gt;Escalation policies define which user should be alerted at which time.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#escalation-policies)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `escalation_policies.write`&lt;br /&gt;</td>
+    <td>Creates a new escalation policy. At least one escalation rule must be provided.<br /><br />Escalation policies define which user should be alerted at which time.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#escalation-policies)<br /><br />Scoped OAuth requires: `escalation_policies.write`<br /></td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-escalation_policy"><code>escalation_policy</code></a></td>
     <td></td>
-    <td>Updates an existing escalation policy and rules.&lt;br /&gt;&lt;br /&gt;Escalation policies define which user should be alerted at which time.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#escalation-policies)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `escalation_policies.write`&lt;br /&gt;</td>
+    <td>Updates an existing escalation policy and rules.<br /><br />Escalation policies define which user should be alerted at which time.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#escalation-policies)<br /><br />Scoped OAuth requires: `escalation_policies.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Deletes an existing escalation policy and rules. The escalation policy must not be in use by any services.&lt;br /&gt;&lt;br /&gt;Escalation policies define which user should be alerted at which time.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#escalation-policies)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `escalation_policies.write`&lt;br /&gt;</td>
+    <td>Deletes an existing escalation policy and rules. The escalation policy must not be in use by any services.<br /><br />Escalation policies define which user should be alerted at which time.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#escalation-policies)<br /><br />Scoped OAuth requires: `escalation_policies.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -333,7 +333,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get information about an existing escalation policy and its rules.&lt;br /&gt;&lt;br /&gt;Escalation policies define which user should be alerted at which time.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#escalation-policies)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `escalation_policies.read`&lt;br /&gt;
+Get information about an existing escalation policy and its rules.<br /><br />Escalation policies define which user should be alerted at which time.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#escalation-policies)<br /><br />Scoped OAuth requires: `escalation_policies.read`<br />
 
 ```sql
 SELECT
@@ -358,7 +358,7 @@ AND include[] = '{{ include[] }}'
 </TabItem>
 <TabItem value="list">
 
-List all of the existing escalation policies.&lt;br /&gt;&lt;br /&gt;Escalation policies define which user should be alerted at which time.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#escalation-policies)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `escalation_policies.read`&lt;br /&gt;
+List all of the existing escalation policies.<br /><br />Escalation policies define which user should be alerted at which time.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#escalation-policies)<br /><br />Scoped OAuth requires: `escalation_policies.read`<br />
 
 ```sql
 SELECT
@@ -401,7 +401,7 @@ AND sort_by = '{{ sort_by }}'
 >
 <TabItem value="create">
 
-Creates a new escalation policy. At least one escalation rule must be provided.&lt;br /&gt;&lt;br /&gt;Escalation policies define which user should be alerted at which time.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#escalation-policies)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `escalation_policies.write`&lt;br /&gt;
+Creates a new escalation policy. At least one escalation rule must be provided.<br /><br />Escalation policies define which user should be alerted at which time.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#escalation-policies)<br /><br />Scoped OAuth requires: `escalation_policies.write`<br />
 
 ```sql
 INSERT INTO pagerduty.escalation_policies.escalation_policies (
@@ -460,20 +460,20 @@ escalation_policy
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
-Updates an existing escalation policy and rules.&lt;br /&gt;&lt;br /&gt;Escalation policies define which user should be alerted at which time.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#escalation-policies)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `escalation_policies.write`&lt;br /&gt;
+Updates an existing escalation policy and rules.<br /><br />Escalation policies define which user should be alerted at which time.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#escalation-policies)<br /><br />Scoped OAuth requires: `escalation_policies.write`<br />
 
 ```sql
-UPDATE pagerduty.escalation_policies.escalation_policies
+REPLACE pagerduty.escalation_policies.escalation_policies
 SET 
 escalation_policy = '{{ escalation_policy }}'
 WHERE 
@@ -496,7 +496,7 @@ escalation_policy;
 >
 <TabItem value="delete">
 
-Deletes an existing escalation policy and rules. The escalation policy must not be in use by any services.&lt;br /&gt;&lt;br /&gt;Escalation policies define which user should be alerted at which time.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#escalation-policies)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `escalation_policies.write`&lt;br /&gt;
+Deletes an existing escalation policy and rules. The escalation policy must not be in use by any services.<br /><br />Escalation policies define which user should be alerted at which time.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#escalation-policies)<br /><br />Scoped OAuth requires: `escalation_policies.write`<br />
 
 ```sql
 DELETE FROM pagerduty.escalation_policies.escalation_policies
