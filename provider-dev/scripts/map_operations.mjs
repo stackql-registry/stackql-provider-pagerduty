@@ -164,7 +164,11 @@ const METHOD_RULES = [
   // review action items are listed account-wide and per incident: one resource, two reads
   { verb: 'get', re: /^\/incidents\/\{\}\/review\/action_items$/, method: 'list_by_incident', sqlVerb: 'select', objectKey: '$.action_items' },
   // the postmortem PUT is create-or-update
-  { verb: 'put', re: /^\/status_pages\/\{\}\/posts\/\{\}\/postmortem$/, method: 'update', sqlVerb: 'update', objectKey: '' }
+  { verb: 'put', re: /^\/status_pages\/\{\}\/posts\/\{\}\/postmortem$/, method: 'update', sqlVerb: 'update', objectKey: '' },
+  // post-incident review PUT (new in the 2026-12 refresh): fleet rule set by
+  // the user on 2026-12-22, PUT maps to REPLACE and PATCH to UPDATE. Applied
+  // to operations a refresh adds; existing PUT -> UPDATE mappings are unchanged
+  { verb: 'put', re: /^\/incidents\/\{\}\/review$/, method: 'replace', sqlVerb: 'replace', objectKey: '' }
 ];
 
 function normalizePath(pathKey) {

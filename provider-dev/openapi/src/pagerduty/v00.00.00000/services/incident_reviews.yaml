@@ -1584,7 +1584,7 @@ components:
           response:
             mediaType: application/json
             openAPIDocKey: '201'
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -1599,10 +1599,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/incident_reviews/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/incident_reviews/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/incident_reviews/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/incident_reviews/methods/replace'
     incident_review_action_items:
       id: pagerduty.incident_reviews.incident_review_action_items
       name: incident_review_action_items

@@ -230,8 +230,8 @@ The following methods are available for this resource:
     <td>Create a Post-Incident Review for the specified Incident.&lt;br /&gt;&lt;br /&gt;An Incident can have at most one Post-Incident Review, so this returns `400` if the Incident already has one. A caller that wants create-or-fetch behaviour should fall back to `GET` on failure.&lt;br /&gt;&lt;br /&gt;The new Post-Incident Review follows the account's default template, which determines its sections.&lt;br /&gt;&lt;br /&gt;When called with a User API token, the caller owns the new Post-Incident Review. An account API key may name an owner with `owner_user_id`.&lt;br /&gt;&lt;br /&gt;Returns `400` if `owner_user_id` is not a User on the account, or if a User API token names someone other than the caller.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_reviews.write`&lt;br /&gt;</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
     <td>Update the Post-Incident Review for the specified Incident.&lt;br /&gt;&lt;br /&gt;This is a partial update: an omitted field leaves the current value unchanged.&lt;br /&gt;&lt;br /&gt;Moving `status` to `completed` is rejected with `409` while any required section is still unfilled.&lt;br /&gt;&lt;br /&gt;On accounts where completed Post-Incident Reviews are read-only, any other change to a `completed` Post-Incident Review is rejected with `409` until it is reopened by setting `status` to another value. Completing or reopening a Post-Incident Review requires permission to complete it, or the request is rejected with `403`.&lt;br /&gt;&lt;br /&gt;`409` is also returned if the Post-Incident Review is locked, or if it uses a format this version of the API cannot edit.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_reviews.write`&lt;br /&gt;</td>
@@ -416,20 +416,20 @@ warnings
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update the Post-Incident Review for the specified Incident.&lt;br /&gt;&lt;br /&gt;This is a partial update: an omitted field leaves the current value unchanged.&lt;br /&gt;&lt;br /&gt;Moving `status` to `completed` is rejected with `409` while any required section is still unfilled.&lt;br /&gt;&lt;br /&gt;On accounts where completed Post-Incident Reviews are read-only, any other change to a `completed` Post-Incident Review is rejected with `409` until it is reopened by setting `status` to another value. Completing or reopening a Post-Incident Review requires permission to complete it, or the request is rejected with `403`.&lt;br /&gt;&lt;br /&gt;`409` is also returned if the Post-Incident Review is locked, or if it uses a format this version of the API cannot edit.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_reviews.write`&lt;br /&gt;
 
 ```sql
-UPDATE pagerduty.incident_reviews.incident_reviews
+REPLACE pagerduty.incident_reviews.incident_reviews
 SET 
 title = '{{ title }}',
 status = '{{ status }}'
