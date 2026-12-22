@@ -166,9 +166,8 @@ export async function startMockServer(port = 0) {
       if (req.method === 'GET' && p === '/abilities') return send(res, 200, { abilities: ['teams', 'sso', 'advanced_permissions'] });
       if ((x = m(/^\/abilities\/([^/]+)$/)) && req.method === 'GET') return x[1] === 'teams' ? send(res, 204) : send(res, 402, { error: { message: 'Payment Required', code: 2016 } });
 
-      // --- ip allow lists (early access: the X-EARLY-ACCESS header is mandatory)
+      // --- ip allow lists (generally available since the 2026-12 spec: no X-EARLY-ACCESS header)
       if (req.method === 'GET' && p === '/ip_allow_lists') {
-        if (entry.earlyAccess !== 'ip-allow-lists') return send(res, 403, { error: { message: 'This endpoint requires the X-EARLY-ACCESS header', code: 2010 } });
         return send(res, 200, { ip_allow_lists: [{ id: 'PIPL001', type: 'ip_allow_list', name: 'office', cidrs: ['203.0.113.0/24'], enabled: true }] });
       }
 

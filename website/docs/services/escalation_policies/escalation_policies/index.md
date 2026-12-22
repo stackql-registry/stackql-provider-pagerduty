@@ -93,6 +93,11 @@ The escalation policy object.
     <td>the API show URL at which the object is accessible</td>
 </tr>
 <tr>
+    <td><CopyableCode code="send_ochons_through_level" /></td>
+    <td><code>integer</code></td>
+    <td>Limits on call handoff notifications to users on escalation levels up to and including this level. Levels are numbered from 1. When `null`, on call handoff notifications are sent for all levels. Defaults to `null`.</td>
+</tr>
+<tr>
     <td><CopyableCode code="services" /></td>
     <td><code>array</code></td>
     <td></td>
@@ -167,6 +172,11 @@ A paginated array of escalation policy objects.
     <td><CopyableCode code="self" /></td>
     <td><code>string (url)</code></td>
     <td>the API show URL at which the object is accessible</td>
+</tr>
+<tr>
+    <td><CopyableCode code="send_ochons_through_level" /></td>
+    <td><code>integer</code></td>
+    <td>Limits on call handoff notifications to users on escalation levels up to and including this level. Levels are numbered from 1. When `null`, on call handoff notifications are sent for all levels. Defaults to `null`.</td>
 </tr>
 <tr>
     <td><CopyableCode code="services" /></td>
@@ -335,6 +345,7 @@ html_url,
 num_loops,
 on_call_handoff_notifications,
 self,
+send_ochons_through_level,
 services,
 summary,
 teams,
@@ -359,6 +370,7 @@ html_url,
 num_loops,
 on_call_handoff_notifications,
 self,
+send_ochons_through_level,
 services,
 summary,
 teams,
@@ -420,6 +432,7 @@ escalation_policy
         description: "{{ description }}"
         num_loops: {{ num_loops }}
         on_call_handoff_notifications: "{{ on_call_handoff_notifications }}"
+        send_ochons_through_level: {{ send_ochons_through_level }}
         escalation_rules:
           - id: "{{ id }}"
             escalation_delay_in_minutes: {{ escalation_delay_in_minutes }}

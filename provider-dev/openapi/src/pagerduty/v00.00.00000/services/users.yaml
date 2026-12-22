@@ -2519,7 +2519,7 @@ paths:
       description: |
         <!-- theme: warning -->
         > ### Deprecated
-        > This endpoint is deprecated, please use the [List OAuth Delegations endpoint](https://developer.pagerduty.com/api-reference/fc03ba9dffd1f-list-user-oauth-delegations) instead.
+        > This endpoint is deprecated, please use the [List OAuth Delegations endpoint](https://developer.pagerduty.com/api-reference/4f8e257df4468-list-a-user-s-delegations) instead.
 
         List active sessions of a PagerDuty user.
 
@@ -2614,7 +2614,7 @@ paths:
       description: |
         <!-- theme: warning -->
         > ### Deprecated
-        > This endpoint is deprecated, please use the [Get OAuth Delegation endpoint](https://developer.pagerduty.com/api-reference//e3c7cd550aa2b-get-a-user-oauth-delegation) instead.
+        > This endpoint is deprecated, please use the [Get OAuth Delegation endpoint](https://developer.pagerduty.com/api-reference/3e32112cd7324-get-a-user-s-delegation) instead.
         Get details about a user's session.
 
         Beginning November 2021, user sessions no longer includes newly issued OAuth tokens.

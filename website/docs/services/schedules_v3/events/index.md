@@ -202,7 +202,7 @@ The following methods are available for this resource:
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-rotation_id"><code>rotation_id</code></a>, <a href="#parameter-event_id"><code>event_id</code></a></td>
-    <td><a href="#parameter-since"><code>since</code></a>, <a href="#parameter-until"><code>until</code></a></td>
+    <td></td>
     <td>&lt;!-- theme: info --&gt;&lt;br /&gt;&lt;br /&gt;&gt; **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**&lt;br /&gt;&gt;&lt;br /&gt;&gt; 1. **Update your automations** to use the V3 API for all new shift-based schedules&lt;br /&gt;&gt; 2. **Keep the V2 endpoint** for your existing schedules&lt;br /&gt;&gt;&lt;br /&gt;&gt; An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. &#91;Learn more&#93;(https:​//support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).&lt;br /&gt;&lt;br /&gt;Retrieve a specific event by ID.&lt;br /&gt;</td>
 </tr>
 <tr>
@@ -267,22 +267,12 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-limit">
     <td><CopyableCode code="limit" /></td>
     <td><code>integer</code></td>
-    <td></td>
+    <td>Maximum number of items to return</td>
 </tr>
 <tr id="parameter-offset">
     <td><CopyableCode code="offset" /></td>
     <td><code>integer</code></td>
     <td></td>
-</tr>
-<tr id="parameter-since">
-    <td><CopyableCode code="since" /></td>
-    <td><code>string (date-time)</code></td>
-    <td>Start of time range (ISO 8601) (example: 2025-01-01T00:00:00Z)</td>
-</tr>
-<tr id="parameter-until">
-    <td><CopyableCode code="until" /></td>
-    <td><code>string (date-time)</code></td>
-    <td>End of time range (ISO 8601) (example: 2025-01-31T23:59:59Z)</td>
 </tr>
 </tbody>
 </table>
@@ -317,8 +307,6 @@ FROM pagerduty.schedules_v3.events
 WHERE id = '{{ id }}' -- required
 AND rotation_id = '{{ rotation_id }}' -- required
 AND event_id = '{{ event_id }}' -- required
-AND since = '{{ since }}'
-AND until = '{{ until }}'
 ;
 ```
 </TabItem>

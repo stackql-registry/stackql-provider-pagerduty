@@ -68,6 +68,11 @@ IP allow list retrieved successfully.
     <td>Whether the allow list is enforced for the account. When `enabled`, only requests from IPs matching one of the `cidr_entries` are permitted to access the subdomain. When `disabled`, the allow list is stored but not enforced.  (enabled, disabled)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="targets" /></td>
+    <td><code>array</code></td>
+    <td>The surfaces the allow list is enforced on. Must be non-empty and must not contain duplicates. </td>
+</tr>
+<tr>
     <td><CopyableCode code="type" /></td>
     <td><code>string</code></td>
     <td>A string that determines the schema of the object. (ip_allow_list) (default: ip_allow_list)</td>
@@ -104,6 +109,11 @@ IP allow lists retrieved successfully.
     <td>Whether the allow list is enforced for the account. When `enabled`, only requests from IPs matching one of the `cidr_entries` are permitted to access the subdomain. When `disabled`, the allow list is stored but not enforced.  (enabled, disabled)</td>
 </tr>
 <tr>
+    <td><CopyableCode code="targets" /></td>
+    <td><code>array</code></td>
+    <td>The surfaces the allow list is enforced on. Must be non-empty and must not contain duplicates. </td>
+</tr>
+<tr>
     <td><CopyableCode code="type" /></td>
     <td><code>string</code></td>
     <td>A string that determines the schema of the object. (ip_allow_list) (default: ip_allow_list)</td>
@@ -132,36 +142,36 @@ The following methods are available for this resource:
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
-    <td><a href="#parameter-X-EARLY-ACCESS"><code>X-EARLY-ACCESS</code></a></td>
-    <td>&lt;!-- theme: warning --&gt;&lt;br /&gt;&lt;br /&gt;&gt; ### Early Access&lt;br /&gt;&gt; This API is in Early Access and may change at any time. You must pass the `X-EARLY-ACCESS: ip-allow-lists` header on every request, and your account must be enrolled in the IP Allow Lists Early Access program. Contact your PagerDuty account team to request access.&lt;br /&gt;&lt;br /&gt;Return the IP allow list with the given `id`.&lt;br /&gt;&lt;br /&gt;Only Account Owners, Global Admins, and Account API Keys can call this endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `ip_allow_lists.read`&lt;br /&gt;</td>
+    <td></td>
+    <td>Return the IP allow list with the given `id`.&lt;br /&gt;&lt;br /&gt;Only Account Owners, Global Admins, and Account API Keys can call this endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `ip_allow_lists.read`&lt;br /&gt;</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-X-EARLY-ACCESS"><code>X-EARLY-ACCESS</code></a></td>
-    <td>&lt;!-- theme: warning --&gt;&lt;br /&gt;&lt;br /&gt;&gt; ### Early Access&lt;br /&gt;&gt; This API is in Early Access and may change at any time. You must pass the `X-EARLY-ACCESS: ip-allow-lists` header on every request, and your account must be enrolled in the IP Allow Lists Early Access program. Contact your PagerDuty account team to request access.&lt;br /&gt;&lt;br /&gt;Return all IP allow lists for the account.&lt;br /&gt;&lt;br /&gt;Only Account Owners, Global Admins, and Account API Keys can call this endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `ip_allow_lists.read`&lt;br /&gt;</td>
+    <td></td>
+    <td>Return all IP allow lists for the account.&lt;br /&gt;&lt;br /&gt;Only Account Owners, Global Admins, and Account API Keys can call this endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `ip_allow_lists.read`&lt;br /&gt;</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-ip_allow_list"><code>ip_allow_list</code></a></td>
-    <td><a href="#parameter-X-EARLY-ACCESS"><code>X-EARLY-ACCESS</code></a></td>
-    <td>&lt;!-- theme: warning --&gt;&lt;br /&gt;&lt;br /&gt;&gt; ### Early Access&lt;br /&gt;&gt; This API is in Early Access and may change at any time. You must pass the `X-EARLY-ACCESS: ip-allow-lists` header on every request, and your account must be enrolled in the IP Allow Lists Early Access program. Contact your PagerDuty account team to request access.&lt;br /&gt;&lt;br /&gt;Create the account's IP allow list.&lt;br /&gt;&lt;br /&gt;Only Account Owners, Global Admins, and Account API Keys can call this endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `ip_allow_lists.write`&lt;br /&gt;</td>
+    <td></td>
+    <td>Create the account's IP allow list.&lt;br /&gt;&lt;br /&gt;`targets` is required. A `400` is returned when `targets` is missing or empty, contains duplicates, or contains a value other than `web` or `mobile`.&lt;br /&gt;&lt;br /&gt;Only Account Owners, Global Admins, and Account API Keys can call this endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `ip_allow_lists.write`&lt;br /&gt;</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-ip_allow_list"><code>ip_allow_list</code></a></td>
-    <td><a href="#parameter-X-EARLY-ACCESS"><code>X-EARLY-ACCESS</code></a></td>
-    <td>&lt;!-- theme: warning --&gt;&lt;br /&gt;&lt;br /&gt;&gt; ### Early Access&lt;br /&gt;&gt; This API is in Early Access and may change at any time. You must pass the `X-EARLY-ACCESS: ip-allow-lists` header on every request, and your account must be enrolled in the IP Allow Lists Early Access program. Contact your PagerDuty account team to request access.&lt;br /&gt;&lt;br /&gt;Update the IP allow list with the given `id`. The request body fully replaces the writable fields.&lt;br /&gt;&lt;br /&gt;Only Account Owners, Global Admins, and Account API Keys can call this endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `ip_allow_lists.write`&lt;br /&gt;</td>
+    <td></td>
+    <td>Update the IP allow list with the given `id`. Updates are applied per field: any field omitted from the request body is left unchanged, and a provided `cidr_entries` or `targets` array fully replaces the existing one.&lt;br /&gt;&lt;br /&gt;A `400` is returned when `targets` is empty, contains duplicates, or contains a value other than `web` or `mobile`.&lt;br /&gt;&lt;br /&gt;Only Account Owners, Global Admins, and Account API Keys can call this endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `ip_allow_lists.write`&lt;br /&gt;</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
-    <td><a href="#parameter-X-EARLY-ACCESS"><code>X-EARLY-ACCESS</code></a></td>
-    <td>&lt;!-- theme: warning --&gt;&lt;br /&gt;&lt;br /&gt;&gt; ### Early Access&lt;br /&gt;&gt; This API is in Early Access and may change at any time. You must pass the `X-EARLY-ACCESS: ip-allow-lists` header on every request, and your account must be enrolled in the IP Allow Lists Early Access program. Contact your PagerDuty account team to request access.&lt;br /&gt;&lt;br /&gt;Delete the IP allow list with the given `id`. Subsequent `GET` and `PUT` requests for the same `id` will return `404`. The list is no longer enforced once deleted.&lt;br /&gt;&lt;br /&gt;Only Account Owners, Global Admins, and Account API Keys can call this endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `ip_allow_lists.write`&lt;br /&gt;</td>
+    <td></td>
+    <td>Delete the IP allow list with the given `id`. Subsequent `GET` and `PUT` requests for the same `id` will return `404`. The list is no longer enforced once deleted.&lt;br /&gt;&lt;br /&gt;Only Account Owners, Global Admins, and Account API Keys can call this endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `ip_allow_lists.write`&lt;br /&gt;</td>
 </tr>
 </tbody>
 </table>
@@ -184,11 +194,6 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>The ID of the resource.</td>
 </tr>
-<tr id="parameter-X-EARLY-ACCESS">
-    <td><CopyableCode code="X-EARLY-ACCESS" /></td>
-    <td><code>string</code></td>
-    <td>This API is currently in Early Access. You __MUST__ pass in this header with the value `ip-allow-lists`, and your account must be enrolled in the IP Allow Lists Early Access program. Contact your PagerDuty account team to request access.</td>
-</tr>
 </tbody>
 </table>
 
@@ -203,32 +208,32 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-&lt;!-- theme: warning --&gt;&lt;br /&gt;&lt;br /&gt;&gt; ### Early Access&lt;br /&gt;&gt; This API is in Early Access and may change at any time. You must pass the `X-EARLY-ACCESS: ip-allow-lists` header on every request, and your account must be enrolled in the IP Allow Lists Early Access program. Contact your PagerDuty account team to request access.&lt;br /&gt;&lt;br /&gt;Return the IP allow list with the given `id`.&lt;br /&gt;&lt;br /&gt;Only Account Owners, Global Admins, and Account API Keys can call this endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `ip_allow_lists.read`&lt;br /&gt;
+Return the IP allow list with the given `id`.&lt;br /&gt;&lt;br /&gt;Only Account Owners, Global Admins, and Account API Keys can call this endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `ip_allow_lists.read`&lt;br /&gt;
 
 ```sql
 SELECT
 id,
 cidr_entries,
 state,
+targets,
 type
 FROM pagerduty.ip_allow_lists.ip_allow_lists
 WHERE id = '{{ id }}' -- required
-AND X-EARLY-ACCESS = '{{ X-EARLY-ACCESS }}'
 ;
 ```
 </TabItem>
 <TabItem value="list">
 
-&lt;!-- theme: warning --&gt;&lt;br /&gt;&lt;br /&gt;&gt; ### Early Access&lt;br /&gt;&gt; This API is in Early Access and may change at any time. You must pass the `X-EARLY-ACCESS: ip-allow-lists` header on every request, and your account must be enrolled in the IP Allow Lists Early Access program. Contact your PagerDuty account team to request access.&lt;br /&gt;&lt;br /&gt;Return all IP allow lists for the account.&lt;br /&gt;&lt;br /&gt;Only Account Owners, Global Admins, and Account API Keys can call this endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `ip_allow_lists.read`&lt;br /&gt;
+Return all IP allow lists for the account.&lt;br /&gt;&lt;br /&gt;Only Account Owners, Global Admins, and Account API Keys can call this endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `ip_allow_lists.read`&lt;br /&gt;
 
 ```sql
 SELECT
 id,
 cidr_entries,
 state,
+targets,
 type
 FROM pagerduty.ip_allow_lists.ip_allow_lists
-WHERE X-EARLY-ACCESS = '{{ X-EARLY-ACCESS }}'
 ;
 ```
 </TabItem>
@@ -246,16 +251,14 @@ WHERE X-EARLY-ACCESS = '{{ X-EARLY-ACCESS }}'
 >
 <TabItem value="create">
 
-&lt;!-- theme: warning --&gt;&lt;br /&gt;&lt;br /&gt;&gt; ### Early Access&lt;br /&gt;&gt; This API is in Early Access and may change at any time. You must pass the `X-EARLY-ACCESS: ip-allow-lists` header on every request, and your account must be enrolled in the IP Allow Lists Early Access program. Contact your PagerDuty account team to request access.&lt;br /&gt;&lt;br /&gt;Create the account's IP allow list.&lt;br /&gt;&lt;br /&gt;Only Account Owners, Global Admins, and Account API Keys can call this endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `ip_allow_lists.write`&lt;br /&gt;
+Create the account's IP allow list.&lt;br /&gt;&lt;br /&gt;`targets` is required. A `400` is returned when `targets` is missing or empty, contains duplicates, or contains a value other than `web` or `mobile`.&lt;br /&gt;&lt;br /&gt;Only Account Owners, Global Admins, and Account API Keys can call this endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `ip_allow_lists.write`&lt;br /&gt;
 
 ```sql
 INSERT INTO pagerduty.ip_allow_lists.ip_allow_lists (
-ip_allow_list,
-X-EARLY-ACCESS
+ip_allow_list
 )
 SELECT 
-'{{ ip_allow_list }}' /* required */,
-'{{ X-EARLY-ACCESS }}'
+'{{ ip_allow_list }}' /* required */
 RETURNING
 ip_allow_list
 ;
@@ -269,8 +272,8 @@ ip_allow_list
     - name: ip_allow_list
       description: |
         An IP allow list restricts access to a PagerDuty account's subdomain to a set
-        of IPv4 CIDR ranges. Enforcement currently applies to web and mobile
-        application traffic.
+        of IPv4 CIDR ranges. Enforcement applies to the surfaces listed in
+        \`targets\`.
       value:
         id: "{{ id }}"
         type: "{{ type }}"
@@ -278,10 +281,9 @@ ip_allow_list
         cidr_entries:
           - cidr: "{{ cidr }}"
             description: "{{ description }}"
-    - name: X-EARLY-ACCESS
-      value: "{{ X-EARLY-ACCESS }}"
-      description: This API is currently in Early Access. You __MUST__ pass in this header with the value \`ip-allow-lists\`, and your account must be enrolled in the IP Allow Lists Early Access program. Contact your PagerDuty account team to request access.
-      description: This API is currently in Early Access. You __MUST__ pass in this header with the value \`ip-allow-lists\`, and your account must be enrolled in the IP Allow Lists Early Access program. Contact your PagerDuty account team to request access.
+        targets:
+          - type: "{{ type }}"
+            value: "{{ value }}"
 `}</CodeBlock>
 
 </TabItem>
@@ -298,7 +300,7 @@ ip_allow_list
 >
 <TabItem value="update">
 
-&lt;!-- theme: warning --&gt;&lt;br /&gt;&lt;br /&gt;&gt; ### Early Access&lt;br /&gt;&gt; This API is in Early Access and may change at any time. You must pass the `X-EARLY-ACCESS: ip-allow-lists` header on every request, and your account must be enrolled in the IP Allow Lists Early Access program. Contact your PagerDuty account team to request access.&lt;br /&gt;&lt;br /&gt;Update the IP allow list with the given `id`. The request body fully replaces the writable fields.&lt;br /&gt;&lt;br /&gt;Only Account Owners, Global Admins, and Account API Keys can call this endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `ip_allow_lists.write`&lt;br /&gt;
+Update the IP allow list with the given `id`. Updates are applied per field: any field omitted from the request body is left unchanged, and a provided `cidr_entries` or `targets` array fully replaces the existing one.&lt;br /&gt;&lt;br /&gt;A `400` is returned when `targets` is empty, contains duplicates, or contains a value other than `web` or `mobile`.&lt;br /&gt;&lt;br /&gt;Only Account Owners, Global Admins, and Account API Keys can call this endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `ip_allow_lists.write`&lt;br /&gt;
 
 ```sql
 UPDATE pagerduty.ip_allow_lists.ip_allow_lists
@@ -307,7 +309,6 @@ ip_allow_list = '{{ ip_allow_list }}'
 WHERE 
 id = '{{ id }}' --required
 AND ip_allow_list = '{{ ip_allow_list }}' --required
-AND X-EARLY-ACCESS = '{{ X-EARLY-ACCESS}}'
 RETURNING
 ip_allow_list;
 ```
@@ -325,12 +326,11 @@ ip_allow_list;
 >
 <TabItem value="delete">
 
-&lt;!-- theme: warning --&gt;&lt;br /&gt;&lt;br /&gt;&gt; ### Early Access&lt;br /&gt;&gt; This API is in Early Access and may change at any time. You must pass the `X-EARLY-ACCESS: ip-allow-lists` header on every request, and your account must be enrolled in the IP Allow Lists Early Access program. Contact your PagerDuty account team to request access.&lt;br /&gt;&lt;br /&gt;Delete the IP allow list with the given `id`. Subsequent `GET` and `PUT` requests for the same `id` will return `404`. The list is no longer enforced once deleted.&lt;br /&gt;&lt;br /&gt;Only Account Owners, Global Admins, and Account API Keys can call this endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `ip_allow_lists.write`&lt;br /&gt;
+Delete the IP allow list with the given `id`. Subsequent `GET` and `PUT` requests for the same `id` will return `404`. The list is no longer enforced once deleted.&lt;br /&gt;&lt;br /&gt;Only Account Owners, Global Admins, and Account API Keys can call this endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `ip_allow_lists.write`&lt;br /&gt;
 
 ```sql
 DELETE FROM pagerduty.ip_allow_lists.ip_allow_lists
 WHERE id = '{{ id }}' --required
-AND X-EARLY-ACCESS = '{{ X-EARLY-ACCESS }}'
 ;
 ```
 </TabItem>

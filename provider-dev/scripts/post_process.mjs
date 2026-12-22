@@ -3,14 +3,15 @@
 // Post-generation fixes for things the generator cannot express. Idempotent;
 // re-run after every generate. Validates and fails without writing.
 //
-// 1. Cursor pagination. Eighteen list operations page with a `cursor` query
+// 1. Cursor pagination. Twenty-two list operations page with a `cursor` query
 //    parameter and return `next_cursor` in the body (audit records, automation
 //    actions and runners, incident workflow actions and triggers, workflow
 //    integrations and connections, enrichment records, user OAuth
 //    delegations, recommended rules, status dashboards, impacted business
-//    services). Each such method gets a method-level `config.pagination`
+//    services, post-incident reviews, review action items and markers).
+//    Each such method gets a method-level `config.pagination`
 //    block so stackql follows the cursor. The classic offset/limit/more
-//    collections (41 operations) get no config: any-sdk has no offset
+//    collections (47 operations) get no config: any-sdk has no offset
 //    traversal algorithm (see NOTES.md); `limit` and `offset` remain
 //    ordinary WHERE parameters.
 //

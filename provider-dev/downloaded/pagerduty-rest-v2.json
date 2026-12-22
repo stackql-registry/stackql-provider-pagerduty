@@ -45,10 +45,6 @@
       "description": "Automation Actions invoke jobs that are staged in Runbook Automation or Process Automation.\n"
     },
     {
-      "name": "Paused Incident Reports",
-      "description": "Provides paused Incident reporting data on services and accounts that have paused Alerts.\n"
-    },
-    {
       "name": "Business Services",
       "description": "Business services model capabilities that span multiple technical services and that may be owned by several different teams.\n"
     },
@@ -85,10 +81,6 @@
       "description": "Extensions are representations of Extension Schema objects that are attached to Services.\n"
     },
     {
-      "name": "Incidents",
-      "description": "An incident represents a problem or an issue that needs to be addressed and resolved. Incidents trigger on a service, which prompts notifications to go out to on-call responders per the service's escalation policy.\n"
-    },
-    {
       "name": "Incident Custom Fields",
       "description": "Custom fields allow you to enrich PagerDuty incidents with critical and helpful metadata throughout the incident lifecycle.\n"
     },
@@ -101,8 +93,12 @@
       "description": "An Incident Workflow is a sequence of configurable Steps and associated Triggers that can execute automated Actions for a given Incident.\n"
     },
     {
+      "name": "Incidents",
+      "description": "An incident represents a problem or an issue that needs to be addressed and resolved. Incidents trigger on a service, which prompts notifications to go out to on-call responders per the service's escalation policy.\n"
+    },
+    {
       "name": "IP Allow Lists",
-      "description": "Manage account-level IP Allow Lists that restrict access to your PagerDuty subdomain to a configured set of IPv4 CIDR ranges. Enforcement currently applies to web and mobile application traffic.\n\n\n<!-- theme: warning -->\n\n> ### Early Access\n> This API is in Early Access and may change at any time. You must pass the `X-EARLY-ACCESS: ip-allow-lists` header on every request, and your account must be enrolled in the IP Allow Lists Early Access program. Contact your PagerDuty account team to request access.\n"
+      "description": "Manage account-level IP Allow Lists that restrict access to your PagerDuty subdomain to a configured set of IPv4 CIDR ranges. Enforcement applies to the surfaces listed in each allow list's `targets`.\n"
     },
     {
       "name": "Licenses",
@@ -129,6 +125,14 @@
       "description": "An on-call represents a contiguous unit of time for which a User will be on call for a given Escalation Policy and Escalation Rules\n"
     },
     {
+      "name": "Paused Incident Reports",
+      "description": "Provides paused Incident reporting data on services and accounts that have paused Alerts.\n"
+    },
+    {
+      "name": "Post-Incident Reviews",
+      "description": "A Post-Incident Review is a structured, post-resolution record of what happened during an Incident: what the impact was, how it was handled, and what should change as a result. Each Incident has at most one Post-Incident Review, and its sections are determined by the template the Post-Incident Review follows.\n"
+    },
+    {
       "name": "Priorities",
       "description": "A priority is a label representing the importance and impact of an incident. This feature is only available on Standard and Enterprise plans.\n"
     },
@@ -149,6 +153,10 @@
       "description": "Shift-Based Schedules API. Creates and manages on-call schedules using a rotation and event model.\n\n\n<!-- theme: info -->\n\n> **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**\n>\n> 1. **Update your automations** to use the V3 API for all new shift-based schedules\n> 2. **Keep the V2 endpoint** for your existing schedules\n>\n> An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. [Learn more](https://support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).\n"
     },
     {
+      "name": "Service Custom Fields",
+      "description": "Custom fields allow you to enrich PagerDuty services with critical and helpful metadata throughout the Service lifecycle.\n"
+    },
+    {
       "name": "Service Dependencies",
       "description": "Services are categorized into technical and business services. Dependencies can be created via any combination of these services.\n"
     },
@@ -157,16 +165,8 @@
       "description": "A Service may represent an application, component, or team you wish to open incidents against.\n"
     },
     {
-      "name": "Service Custom Fields",
-      "description": "Custom fields allow you to enrich PagerDuty services with critical and helpful metadata throughout the Service lifecycle.\n"
-    },
-    {
       "name": "SRE Agent",
       "description": "The SRE Agent uses AI to help manage and resolve incidents. Memories are knowledge learned by the SRE Agent from past incidents and conversations.\n"
-    },
-    {
-      "name": "Webhooks",
-      "description": "A webhook is a way to receive events that occur on the PagerDuty platform via an HTTP POST request.\nV3 webhooks are set up by creating a webhook subscription.\n"
     },
     {
       "name": "Standards",
@@ -199,6 +199,10 @@
     {
       "name": "Vendors",
       "description": "A PagerDuty Vendor represents a specific type of integration. AWS Cloudwatch, Splunk, Datadog are all examples of vendors\n"
+    },
+    {
+      "name": "Webhooks",
+      "description": "A webhook is a way to receive events that occur on the PagerDuty platform via an HTTP POST request.\nV3 webhooks are set up by creating a webhook subscription.\n"
     },
     {
       "name": "Workflow Integrations",
@@ -1303,6 +1307,7 @@
                           "target": "event.source"
                         }
                       ],
+                      "incident_type": "PT10C33",
                       "incident_custom_field_updates": [
                         {
                           "id": "PEXCK89",
@@ -1408,6 +1413,7 @@
       },
       "FeatureEnablementListResponseDefault": {
         "summary": "Default Response (No Settings Configured)",
+        "description": "For PDRP customers, this feature is branded **Signal Intelligence** in the PagerDuty product UI. The API field names and values (e.g. `aiops`) are unchanged.",
         "value": {
           "enablements": [
             {
@@ -1420,6 +1426,7 @@
       },
       "FeatureEnablementListResponseSuccess": {
         "summary": "Success Response",
+        "description": "For PDRP customers, this feature is branded **Signal Intelligence** in the PagerDuty product UI. The API field names and values (e.g. `aiops`) are unchanged.",
         "value": {
           "enablements": [
             {
@@ -1432,6 +1439,7 @@
       },
       "FeatureEnablementListResponseWarningForService": {
         "summary": "Response with No Entitlement Warning",
+        "description": "For PDRP customers, this feature is branded **Signal Intelligence** in the PagerDuty product UI. The API field names and values (e.g. `aiops`) are unchanged.",
         "value": {
           "enablements": [
             {
@@ -1449,6 +1457,7 @@
       },
       "FeatureEnablementListResponseWarningForOrchestration": {
         "summary": "Response with No Entitlement Warning",
+        "description": "For PDRP customers, this feature is branded **Signal Intelligence** in the PagerDuty product UI. The API field names and values (e.g. `aiops`) are unchanged.",
         "value": {
           "enablements": [
             {
@@ -1466,6 +1475,7 @@
       },
       "FeatureEnablementPutRequestEnable": {
         "summary": "Enable AIOps",
+        "description": "For PDRP customers, this feature is branded **Signal Intelligence** in the PagerDuty product UI. The API field names and values (e.g. `aiops`) are unchanged.",
         "value": {
           "enablement": {
             "enabled": true
@@ -1474,6 +1484,7 @@
       },
       "FeatureEnablementPutRequestDisable": {
         "summary": "Disable AIOps",
+        "description": "For PDRP customers, this feature is branded **Signal Intelligence** in the PagerDuty product UI. The API field names and values (e.g. `aiops`) are unchanged.",
         "value": {
           "enablement": {
             "enabled": false
@@ -1482,6 +1493,7 @@
       },
       "FeatureEnablementPutResponseSuccess": {
         "summary": "Success Response",
+        "description": "For PDRP customers, this feature is branded **Signal Intelligence** in the PagerDuty product UI. The API field names and values (e.g. `aiops`) are unchanged.",
         "value": {
           "enablement": [
             {
@@ -1494,6 +1506,7 @@
       },
       "FeatureEnablementPutResponseWarningForService": {
         "summary": "Response with No Entitlement Warning",
+        "description": "For PDRP customers, this feature is branded **Signal Intelligence** in the PagerDuty product UI. The API field names and values (e.g. `aiops`) are unchanged.",
         "value": {
           "enablement": [
             {
@@ -1511,6 +1524,7 @@
       },
       "FeatureEnablementPutResponseWarningForOrchestration": {
         "summary": "Response with No Entitlement Warning",
+        "description": "For PDRP customers, this feature is branded **Signal Intelligence** in the PagerDuty product UI. The API field names and values (e.g. `aiops`) are unchanged.",
         "value": {
           "enablement": [
             {
@@ -1541,6 +1555,16 @@
               {
                 "cidr": "10.0.0.0/24",
                 "description": "Data Center"
+              }
+            ],
+            "targets": [
+              {
+                "type": "surface",
+                "value": "web"
+              },
+              {
+                "type": "surface",
+                "value": "mobile"
               }
             ]
           }
@@ -1978,10 +2002,10 @@
         "name": "Authorization",
         "in": "header",
         "required": true,
-        "description": "Should contain the API key or OAuth token to authorize the request. Format: `Token token=<token>` or `Bearer <token>`",
+        "description": "Should contain the OAuth access token to authorize the request. Format: `Bearer <token>`. MCP clients normally obtain and attach this automatically via OAuth discovery.",
         "schema": {
           "type": "string",
-          "pattern": "^(Token token=[A-Za-z0-9]+|Bearer [A-Za-z0-9]+)$"
+          "pattern": "^Bearer [A-Za-z0-9\\-._~+/]+=*$"
         }
       },
       "header_MCPAccept": {
@@ -2119,6 +2143,29 @@
         "schema": {
           "default": false,
           "type": "boolean"
+        }
+      },
+      "status_page_limit": {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "description": "The number of results per page.",
+        "schema": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 100
+        }
+      },
+      "status_page_offset": {
+        "name": "offset",
+        "in": "query",
+        "required": false,
+        "description": "Offset to start pagination search results.",
+        "schema": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 0
         }
       },
       "automation_actions_name": {
@@ -2293,6 +2340,183 @@
           "default": "enabled"
         }
       },
+      "incident_reviews_limit": {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "description": "The number of results per page.",
+        "schema": {
+          "type": "integer",
+          "default": 25,
+          "minimum": 1,
+          "maximum": 100
+        }
+      },
+      "incident_review_markers_limit": {
+        "name": "limit",
+        "in": "query",
+        "required": false,
+        "description": "The number of markers per page.",
+        "schema": {
+          "type": "integer",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 25
+        }
+      },
+      "incident_review_marker_id": {
+        "name": "marker_id",
+        "in": "path",
+        "description": "The ID of the marker.",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "incident_reviews_created_since": {
+        "name": "created_since",
+        "in": "query",
+        "required": false,
+        "description": "Only return results created on or after this time.",
+        "schema": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "incident_reviews_created_until": {
+        "name": "created_until",
+        "in": "query",
+        "required": false,
+        "description": "Only return results created on or before this time.",
+        "schema": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "incident_reviews_status": {
+        "name": "status",
+        "in": "query",
+        "required": false,
+        "description": "Only return Post-Incident Reviews with one of these statuses. Repeat the parameter to pass more than one.",
+        "explode": true,
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "started",
+              "in_review",
+              "completed"
+            ]
+          }
+        }
+      },
+      "incident_reviews_status_not": {
+        "name": "status_not",
+        "in": "query",
+        "required": false,
+        "description": "Exclude Post-Incident Reviews with any of these statuses. Repeat the parameter to pass more than one.",
+        "explode": true,
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "started",
+              "in_review",
+              "completed"
+            ]
+          }
+        }
+      },
+      "incident_reviews_status_not_empty": {
+        "name": "status_not_empty",
+        "in": "query",
+        "required": false,
+        "description": "When `true`, only return Post-Incident Reviews that have a status set.",
+        "schema": {
+          "type": "boolean"
+        }
+      },
+      "incident_reviews_has_open_action_items": {
+        "name": "has_open_action_items",
+        "in": "query",
+        "required": false,
+        "description": "When `true`, only return Post-Incident Reviews that have at least one action item that is not complete.",
+        "schema": {
+          "type": "boolean"
+        }
+      },
+      "incident_review_action_items_assignee": {
+        "name": "assignee",
+        "in": "query",
+        "required": false,
+        "description": "Only return action items assigned to one of these Users. Repeat the parameter to pass more than one.",
+        "explode": true,
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "incident_review_action_items_assignee_not": {
+        "name": "assignee_not",
+        "in": "query",
+        "required": false,
+        "description": "Exclude action items assigned to any of these Users. Repeat the parameter to pass more than one.",
+        "explode": true,
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "incident_review_action_items_assignee_not_empty": {
+        "name": "assignee_not_empty",
+        "in": "query",
+        "required": false,
+        "description": "When `true`, only return action items that are assigned to a User.",
+        "schema": {
+          "type": "boolean"
+        }
+      },
+      "incident_review_action_items_status": {
+        "name": "status",
+        "in": "query",
+        "required": false,
+        "description": "Only return action items with one of these statuses, for example `complete` or `incomplete`. Repeat the parameter to pass more than one.",
+        "explode": true,
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "incident_review_action_items_status_not": {
+        "name": "status_not",
+        "in": "query",
+        "required": false,
+        "description": "Exclude action items with any of these statuses. Repeat the parameter to pass more than one.",
+        "explode": true,
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "incident_review_action_items_status_not_empty": {
+        "name": "status_not_empty",
+        "in": "query",
+        "required": false,
+        "description": "When `true`, only return action items that have a status set.",
+        "schema": {
+          "type": "boolean"
+        }
+      },
       "past_incidents_limit": {
         "name": "limit",
         "in": "query",
@@ -2365,18 +2589,6 @@
         "name": "X-EARLY-ACCESS",
         "description": "This header indicates that this API endpoint is __UNDER CONSTRUCTION__ and may change at any time. You __MUST__ pass in this header with the value `status-dashboards`. Do not use this endpoint in production, as it may change!",
         "required": true
-      },
-      "ip_allow_list_early_access": {
-        "name": "X-EARLY-ACCESS",
-        "in": "header",
-        "required": true,
-        "description": "This API is currently in Early Access. You __MUST__ pass in this header with the value `ip-allow-lists`, and your account must be enrolled in the IP Allow Lists Early Access program. Contact your PagerDuty account team to request access.",
-        "schema": {
-          "type": "string",
-          "enum": [
-            "ip-allow-lists"
-          ]
-        }
       },
       "webhooks_filter_type": {
         "name": "filter_type",
@@ -3950,7 +4162,7 @@
       },
       "enablement_feature_name": {
         "name": "feature_name",
-        "description": "The feature enablement identifier, typically the name of the product addon. Currently only `aiops` is supported.",
+        "description": "The feature enablement identifier, typically the name of the product addon. Currently only `aiops` is supported. For PDRP customers, this feature is branded **Signal Intelligence** in the PagerDuty product UI. The API field names and values (e.g. `aiops`) are unchanged.",
         "in": "path",
         "required": true,
         "schema": {
@@ -4120,7 +4332,8 @@
         "schema": {
           "enum": [
             "public",
-            "private"
+            "private",
+            "audience_specific"
           ],
           "nullable": false,
           "type": "string"
@@ -4311,7 +4524,8 @@
         "schema": {
           "enum": [
             "active",
-            "pending"
+            "pending",
+            "suspended"
           ],
           "nullable": false,
           "type": "string"
@@ -4463,7 +4677,7 @@
       "schedule_v3_since": {
         "name": "since",
         "in": "query",
-        "description": "Start of time range (ISO 8601)",
+        "description": "Start of time range (ISO 8601). Send `since` and `until` together.\n`since` can be at most 3 years in the future.\n",
         "schema": {
           "type": "string",
           "format": "date-time"
@@ -4473,7 +4687,7 @@
       "schedule_v3_until": {
         "name": "until",
         "in": "query",
-        "description": "End of time range (ISO 8601)",
+        "description": "End of time range (ISO 8601). Send `since` and `until` together.\n`until` must be after `since`, and can be at most 3 years and 2 weeks\nin the future.\n",
         "schema": {
           "type": "string",
           "format": "date-time"
@@ -4501,13 +4715,14 @@
       "schedule_v3_include": {
         "name": "include[]",
         "in": "query",
-        "description": "Additional data to include in the schedule response:\n- `final_schedule`: computed on-call assignments for the time range\n",
+        "description": "Additional data to include in the schedule response:\n- `final_schedule`: computed on-call assignments for the time range\n- `users`: all users referenced in the schedule\n",
         "schema": {
           "type": "array",
           "items": {
             "type": "string",
             "enum": [
-              "final_schedule"
+              "final_schedule",
+              "users"
             ]
           }
         },
@@ -4517,14 +4732,15 @@
           "final_schedule"
         ]
       },
-      "schedule_v3_limit": {
+      "schedule_v3_limit_rotations_events": {
         "name": "limit",
         "in": "query",
+        "description": "Maximum number of items to return",
         "schema": {
           "type": "integer",
           "minimum": 1,
-          "maximum": 100,
-          "default": 25
+          "maximum": 1000,
+          "default": 100
         }
       },
       "schedule_v3_limit_schedules": {
@@ -4534,9 +4750,18 @@
         "schema": {
           "type": "integer",
           "minimum": 1,
-          "maximum": 1000,
-          "default": 100
+          "maximum": 100,
+          "default": 25
         }
+      },
+      "schedule_v3_user_id": {
+        "name": "user_id",
+        "in": "query",
+        "description": "Return only schedules that include this user.",
+        "schema": {
+          "type": "string"
+        },
+        "example": "PUSER123"
       },
       "schedule_v3_offset": {
         "name": "offset",
@@ -4551,7 +4776,7 @@
         "name": "since",
         "in": "query",
         "required": true,
-        "description": "Start of time range (ISO 8601)",
+        "description": "Start of time range (ISO 8601). Can be at most 2 years in the future.\n",
         "schema": {
           "type": "string",
           "format": "date-time"
@@ -4562,7 +4787,7 @@
         "name": "until",
         "in": "query",
         "required": true,
-        "description": "End of time range (ISO 8601)",
+        "description": "End of time range (ISO 8601). Can be at most 2 years and 2 weeks in\nthe future.\n",
         "schema": {
           "type": "string",
           "format": "date-time"
@@ -4753,6 +4978,20 @@
         "description": "Base32-encoded UUID v7 (26 uppercase alphanumeric characters) identifying the ServiceNow credentials.",
         "schema": {
           "type": "string"
+        }
+      },
+      "scribe_transcript_format": {
+        "name": "format",
+        "in": "query",
+        "description": "The transcript format to return a download link for.",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "enum": [
+            "enhanced",
+            "raw"
+          ],
+          "default": "enhanced"
         }
       }
     },
@@ -6858,6 +7097,7 @@
                                 }
                               ],
                               "route_to": "step-two",
+                              "incident_type": "PT10C33",
                               "incident_custom_field_updates": [
                                 {
                                   "id": "PEXCK89",
@@ -15237,6 +15477,528 @@
           }
         ]
       },
+      "IncidentReview": {
+        "type": "object",
+        "description": "A Post-Incident Review is a structured, post-resolution record of what happened during an Incident. Each Incident has at most one Post-Incident Review.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "readOnly": true,
+            "description": "The unique identifier of the Post-Incident Review.",
+            "example": "AGOBAMKTT5Z3RO7CR7T2ZGSMJA"
+          },
+          "incident_id": {
+            "type": "string",
+            "readOnly": true,
+            "description": "The ID of the Incident this Post-Incident Review describes.",
+            "example": "P1234ABC"
+          },
+          "title": {
+            "type": "string",
+            "description": "The title of the Post-Incident Review.",
+            "example": "Database outage review"
+          },
+          "status": {
+            "type": "string",
+            "description": "The status of the Post-Incident Review.\n\nMoving to `completed` is rejected while any required section is still unfilled.\n\nOn accounts where completed Post-Incident Reviews are read-only, a `completed` Post-Incident Review cannot be changed until it is reopened by setting another status.\n",
+            "enum": [
+              "started",
+              "in_review",
+              "completed"
+            ],
+            "example": "started"
+          },
+          "sections": {
+            "type": "array",
+            "readOnly": true,
+            "description": "The sections of the Post-Incident Review, ordered by `priority`.",
+            "items": {
+              "$ref": "#/components/schemas/IncidentReviewSection"
+            }
+          },
+          "generation_status": {
+            "type": "string",
+            "readOnly": true,
+            "description": "Whether an AI draft is currently being generated for this Post-Incident Review. While this is `generating`, section content is still being written and the Post-Incident Review should be re-fetched to see the result.\n",
+            "enum": [
+              "idle",
+              "generating"
+            ],
+            "example": "idle"
+          },
+          "ai_generated": {
+            "type": "boolean",
+            "readOnly": true,
+            "description": "Whether this Post-Incident Review has been through the AI draft flow.",
+            "example": false
+          },
+          "template_id": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true,
+            "description": "The ID of the template this Post-Incident Review currently follows, or `null` if it does not follow one.",
+            "example": "AGOBAMKTT5Z3RO7CR7T2ZGSMJA"
+          },
+          "has_events": {
+            "type": "boolean",
+            "readOnly": true,
+            "description": "Whether the Post-Incident Review has at least one event on its timeline.",
+            "example": true
+          },
+          "action_item_count": {
+            "type": "integer",
+            "readOnly": true,
+            "description": "The total number of action items on this Post-Incident Review.",
+            "example": 5
+          },
+          "completed_action_item_count": {
+            "type": "integer",
+            "readOnly": true,
+            "description": "The number of completed action items on this Post-Incident Review.",
+            "example": 3
+          },
+          "created_by": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true,
+            "description": "The ID of the User who created this Post-Incident Review, or `null` if it was not created by a User.",
+            "example": "PUSER123"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true,
+            "description": "The time the Post-Incident Review was created.",
+            "example": "2026-09-01T20:00:00Z"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true,
+            "description": "The time the Post-Incident Review was last modified.",
+            "example": "2026-09-01T21:02:00Z"
+          },
+          "completed_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "description": "The time the Post-Incident Review was completed, or `null` if it has not been completed.",
+            "example": "2026-09-02T14:30:00Z"
+          }
+        }
+      },
+      "IncidentReviewListItem": {
+        "type": "object",
+        "description": "A summary of a Post-Incident Review, as returned when listing Post-Incident Reviews. Fetch the Post-Incident Review by its Incident to get its sections.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "readOnly": true,
+            "description": "The unique identifier of the Post-Incident Review.",
+            "example": "AGOBAMKTT5Z3RO7CR7T2ZGSMJA"
+          },
+          "incident_id": {
+            "type": "string",
+            "readOnly": true,
+            "description": "The ID of the Incident this Post-Incident Review describes.",
+            "example": "P1234ABC"
+          },
+          "title": {
+            "type": "string",
+            "readOnly": true,
+            "description": "The title of the Post-Incident Review.",
+            "example": "Database outage review"
+          },
+          "status": {
+            "type": "string",
+            "readOnly": true,
+            "description": "The status of the Post-Incident Review.",
+            "enum": [
+              "started",
+              "in_review",
+              "completed"
+            ],
+            "example": "started"
+          },
+          "action_item_count": {
+            "type": "integer",
+            "readOnly": true,
+            "description": "The total number of action items on this Post-Incident Review.",
+            "example": 5
+          },
+          "completed_action_item_count": {
+            "type": "integer",
+            "readOnly": true,
+            "description": "The number of completed action items on this Post-Incident Review.",
+            "example": 3
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true,
+            "description": "The time the Post-Incident Review was created.",
+            "example": "2026-09-01T20:00:00Z"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true,
+            "description": "The time the Post-Incident Review was last modified.",
+            "example": "2026-09-01T21:02:00Z"
+          },
+          "completed_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "description": "The time the Post-Incident Review was completed, or `null` if it has not been completed.",
+            "example": "2026-09-02T14:30:00Z"
+          }
+        }
+      },
+      "IncidentReviewSection": {
+        "type": "object",
+        "description": "A single section of a Post-Incident Review. The set of sections is determined by the template the Post-Incident Review follows.",
+        "properties": {
+          "title": {
+            "type": "string",
+            "readOnly": true,
+            "description": "The title of the section.",
+            "example": "Summary"
+          },
+          "content": {
+            "type": "string",
+            "nullable": true,
+            "description": "The section's content, as markdown. `null` or empty for a section that has not been written or generated yet.\n\nIn the response to a create or update, also `null` when the content could not be converted to markdown. Conversion stops at the first section that fails, so that section and every section after it are `null`. The response then carries a `CONTENT_CONVERSION_UNAVAILABLE` warning; get the Post-Incident Review to read the content.\n",
+            "example": "Checkout requests **failed** for 12 minutes while the primary database was out of connections.\n\n1. Raised the connection pool limit\n2. Added an alert on pool saturation\n\n"
+          },
+          "priority": {
+            "type": "integer",
+            "readOnly": true,
+            "description": "The display order of the section within the Post-Incident Review. Lower values sort first.",
+            "example": 0
+          },
+          "required": {
+            "type": "boolean",
+            "readOnly": true,
+            "description": "Whether this section must be filled in before the Post-Incident Review can be moved to the `completed` status.",
+            "example": true
+          },
+          "completed_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "description": "The time the section was marked completed, or `null` if it has not been completed.",
+            "example": "2026-09-01T20:00:00Z"
+          }
+        }
+      },
+      "IncidentReviewActionItem": {
+        "type": "object",
+        "description": "An action item captured on a Post-Incident Review: a follow-up task identified while reviewing the Incident.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "readOnly": true,
+            "description": "The unique identifier of the action item.",
+            "example": "AGOBAMKTT5Z3RO7CR7T2ZGSMJA"
+          },
+          "incident_id": {
+            "type": "string",
+            "readOnly": true,
+            "description": "The ID of the Incident whose Post-Incident Review this action item belongs to.",
+            "example": "P1234ABC"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the action item.",
+            "example": "Update runbook"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true,
+            "description": "A long-form description of the action item.",
+            "example": "Add failover steps to the runbook"
+          },
+          "status": {
+            "type": "string",
+            "description": "The status of the action item on the Post-Incident Review.",
+            "example": "incomplete"
+          },
+          "priority": {
+            "type": "string",
+            "nullable": true,
+            "description": "The priority of the action item.",
+            "example": "high"
+          },
+          "assignee": {
+            "type": "string",
+            "nullable": true,
+            "description": "The ID of the User the action item is assigned to, or `null` if it is unassigned.",
+            "example": "PABC123"
+          },
+          "due_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "description": "The time the action item is due, or `null` if no due date is set.",
+            "example": "2026-09-15T17:00:00Z"
+          },
+          "type": {
+            "type": "string",
+            "nullable": true,
+            "description": "The type of external tracker the action item is linked to, or `null` if it is not linked to one. Note that unlike most PagerDuty resources, this names an external tracker rather than identifying the schema of the object.\n",
+            "example": "Jira"
+          },
+          "external_url": {
+            "type": "string",
+            "description": "The URL of the action item in the external tracker. Only present when `type` is `Jira`; omitted from the response otherwise.",
+            "example": "https://example.atlassian.net/browse/PROJ-123"
+          },
+          "ai_generated": {
+            "type": "boolean",
+            "readOnly": true,
+            "description": "Whether this action item was generated by AI.",
+            "example": false
+          },
+          "created_by": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true,
+            "description": "The ID of the User who created the action item. `null` when it was created by PagerDuty Advance rather than by a User.",
+            "example": "PUSER123"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true,
+            "description": "The time the action item was created.",
+            "example": "2026-09-01T20:00:00Z"
+          },
+          "completed_at": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "description": "The time the action item was completed, or `null` if it has not been completed.",
+            "example": "2026-09-02T14:30:00Z"
+          }
+        }
+      },
+      "IncidentReviewMarker": {
+        "type": "object",
+        "description": "A key moment in a Post-Incident Review's Incident Narrative, with the events and attachments that support it.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "readOnly": true,
+            "description": "The unique identifier of the marker.",
+            "example": "AGOBAMKTT5Z3RO7CR7T2ZGSMJA"
+          },
+          "incident_review_id": {
+            "type": "string",
+            "readOnly": true,
+            "description": "The ID of the Post-Incident Review this marker was added to.",
+            "example": "AGOBAMKTT5Z3RO7CR7T2ZGSMJA"
+          },
+          "type": {
+            "type": "string",
+            "description": "The name of the marker type. Note that unlike most PagerDuty resources, this is a customer-configurable marker type name rather than a string identifying the schema of the object.\n",
+            "example": "Key Moment"
+          },
+          "title": {
+            "type": "string",
+            "description": "The title of the marker.",
+            "example": "Customer-reported impact update"
+          },
+          "summary": {
+            "type": "string",
+            "readOnly": true,
+            "nullable": true,
+            "description": "A summary of the marker, or `null` if there is none.",
+            "example": "Impact began when the error-budget burn rate reached four times its target."
+          },
+          "start_time": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true,
+            "nullable": true,
+            "description": "When the moment began, or `null` if not set.",
+            "example": "2026-09-01T19:51:00Z"
+          },
+          "end_time": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true,
+            "nullable": true,
+            "description": "When the moment ended, or `null` if not set.",
+            "example": "2026-09-01T20:04:00Z"
+          },
+          "ai_generated": {
+            "type": "boolean",
+            "readOnly": true,
+            "description": "Whether AI created the marker.",
+            "example": false
+          },
+          "events": {
+            "type": "array",
+            "readOnly": true,
+            "description": "The events the marker cites, oldest first.",
+            "items": {
+              "$ref": "#/components/schemas/IncidentReviewMarkerEvent"
+            }
+          },
+          "attachments": {
+            "type": "array",
+            "readOnly": true,
+            "description": "The files the marker cites. They can't be downloaded through this API.",
+            "items": {
+              "$ref": "#/components/schemas/IncidentReviewMarkerAttachment"
+            }
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true,
+            "description": "The time the marker was created.",
+            "example": "2026-09-01T20:00:00Z"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true,
+            "description": "When the marker was last updated.",
+            "example": "2026-09-01T20:00:00Z"
+          }
+        }
+      },
+      "IncidentReviewMarkerAttachment": {
+        "type": "object",
+        "description": "A file a marker cites. The file itself can't be downloaded through this API.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "readOnly": true,
+            "description": "The attachment's ID. This matches the Incident's attachment ID when there is one.",
+            "example": "AGOBAMKTT5Z3RO7CR7T2ZGSMJA"
+          },
+          "file_name": {
+            "type": "string",
+            "readOnly": true,
+            "nullable": true,
+            "description": "The file name, or `null` if the file is only on the Incident. Get it from the Incident's attachments instead.",
+            "example": "screenshot.png"
+          },
+          "content_type": {
+            "type": "string",
+            "readOnly": true,
+            "nullable": true,
+            "description": "The file's MIME type, or `null` if the file is only on the Incident.",
+            "example": "image/png"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true,
+            "description": "When the file was uploaded.",
+            "example": "2026-09-01T20:05:00Z"
+          }
+        }
+      },
+      "IncidentReviewMarkerEvent": {
+        "type": "object",
+        "description": "Evidence a marker cites, such as a Slack message, a PagerDuty log entry or a note.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "readOnly": true,
+            "description": "The event's ID. It doesn't change between requests.",
+            "example": "AGOBAMKTT5Z3RO7CR7T2ZGSMJA"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true,
+            "description": "When the event happened.",
+            "example": "2026-09-01T19:51:25Z"
+          },
+          "source": {
+            "type": "string",
+            "readOnly": true,
+            "description": "Where the event came from. `other` is for sources added later.",
+            "enum": [
+              "pagerduty",
+              "slack",
+              "microsoft_teams",
+              "note",
+              "transcript",
+              "other"
+            ],
+            "example": "note"
+          },
+          "subtype": {
+            "type": "string",
+            "readOnly": true,
+            "nullable": true,
+            "description": "The PagerDuty log entry type, such as `trigger_log_entry`. Unrecognized types are `generic_log_entry`. `null` for other sources.",
+            "example": "trigger_log_entry"
+          },
+          "body": {
+            "type": "string",
+            "readOnly": true,
+            "description": "The event's text as written at its source. Slack messages use Slack's markup, such as `<@U024BE7LH>` for a mention.",
+            "example": "Customer confirmed impact started at 10:42 UTC"
+          },
+          "link": {
+            "type": "string",
+            "readOnly": true,
+            "nullable": true,
+            "description": "A link to the event at its source, such as a PagerDuty log entry. Usually `null` for Slack and Microsoft Teams messages.",
+            "example": "https://example.pagerduty.com/incidents/P1234ABC/log_entries/R2ABC345"
+          },
+          "user_id": {
+            "type": "string",
+            "readOnly": true,
+            "nullable": true,
+            "description": "The ID of the person or bot who created the event, as used by its source. This is a PagerDuty User ID for notes and a Slack or Microsoft Teams ID for messages. `null` if unknown.",
+            "example": "PUSER123"
+          },
+          "user_name": {
+            "type": "string",
+            "readOnly": true,
+            "nullable": true,
+            "description": "The display name of the person or bot who created the event. `null` if unknown.",
+            "example": "Jane Doe"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true,
+            "description": "When the event was added to the Post-Incident Review. A Slack or Microsoft Teams message can show a different time on each marker that cites it.",
+            "example": "2026-09-01T20:00:00Z"
+          }
+        }
+      },
+      "IncidentReviewWarning": {
+        "type": "object",
+        "description": "Something to know about a request that succeeded: the change was saved, but part of the response is unavailable.",
+        "properties": {
+          "code": {
+            "type": "string",
+            "readOnly": true,
+            "description": "What is unavailable, as a stable code. `CONTENT_CONVERSION_UNAVAILABLE` means section content could not be converted to markdown, so that section's `content` and the `content` of every section after it are `null`.",
+            "example": "CONTENT_CONVERSION_UNAVAILABLE"
+          },
+          "message": {
+            "type": "string",
+            "readOnly": true,
+            "description": "A human-readable explanation.",
+            "example": "The request succeeded, but part of the response is unavailable. Get the incident review to read it."
+          }
+        }
+      },
       "IncidentType": {
         "type": "object",
         "properties": {
@@ -15846,6 +16608,12 @@
                   "always"
                 ]
               },
+              "send_ochons_through_level": {
+                "type": "integer",
+                "nullable": true,
+                "minimum": 1,
+                "description": "Limits on call handoff notifications to users on escalation levels up to and including this level. Levels are numbered from 1. When `null`, on call handoff notifications are sent for all levels. Defaults to `null`."
+              },
               "escalation_rules": {
                 "type": "array",
                 "items": {
@@ -15902,6 +16670,7 @@
               ],
               "num_loops": 2,
               "on_call_handoff_notifications": "if_has_services",
+              "send_ochons_through_level": 2,
               "teams": [
                 {
                   "id": "PQ9K7I8",
@@ -18887,7 +19656,7 @@
       },
       "IpAllowList": {
         "type": "object",
-        "description": "An IP allow list restricts access to a PagerDuty account's subdomain to a set\nof IPv4 CIDR ranges. Enforcement currently applies to web and mobile\napplication traffic.\n",
+        "description": "An IP allow list restricts access to a PagerDuty account's subdomain to a set\nof IPv4 CIDR ranges. Enforcement applies to the surfaces listed in\n`targets`.\n",
         "properties": {
           "id": {
             "type": "string",
@@ -18918,11 +19687,21 @@
             "items": {
               "$ref": "#/components/schemas/CidrEntry"
             }
+          },
+          "targets": {
+            "type": "array",
+            "description": "The surfaces the allow list is enforced on. Must be non-empty and must\nnot contain duplicates.\n",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/components/schemas/IpAllowListTarget"
+            }
           }
         },
         "required": [
           "state",
-          "cidr_entries"
+          "cidr_entries",
+          "targets"
         ],
         "example": {
           "id": "AGIS47HYOV6BDODBTMQKMPQPHU",
@@ -18937,7 +19716,64 @@
               "cidr": "10.0.0.0/24",
               "description": "Data Center"
             }
+          ],
+          "targets": [
+            {
+              "type": "surface",
+              "value": "web"
+            },
+            {
+              "type": "surface",
+              "value": "mobile"
+            }
           ]
+        }
+      },
+      "IpAllowListTarget": {
+        "type": "object",
+        "description": "A surface that the IP allow list is enforced on.",
+        "required": [
+          "type",
+          "value"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "The kind of target.",
+            "enum": [
+              "surface"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "description": "The surface to enforce the allow list on.",
+            "enum": [
+              "web",
+              "mobile"
+            ]
+          }
+        },
+        "example": {
+          "type": "surface",
+          "value": "web"
+        }
+      },
+      "IpAllowListUpdate": {
+        "type": "object",
+        "description": "The writable fields of an IP allow list for an update. Every field is\noptional; any omitted field is left unchanged. A provided `cidr_entries`\nor `targets` array fully replaces the existing one.\n",
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/IpAllowList/properties/type"
+          },
+          "state": {
+            "$ref": "#/components/schemas/IpAllowList/properties/state"
+          },
+          "cidr_entries": {
+            "$ref": "#/components/schemas/IpAllowList/properties/cidr_entries"
+          },
+          "targets": {
+            "$ref": "#/components/schemas/IpAllowList/properties/targets"
+          }
         }
       },
       "StatusUpdate": {
@@ -21271,6 +22107,9 @@
                                   },
                                   {
                                     "$ref": "#/components/schemas/OrchestrationGlobal/allOf/1/properties/orchestration_path/properties/catch_all/properties/actions/allOf/4"
+                                  },
+                                  {
+                                    "$ref": "#/components/schemas/OrchestrationGlobal/allOf/1/properties/orchestration_path/properties/catch_all/properties/actions/allOf/5"
                                   }
                                 ]
                               }
@@ -21317,7 +22156,7 @@
                               },
                               "annotate": {
                                 "type": "string",
-                                "description": "Add this text as a note on the resulting incident. AIOps users can additionally use the {{event}} variable to include elements of the event payload in the note."
+                                "description": "Add this text as a note on the resulting incident. AIOps users can additionally use the {{event}} variable to include elements of the event payload in the note. For PDRP customers, this feature is branded **Signal Intelligence** in the PagerDuty product UI. The API field names and values (e.g. `aiops`) are unchanged."
                               }
                             }
                           },
@@ -21357,7 +22196,7 @@
                                           },
                                           "value": {
                                             "type": "string",
-                                            "description": "AIOps users can additionally use the {{event}} variable to include elements of the event payload in the header value."
+                                            "description": "AIOps users can additionally use the {{event}} variable to include elements of the event payload in the header value. For PDRP customers, this feature is branded **Signal Intelligence** in the PagerDuty product UI. The API field names and values (e.g. `aiops`) are unchanged."
                                           }
                                         }
                                       }
@@ -21401,6 +22240,17 @@
                           {
                             "type": "object",
                             "properties": {
+                              "incident_type": {
+                                "type": "string",
+                                "nullable": true,
+                                "description": "The ID of the Incident Type to set on the incident created from the event. You can find the list of IDs by calling the List Incident Types endpoint. Omit it or set it to `null` to leave the Incident Type unset (the key is omitted from responses when unset). If multiple rules set an Incident Type, the last matching rule wins. This action is only available to accounts with access to Incident Types in Event Orchestration.",
+                                "example": "PT10C33"
+                              }
+                            }
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
                               "incident_custom_field_updates": {
                                 "type": "array",
                                 "description": "Configure custom field updates for the incident.",
@@ -21414,7 +22264,7 @@
                                     },
                                     "value": {
                                       "type": "string",
-                                      "description": "A value that will be used to populate the specified Incident Custom Field. AIOps users can additionally use the {{event}} variable to include elements of the event payload in the custom field value.",
+                                      "description": "A value that will be used to populate the specified Incident Custom Field. AIOps users can additionally use the {{event}} variable to include elements of the event payload in the custom field value. For PDRP customers, this feature is branded **Signal Intelligence** in the PagerDuty product UI. The API field names and values (e.g. `aiops`) are unchanged.",
                                       "example": "High CPU on server"
                                     }
                                   }
@@ -21479,7 +22329,7 @@
                                   },
                                   "dynamic_route_to": {
                                     "type": "object",
-                                    "description": "Use the contents of an event payload to dynamically route an event to the target service. Available to AIOps customers. Note it can only be used once in the Router, and only in the first rule. The dynamic_route_to rule cannot have conditions or a route_to action defined.",
+                                    "description": "Use the contents of an event payload to dynamically route an event to the target service. Available to AIOps customers. Note it can only be used once in the Router, and only in the first rule. The dynamic_route_to rule cannot have conditions or a route_to action defined. For PDRP customers, this feature is branded **Signal Intelligence** in the PagerDuty product UI. The API field names and values (e.g. `aiops`) are unchanged.",
                                     "properties": {
                                       "source": {
                                         "type": "string",
@@ -21951,6 +22801,9 @@
                                       },
                                       {
                                         "$ref": "#/components/schemas/OrchestrationGlobal/allOf/1/properties/orchestration_path/properties/catch_all/properties/actions/allOf/4"
+                                      },
+                                      {
+                                        "$ref": "#/components/schemas/OrchestrationGlobal/allOf/1/properties/orchestration_path/properties/catch_all/properties/actions/allOf/5"
                                       }
                                     ]
                                   }
@@ -22021,6 +22874,9 @@
                               },
                               {
                                 "$ref": "#/components/schemas/OrchestrationGlobal/allOf/1/properties/orchestration_path/properties/catch_all/properties/actions/allOf/4"
+                              },
+                              {
+                                "$ref": "#/components/schemas/OrchestrationGlobal/allOf/1/properties/orchestration_path/properties/catch_all/properties/actions/allOf/5"
                               }
                             ]
                           }
@@ -22255,7 +23111,7 @@
           },
           "feature_type": {
             "type": "string",
-            "description": "Specifies whether the feature is a part of the rule's conditions, or its actions.\n\nExample values include:\n* `conditions`\n* `actions`\n* `nested_rules`\n* `global_orchestrations`\n* `aiops_routing`\n"
+            "description": "Specifies whether the feature is a part of the rule's conditions, or its actions.\n\nExample values include:\n* `conditions`\n* `actions`\n* `nested_rules`\n* `global_orchestrations`\n* `aiops_routing`\n\nFor PDRP customers, this feature is branded **Signal Intelligence** in the\nPagerDuty product UI. The API field names and values (e.g. `aiops_routing_mismatch`,\n`aiops_routing`) are unchanged.\n"
           },
           "warning_type": {
             "type": "string",
@@ -22281,7 +23137,7 @@
           },
           "feature": {
             "type": "string",
-            "description": "The feature that includes invalid data.\n\nExample values include:\n  * `incident_custom_field_updates`\n  * `escalation_policy`\n  * `cache_variable:annotate`\n  * `cache_variable:conditions`\n  * `cache_variable:automation_actions`\n"
+            "description": "The feature that includes invalid data.\n\nExample values include:\n  * `incident_type`\n  * `incident_custom_field_updates`\n  * `escalation_policy`\n  * `cache_variable:annotate`\n  * `cache_variable:conditions`\n  * `cache_variable:automation_actions`\n"
           },
           "feature_type": {
             "type": "string",
@@ -22980,7 +23836,7 @@
           "feature": {
             "readOnly": true,
             "type": "string",
-            "description": "The name of the product addon whose set of features will be enabled or disabled.",
+            "description": "The name of the product addon whose set of features will be enabled or disabled. For PDRP customers, this feature is branded **Signal Intelligence** in the PagerDuty product UI. The API field names and values (e.g. `aiops`) are unchanged.",
             "example": "aiops"
           },
           "enabled": {
@@ -23110,14 +23966,15 @@
             "nullable": false,
             "enum": [
               "public",
-              "private"
+              "private",
+              "audience_specific"
             ]
           },
           "url": {
             "type": "string",
             "description": "The URL from which the Status Page can be accessed on the internet (either customer's domain or default *.trust.pagerduty.com).",
             "nullable": false,
-            "format": "url"
+            "format": "uri"
           },
           "type": {
             "type": "string",
@@ -23347,7 +24204,98 @@
             "type": "array",
             "description": "Post Updates to be associated with a Post",
             "items": {
-              "$ref": "#/components/schemas/StatusPagePostUpdateRequest"
+              "type": "object",
+              "title": "StatusPagePostUpdateNestedRequest",
+              "description": "Attributes for a Post Update created together with its Post. The Post is implied by the enclosing request, so no `post` reference is sent.",
+              "properties": {
+                "self": {
+                  "type": "string",
+                  "description": "The path to which the Post Update resource is accessible.",
+                  "nullable": false,
+                  "readOnly": true
+                },
+                "message": {
+                  "type": "string",
+                  "description": "The message of the Post Update.",
+                  "nullable": false,
+                  "maxLength": 7500
+                },
+                "status": {
+                  "description": "Status Page Status",
+                  "nullable": false,
+                  "properties": {
+                    "id": {
+                      "description": "Status page Status unique identifier",
+                      "type": "string"
+                    },
+                    "type": {
+                      "description": "A string that determines the schema of the object.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "type"
+                  ],
+                  "type": "object"
+                },
+                "severity": {
+                  "description": "Status Page Severity",
+                  "nullable": false,
+                  "properties": {
+                    "id": {
+                      "description": "Status page Severity unique identifier",
+                      "type": "string"
+                    },
+                    "type": {
+                      "description": "A string that determines the schema of the object.",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "type"
+                  ],
+                  "type": "object"
+                },
+                "impacted_services": {
+                  "type": "array",
+                  "description": "Impacted services represent the status page services affected by a post update, and its impact.",
+                  "items": {
+                    "$ref": "#/components/schemas/StatusPagePostUpdateRequest/properties/impacted_services/items"
+                  },
+                  "minItems": 0
+                },
+                "update_frequency_ms": {
+                  "type": "integer",
+                  "description": "The frequency of the next Post Update in milliseconds.",
+                  "nullable": true
+                },
+                "notify_subscribers": {
+                  "type": "boolean",
+                  "description": "Determines if the subscribers should be notified of the Post Update.",
+                  "nullable": false
+                },
+                "reported_at": {
+                  "type": "string",
+                  "description": "The date and time the Post Update was reported.",
+                  "nullable": true,
+                  "format": "date-time"
+                },
+                "type": {
+                  "type": "string",
+                  "description": "The type of the object returned by the API - in this case, a Status Page Post Update."
+                }
+              },
+              "required": [
+                "type",
+                "message",
+                "status",
+                "severity",
+                "update_frequency_ms",
+                "notify_subscribers",
+                "impacted_services"
+              ]
             },
             "nullable": false,
             "minItems": 1,
@@ -23367,7 +24315,8 @@
               }
             },
             "required": [
-              "id"
+              "id",
+              "type"
             ],
             "type": "object"
           }
@@ -23437,7 +24386,8 @@
               }
             },
             "required": [
-              "id"
+              "id",
+              "type"
             ],
             "type": "object"
           }
@@ -23627,14 +24577,16 @@
               }
             },
             "required": [
-              "id"
+              "id",
+              "type"
             ],
             "type": "object"
           },
           "message": {
             "type": "string",
             "description": "The message of the Post Update.",
-            "nullable": false
+            "nullable": false,
+            "maxLength": 7500
           },
           "status": {
             "description": "Status Page Status",
@@ -23650,7 +24602,8 @@
               }
             },
             "required": [
-              "id"
+              "id",
+              "type"
             ],
             "type": "object"
           },
@@ -23668,7 +24621,8 @@
               }
             },
             "required": [
-              "id"
+              "id",
+              "type"
             ],
             "type": "object"
           },
@@ -23676,7 +24630,53 @@
             "type": "array",
             "description": "Impacted services represent the status page services affected by a post update, and its impact.",
             "items": {
-              "$ref": "#/components/schemas/StatusPagePostUpdate/properties/impacted_services/items"
+              "type": "object",
+              "title": "StatusPagePostUpdateImpactRequest",
+              "description": "A Status Page Service and the Impact it has in a Post Update, as sent in a request.",
+              "properties": {
+                "service": {
+                  "description": "Status Page Service",
+                  "nullable": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "An unique identifier within Status Page scope that defines a Service entry."
+                    },
+                    "type": {
+                      "type": "string",
+                      "description": "The type of the object - in this case, a Status Page Service."
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "type"
+                  ],
+                  "type": "object"
+                },
+                "impact": {
+                  "description": "Status Page Impact",
+                  "nullable": false,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "An unique identifier within Status Page scope that defines a Status Page Impact entry."
+                    },
+                    "type": {
+                      "type": "string",
+                      "description": "The type of the object - in this case, a Status Page Impact."
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "type"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "service",
+                "impact"
+              ]
             },
             "minItems": 0
           },
@@ -23799,7 +24799,8 @@
               }
             },
             "required": [
-              "id"
+              "id",
+              "type"
             ],
             "type": "object"
           },
@@ -24501,6 +25502,10 @@
         "properties": {
           "schedule": {
             "type": "object",
+            "description": "`time_zone` is required. `name` and `description` are\noptional; an omitted field keeps its current value.\n",
+            "required": [
+              "time_zone"
+            ],
             "properties": {
               "name": {
                 "type": "string",
@@ -24516,6 +25521,28 @@
                 "type": "string",
                 "maxLength": 1024,
                 "example": "Updated description"
+              },
+              "teams": {
+                "type": "array",
+                "description": "Teams to associate with this schedule",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "type"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "team_reference"
+                      ]
+                    }
+                  }
+                }
               }
             }
           }
@@ -24813,13 +25840,13 @@
           "shifts_per_member": {
             "type": "integer",
             "minimum": 1,
-            "description": "Required for `rotating_member_assignment_strategy`. Number of\nconsecutive shift occurrences each member covers before the\nnext member takes over.\n\n**UI editor constraint:** When `recurrence` uses `FREQ=WEEKLY`,\n`shifts_per_member` must be evenly divisible by the number of days\nlisted in the RRULE `BYDAY` parameter. Events that violate this\nare fully functional via the API but cannot be loaded in the\nweb schedule editor.\n",
+            "description": "Required for `rotating_member_assignment_strategy`. Number of\nconsecutive shift occurrences each member covers before the\nnext member takes over.\n\nMust be omitted (or null) for `every_member_assignment_strategy`.\n\n**UI editor constraint:** When `recurrence` uses `FREQ=WEEKLY`,\n`shifts_per_member` must be evenly divisible by the number of days\nlisted in the RRULE `BYDAY` parameter. Events that violate this\nare fully functional via the API but cannot be loaded in the\nweb schedule editor.\n",
             "example": 1
           },
           "members": {
             "type": "array",
             "minItems": 1,
-            "maxItems": 20,
+            "maxItems": 60,
             "items": {
               "$ref": "#/components/schemas/ShiftMember"
             }
@@ -24927,7 +25954,7 @@
               "effective_since": {
                 "type": "string",
                 "format": "date-time",
-                "description": "When this event starts producing shifts. Values in the past are\nclamped to the current time.\n"
+                "description": "When this event starts producing shifts. Values in the past are\nclamped to the current time. Can be at most 12 months in the\nfuture.\n"
               },
               "effective_until": {
                 "type": "string",
@@ -24940,7 +25967,7 @@
                 "items": {
                   "type": "string"
                 },
-                "description": "RFC 5545 recurrence rules. Must be an array containing exactly\none RRULE, zero or more EXDATE, and zero or more RDATE.\n\n**UI editor constraints:** The shift-based schedule editor can\nonly load an event when the RRULE satisfies all of the following:\n1. A `FREQ` parameter is present.\n2. `FREQ` is one of `WEEKLY`, `DAILY`, `MONTHLY`, or `HOURLY`.\n3. All `BYDAY` values are standard two-letter day codes\n   (`MO`, `TU`, `WE`, `TH`, `FR`, `SA`, `SU`).\n\nEvents that violate any condition display a\n\"can't be edited in the UI\" modal and must be managed via the API.\n"
+                "description": "RFC 5545 recurrence rules. Must be an array containing exactly\none RRULE, zero or more EXDATE, and zero or more RDATE.\n\nThe RRULE can repeat at most once per hour.\n\n**UI editor constraints:** The shift-based schedule editor can\nonly load an event when the RRULE satisfies all of the following:\n1. A `FREQ` parameter is present.\n2. `FREQ` is one of `WEEKLY`, `DAILY`, `MONTHLY`, or `HOURLY`.\n3. All `BYDAY` values are standard two-letter day codes\n   (`MO`, `TU`, `WE`, `TH`, `FR`, `SA`, `SU`).\n\nEvents that violate any condition display a\n\"can't be edited in the UI\" modal and must be managed via the API.\n"
               },
               "assignment_strategy": {
                 "$ref": "#/components/schemas/EventAssignmentStrategy"
@@ -24951,13 +25978,21 @@
       },
       "UpdateEventRequest": {
         "type": "object",
-        "description": "Which fields can be updated depends on the\nevent's current state:\n- Active events (already started): only `effective_until` can be changed\n- Future events: all fields can be changed\n- Past events: no fields can be changed (returns 400)\n",
+        "description": "The request replaces the full event. Send every required field,\neven the fields that do not change. Get the current values with\n`GET /v3/schedules/{id}/rotations/{rotation_id}/events/{event_id}`.\n\nWhich fields can be changed depends on the\nevent's current state:\n- Active events (already started): only `effective_until` can be changed\n- Future events: all fields can be changed\n- Past events: no fields can be changed (returns 400)\n",
         "required": [
           "event"
         ],
         "properties": {
           "event": {
             "type": "object",
+            "required": [
+              "name",
+              "start_time",
+              "end_time",
+              "effective_since",
+              "recurrence",
+              "assignment_strategy"
+            ],
             "properties": {
               "name": {
                 "type": "string",
@@ -24971,7 +26006,8 @@
               },
               "effective_since": {
                 "type": "string",
-                "format": "date-time"
+                "format": "date-time",
+                "description": "Can be at most 12 months in the future.\n"
               },
               "effective_until": {
                 "type": "string",
@@ -24983,7 +26019,7 @@
                 "items": {
                   "type": "string"
                 },
-                "description": "RFC 5545 recurrence rules. Must be an array containing exactly\none RRULE, zero or more EXDATE, and zero or more RDATE.\n\n**UI editor constraints:** The shift-based schedule editor can\nonly load an event when the RRULE satisfies all of the following:\n1. A `FREQ` parameter is present.\n2. `FREQ` is one of `WEEKLY`, `DAILY`, `MONTHLY`, or `HOURLY`.\n3. All `BYDAY` values are standard two-letter day codes\n   (`MO`, `TU`, `WE`, `TH`, `FR`, `SA`, `SU`).\n\nEvents that violate any condition display a\n\"can't be edited in the UI\" modal and must be managed via the API.\n"
+                "description": "RFC 5545 recurrence rules. Must be an array containing exactly\none RRULE, zero or more EXDATE, and zero or more RDATE.\n\nThe RRULE can repeat at most once per hour.\n\n**UI editor constraints:** The shift-based schedule editor can\nonly load an event when the RRULE satisfies all of the following:\n1. A `FREQ` parameter is present.\n2. `FREQ` is one of `WEEKLY`, `DAILY`, `MONTHLY`, or `HOURLY`.\n3. All `BYDAY` values are standard two-letter day codes\n   (`MO`, `TU`, `WE`, `TH`, `FR`, `SA`, `SU`).\n\nEvents that violate any condition display a\n\"can't be edited in the UI\" modal and must be managed via the API.\n"
               },
               "assignment_strategy": {
                 "$ref": "#/components/schemas/EventAssignmentStrategy"
@@ -25144,8 +26180,20 @@
         "properties": {
           "custom_shift": {
             "type": "object",
-            "description": "If the shift has already started,\nonly `end_time` can be modified.\n",
+            "description": "The request replaces the full custom shift. Send every required\nfield, even the fields that do not change.\n\nIf the shift has already started,\nonly `end_time` can be modified.\n",
+            "required": [
+              "type",
+              "start_time",
+              "end_time",
+              "assignments"
+            ],
             "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "custom_shift"
+                ]
+              },
               "start_time": {
                 "type": "string",
                 "format": "date-time"
@@ -25249,7 +26297,6 @@
             "items": {
               "type": "object",
               "required": [
-                "type",
                 "start_time",
                 "end_time",
                 "overridden_member",
@@ -25260,7 +26307,8 @@
                   "type": "string",
                   "enum": [
                     "override_shift"
-                  ]
+                  ],
+                  "description": "Optional."
                 },
                 "rotation_id": {
                   "type": "string",
@@ -25272,7 +26320,8 @@
                 },
                 "start_time": {
                   "type": "string",
-                  "format": "date-time"
+                  "format": "date-time",
+                  "description": "Must be within one year from now. A value in the past is set\nto the current time.\n"
                 },
                 "end_time": {
                   "type": "string",
@@ -25291,13 +26340,26 @@
       },
       "UpdateOverrideRequest": {
         "type": "object",
+        "description": "The request replaces the full override. Send every required field,\neven the fields that do not change. An omitted `overridden_member`\nis cleared.\n",
         "required": [
           "override"
         ],
         "properties": {
           "override": {
             "type": "object",
+            "required": [
+              "type",
+              "start_time",
+              "end_time",
+              "overriding_member"
+            ],
             "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "override_shift"
+                ]
+              },
               "start_time": {
                 "type": "string",
                 "format": "date-time"
@@ -25305,6 +26367,9 @@
               "end_time": {
                 "type": "string",
                 "format": "date-time"
+              },
+              "overridden_member": {
+                "$ref": "#/components/schemas/ShiftMember"
               },
               "overriding_member": {
                 "$ref": "#/components/schemas/ShiftMember"
@@ -34955,6 +36020,7 @@
                           "type": "escalation_policy",
                           "summary": "Engineering Escalation Policy",
                           "on_call_handoff_notifications": "if_has_services",
+                          "send_ochons_through_level": null,
                           "self": "https://api.pagerduty.com/escalation_policies/PANZZEQ",
                           "html_url": "https://subdomain.pagerduty.com/escalation_policies/PANZZEQ",
                           "name": "Engineering Escalation Policy",
@@ -35087,6 +36153,7 @@
                       ],
                       "num_loops": 2,
                       "on_call_handoff_notifications": "if_has_services",
+                      "send_ochons_through_level": null,
                       "teams": [
                         {
                           "id": "PQ9K7I8",
@@ -35127,6 +36194,7 @@
                         "type": "escalation_policy",
                         "summary": "Engineering Escalation Policy",
                         "on_call_handoff_notifications": "if_has_services",
+                        "send_ochons_through_level": null,
                         "self": "https://api.pagerduty.com/escalation_policies/PT20YPA",
                         "html_url": "https://subdomain.pagerduty.com/escalation_policies/PT20YPA",
                         "name": "Engineering Escalation Policy",
@@ -35245,6 +36313,7 @@
                         "type": "escalation_policy",
                         "summary": "Another Escalation Policy",
                         "on_call_handoff_notifications": "if_has_services",
+                        "send_ochons_through_level": null,
                         "self": "https://api.pagerduty.com/escalation_policies/PT20YPA",
                         "html_url": "https://subdomain.pagerduty.com/escalation_policies/PT20YPA",
                         "name": "Another Escalation Policy",
@@ -35407,6 +36476,7 @@
                       ],
                       "num_loops": 2,
                       "on_call_handoff_notifications": "if_has_services",
+                      "send_ochons_through_level": null,
                       "teams": [
                         {
                           "id": "PQ9K7I8",
@@ -35447,6 +36517,7 @@
                         "type": "escalation_policy",
                         "summary": "Another Escalation Policy",
                         "on_call_handoff_notifications": "if_has_services",
+                        "send_ochons_through_level": null,
                         "self": "https://api.pagerduty.com/escalation_policies/PT20YPA",
                         "html_url": "https://subdomain.pagerduty.com/escalation_policies/PT20YPA",
                         "name": "Another Escalation Policy",
@@ -36857,6 +37928,7 @@
                                     "target": "event.source"
                                   }
                                 ],
+                                "incident_type": "PT10C33",
                                 "incident_custom_field_updates": [
                                   {
                                     "id": "PEXCK89",
@@ -37021,6 +38093,7 @@
                                       "target": "event.source"
                                     }
                                   ],
+                                  "incident_type": "PT10C33",
                                   "incident_custom_field_updates": [
                                     {
                                       "id": "PEXCK89",
@@ -37829,6 +38902,7 @@
                                     ]
                                   }
                                 ],
+                                "incident_type": "PT10C33",
                                 "incident_custom_field_updates": [
                                   {
                                     "id": "PEXCK89",
@@ -38041,6 +39115,7 @@
                                       ]
                                     }
                                   ],
+                                  "incident_type": "PT10C33",
                                   "incident_custom_field_updates": [
                                     {
                                       "id": "PEXCK89",
@@ -39046,7 +40121,7 @@
         ],
         "operationId": "listEventOrchestrationFeatureEnablements",
         "summary": "List Enablements for an Event Orchestration",
-        "description": "List all feature enablement settings for an Event Orchestration. Currently, only the `aiops` enablement is supported.\n\nFor any account with the AIOps product addon, every Event Orchestration will have AIOps features enabled by default.\n\n**Warning conditions**:\n- If the account is not entitled to use AIOps features, a warning will be returned alongside the enablement data.\n\nScoped OAuth requires: `event_orchestrations.read`\n",
+        "description": "List all feature enablement settings for an Event Orchestration. Currently, only the `aiops` enablement is supported.\n\nFor any account with the AIOps product addon, every Event Orchestration will have AIOps features enabled by default.\n\n**Warning conditions**:\n- If the account is not entitled to use AIOps features, a warning will be returned alongside the enablement data.\n\nFor PDRP customers, this feature is branded **Signal Intelligence** in the PagerDuty product UI. The API field names and values (e.g. `aiops`) are unchanged.\n\nScoped OAuth requires: `event_orchestrations.read`\n",
         "parameters": [
           {
             "$ref": "#/components/parameters/header_Accept"
@@ -39110,7 +40185,7 @@
         ],
         "operationId": "updateEventOrchestrationFeatureEnablements",
         "summary": "Update an Enablement for an Event Orchestration",
-        "description": "Update the feature enablement setting for a specific product addon on an Event Orchestration. This setting controls enabling or disabling the set of features contained within the addon.\nCurrently, only `aiops` is supported as a valid feature enablement.\n\n**Warning conditions**:\n- If the account is not entitled to use AIOps features, the setting will be updated, but a warning will be returned.\n\nScoped OAuth requires: `event_orchestrations.write`\n",
+        "description": "Update the feature enablement setting for a specific product addon on an Event Orchestration. This setting controls enabling or disabling the set of features contained within the addon.\nCurrently, only `aiops` is supported as a valid feature enablement.\n\n**Warning conditions**:\n- If the account is not entitled to use AIOps features, the setting will be updated, but a warning will be returned.\n\nFor PDRP customers, this feature is branded **Signal Intelligence** in the PagerDuty product UI. The API field names and values (e.g. `aiops`) are unchanged.\n\nScoped OAuth requires: `event_orchestrations.write`\n",
         "parameters": [
           {
             "$ref": "#/components/parameters/header_Accept"
@@ -46341,6 +47416,1206 @@
         }
       }
     },
+    "/incidents/reviews": {
+      "description": "List the Post-Incident Reviews on an account.",
+      "get": {
+        "x-pd-requires-scope": "incident_reviews.read",
+        "tags": [
+          "Post-Incident Reviews"
+        ],
+        "operationId": "listIncidentReviews",
+        "description": "List the Post-Incident Reviews on the account, newest first by creation time.\n\nOnly Post-Incident Reviews on Incidents the caller can see are returned. Each entry is a summary; fetch the Post-Incident Review by its Incident to get its sections.\n\nThis endpoint uses cursor pagination. Omit `cursor` for the first page, then pass the `next_cursor` from the previous response until it is `null`.\n\nScoped OAuth requires: `incident_reviews.read`\n",
+        "summary": "List Post-Incident Reviews",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/header_Accept"
+          },
+          {
+            "$ref": "#/components/parameters/header_Content-Type"
+          },
+          {
+            "$ref": "#/components/parameters/incident_reviews_limit"
+          },
+          {
+            "$ref": "#/components/parameters/cursor_cursor"
+          },
+          {
+            "$ref": "#/components/parameters/incident_reviews_status"
+          },
+          {
+            "$ref": "#/components/parameters/incident_reviews_status_not"
+          },
+          {
+            "$ref": "#/components/parameters/incident_reviews_status_not_empty"
+          },
+          {
+            "$ref": "#/components/parameters/incident_reviews_created_since"
+          },
+          {
+            "$ref": "#/components/parameters/incident_reviews_created_until"
+          },
+          {
+            "$ref": "#/components/parameters/incident_reviews_has_open_action_items"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of Post-Incident Reviews on the account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "incident_reviews": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/IncidentReviewListItem"
+                      }
+                    },
+                    "limit": {
+                      "type": "integer",
+                      "description": "The number of results per page requested."
+                    },
+                    "more": {
+                      "type": "boolean",
+                      "description": "Whether more Post-Incident Reviews exist after this page."
+                    },
+                    "next_cursor": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "The cursor to pass as `cursor` to fetch the next page, or `null` on the last page."
+                    }
+                  },
+                  "required": [
+                    "incident_reviews"
+                  ]
+                },
+                "examples": {
+                  "response": {
+                    "summary": "Response Example",
+                    "value": {
+                      "incident_reviews": [
+                        {
+                          "id": "AGOBAMKTT5Z3RO7CR7T2ZGSMJA",
+                          "incident_id": "P1234ABC",
+                          "title": "Database outage review",
+                          "status": "completed",
+                          "action_item_count": 5,
+                          "completed_action_item_count": 3,
+                          "created_at": "2026-09-01T20:00:00Z",
+                          "updated_at": "2026-09-02T14:30:00Z",
+                          "completed_at": "2026-09-02T14:30:00Z"
+                        }
+                      ],
+                      "limit": 25,
+                      "more": false,
+                      "next_cursor": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ArgumentError"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        }
+      }
+    },
+    "/incidents/reviews/action_items": {
+      "description": "List the action items across every Post-Incident Review on an account.",
+      "get": {
+        "x-pd-requires-scope": "incident_reviews.read",
+        "tags": [
+          "Post-Incident Reviews"
+        ],
+        "operationId": "listAccountIncidentReviewActionItems",
+        "description": "List the action items across every Post-Incident Review on the account, oldest first by creation time.\n\nOnly action items on Post-Incident Reviews the caller can see are returned. Each action item's `incident_id` identifies the Post-Incident Review it belongs to.\n\nThis endpoint uses cursor pagination. Omit `cursor` for the first page, then pass the `next_cursor` from the previous response until it is `null`.\n\nScoped OAuth requires: `incident_reviews.read`\n",
+        "summary": "List action items across all Post-Incident Reviews",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/header_Accept"
+          },
+          {
+            "$ref": "#/components/parameters/header_Content-Type"
+          },
+          {
+            "$ref": "#/components/parameters/incident_reviews_limit"
+          },
+          {
+            "$ref": "#/components/parameters/cursor_cursor"
+          },
+          {
+            "$ref": "#/components/parameters/incident_review_action_items_assignee"
+          },
+          {
+            "$ref": "#/components/parameters/incident_review_action_items_assignee_not"
+          },
+          {
+            "$ref": "#/components/parameters/incident_review_action_items_assignee_not_empty"
+          },
+          {
+            "$ref": "#/components/parameters/incident_review_action_items_status"
+          },
+          {
+            "$ref": "#/components/parameters/incident_review_action_items_status_not"
+          },
+          {
+            "$ref": "#/components/parameters/incident_review_action_items_status_not_empty"
+          },
+          {
+            "$ref": "#/components/parameters/incident_reviews_created_since"
+          },
+          {
+            "$ref": "#/components/parameters/incident_reviews_created_until"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of action items across the account's Post-Incident Reviews.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "action_items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/IncidentReviewActionItem"
+                      }
+                    },
+                    "limit": {
+                      "type": "integer",
+                      "description": "The number of results per page requested."
+                    },
+                    "more": {
+                      "type": "boolean",
+                      "description": "Whether more action items exist after this page."
+                    },
+                    "next_cursor": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "The cursor to pass as `cursor` to fetch the next page, or `null` on the last page."
+                    }
+                  },
+                  "required": [
+                    "action_items"
+                  ]
+                },
+                "examples": {
+                  "response": {
+                    "summary": "Response Example",
+                    "value": {
+                      "action_items": [
+                        {
+                          "id": "AGOBAMKTT5Z3RO7CR7T2ZGSMJA",
+                          "incident_id": "P1234ABC",
+                          "name": "Update runbook",
+                          "description": "Add failover steps to the runbook",
+                          "status": "incomplete",
+                          "priority": "high",
+                          "assignee": "PABC123",
+                          "due_at": "2026-09-15T17:00:00Z",
+                          "type": "Jira",
+                          "external_url": "https://example.atlassian.net/browse/PROJ-123",
+                          "ai_generated": false,
+                          "created_by": "PUSER123",
+                          "created_at": "2026-09-01T20:00:00Z",
+                          "completed_at": null
+                        }
+                      ],
+                      "limit": 25,
+                      "more": false,
+                      "next_cursor": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ArgumentError"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        }
+      }
+    },
+    "/incidents/{id}/review": {
+      "description": "Manage the Post-Incident Review for an Incident.",
+      "get": {
+        "x-pd-requires-scope": "incident_reviews.read",
+        "tags": [
+          "Post-Incident Reviews"
+        ],
+        "operationId": "getIncidentReview",
+        "description": "Get the Post-Incident Review for the specified Incident.\n\nA Post-Incident Review is a structured, post-resolution record of what happened during an Incident. Each Incident has at most one Post-Incident Review.\n\nReturns `404` if the Incident has no Post-Incident Review, or if the caller cannot see it.\n\nScoped OAuth requires: `incident_reviews.read`\n",
+        "summary": "Get a Post-Incident Review",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/header_Accept"
+          },
+          {
+            "$ref": "#/components/parameters/header_Content-Type"
+          },
+          {
+            "$ref": "#/components/parameters/id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The Post-Incident Review for the specified Incident.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "incident_review": {
+                      "$ref": "#/components/schemas/IncidentReview"
+                    }
+                  },
+                  "required": [
+                    "incident_review"
+                  ]
+                },
+                "examples": {
+                  "response": {
+                    "summary": "Response Example",
+                    "value": {
+                      "incident_review": {
+                        "id": "AGOBAMKTT5Z3RO7CR7T2ZGSMJA",
+                        "incident_id": "P1234ABC",
+                        "title": "Database outage review",
+                        "status": "started",
+                        "sections": [
+                          {
+                            "title": "Summary",
+                            "content": "The *primary* `database` ran out of connections for **12 minutes**, and checkout requests [failed](https://status.example.com) until the pool was raised.",
+                            "priority": 0,
+                            "required": true,
+                            "completed_at": null
+                          },
+                          {
+                            "title": "What happened",
+                            "content": null,
+                            "priority": 1,
+                            "required": false,
+                            "completed_at": null
+                          }
+                        ],
+                        "generation_status": "idle",
+                        "ai_generated": false,
+                        "template_id": "AGOBAMKTT5Z3RO7CR7T2ZGSMJA",
+                        "has_events": true,
+                        "action_item_count": 5,
+                        "completed_action_item_count": 3,
+                        "created_by": "PUSER123",
+                        "created_at": "2026-09-01T20:00:00Z",
+                        "updated_at": "2026-09-01T21:02:00Z",
+                        "completed_at": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        }
+      },
+      "post": {
+        "x-pd-requires-scope": "incident_reviews.write",
+        "tags": [
+          "Post-Incident Reviews"
+        ],
+        "operationId": "createIncidentReview",
+        "description": "Create a Post-Incident Review for the specified Incident.\n\nAn Incident can have at most one Post-Incident Review, so this returns `400` if the Incident already has one. A caller that wants create-or-fetch behaviour should fall back to `GET` on failure.\n\nThe new Post-Incident Review follows the account's default template, which determines its sections.\n\nWhen called with a User API token, the caller owns the new Post-Incident Review. An account API key may name an owner with `owner_user_id`.\n\nReturns `400` if `owner_user_id` is not a User on the account, or if a User API token names someone other than the caller.\n\nScoped OAuth requires: `incident_reviews.write`\n",
+        "summary": "Create a Post-Incident Review",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/header_Accept"
+          },
+          {
+            "$ref": "#/components/parameters/header_Content-Type"
+          },
+          {
+            "$ref": "#/components/parameters/id"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "description": "The title of the Post-Incident Review.",
+                    "maxLength": 255
+                  },
+                  "owner_user_id": {
+                    "type": "string",
+                    "description": "The ID of the User who should own the Post-Incident Review. Only for account API keys, whose Post-Incident Reviews would otherwise have no owner; with a User API token the caller is the owner, and naming anyone else is rejected with `400`. The User must belong to the account. Ignored unless the account has per-review permissions.\n"
+                  }
+                },
+                "required": [
+                  "title"
+                ]
+              },
+              "examples": {
+                "request": {
+                  "summary": "Request Example",
+                  "value": {
+                    "title": "Database outage review"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "The Post-Incident Review created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "incident_review": {
+                      "$ref": "#/components/schemas/IncidentReview"
+                    },
+                    "warnings": {
+                      "type": "array",
+                      "description": "Present only when the request succeeded but part of the response is unavailable, such as section content that could not be converted to markdown. Get the Post-Incident Review to read it.",
+                      "items": {
+                        "$ref": "#/components/schemas/IncidentReviewWarning"
+                      }
+                    }
+                  },
+                  "required": [
+                    "incident_review"
+                  ]
+                },
+                "examples": {
+                  "response": {
+                    "summary": "Response Example",
+                    "value": {
+                      "incident_review": {
+                        "id": "AGOBAMKTT5Z3RO7CR7T2ZGSMJA",
+                        "incident_id": "P1234ABC",
+                        "title": "Database outage review",
+                        "status": "started",
+                        "sections": [
+                          {
+                            "title": "Summary",
+                            "content": null,
+                            "priority": 0,
+                            "required": true,
+                            "completed_at": null
+                          }
+                        ],
+                        "generation_status": "idle",
+                        "ai_generated": false,
+                        "template_id": "AGOBAMKTT5Z3RO7CR7T2ZGSMJA",
+                        "has_events": false,
+                        "action_item_count": 0,
+                        "completed_action_item_count": 0,
+                        "created_by": "PUSER123",
+                        "created_at": "2026-09-01T20:00:00Z",
+                        "updated_at": "2026-09-01T20:00:00Z",
+                        "completed_at": null
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ArgumentError"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        }
+      },
+      "put": {
+        "x-pd-requires-scope": "incident_reviews.write",
+        "tags": [
+          "Post-Incident Reviews"
+        ],
+        "operationId": "updateIncidentReview",
+        "description": "Update the Post-Incident Review for the specified Incident.\n\nThis is a partial update: an omitted field leaves the current value unchanged.\n\nMoving `status` to `completed` is rejected with `409` while any required section is still unfilled.\n\nOn accounts where completed Post-Incident Reviews are read-only, any other change to a `completed` Post-Incident Review is rejected with `409` until it is reopened by setting `status` to another value. Completing or reopening a Post-Incident Review requires permission to complete it, or the request is rejected with `403`.\n\n`409` is also returned if the Post-Incident Review is locked, or if it uses a format this version of the API cannot edit.\n\nScoped OAuth requires: `incident_reviews.write`\n",
+        "summary": "Update a Post-Incident Review",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/header_Accept"
+          },
+          {
+            "$ref": "#/components/parameters/header_Content-Type"
+          },
+          {
+            "$ref": "#/components/parameters/id"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "description": "The updated title of the Post-Incident Review.",
+                    "maxLength": 255,
+                    "minLength": 1
+                  },
+                  "status": {
+                    "type": "string",
+                    "description": "The updated status of the Post-Incident Review.",
+                    "enum": [
+                      "started",
+                      "in_review",
+                      "completed"
+                    ]
+                  }
+                }
+              },
+              "examples": {
+                "request": {
+                  "summary": "Request Example",
+                  "value": {
+                    "title": "Database outage review",
+                    "status": "completed"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The Post-Incident Review updated.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "incident_review": {
+                      "$ref": "#/components/schemas/IncidentReview"
+                    },
+                    "warnings": {
+                      "type": "array",
+                      "description": "Present only when the request succeeded but part of the response is unavailable, such as section content that could not be converted to markdown. Get the Post-Incident Review to read it.",
+                      "items": {
+                        "$ref": "#/components/schemas/IncidentReviewWarning"
+                      }
+                    }
+                  },
+                  "required": [
+                    "incident_review"
+                  ]
+                },
+                "examples": {
+                  "response": {
+                    "summary": "Response Example",
+                    "value": {
+                      "incident_review": {
+                        "id": "AGOBAMKTT5Z3RO7CR7T2ZGSMJA",
+                        "incident_id": "P1234ABC",
+                        "title": "Database outage review",
+                        "status": "completed",
+                        "sections": [
+                          {
+                            "title": "Summary",
+                            "content": "The *primary* `database` ran out of connections for **12 minutes**, and checkout requests [failed](https://status.example.com) until the pool was raised.",
+                            "priority": 0,
+                            "required": true,
+                            "completed_at": "2026-09-02T14:30:00Z"
+                          }
+                        ],
+                        "generation_status": "idle",
+                        "ai_generated": false,
+                        "template_id": "AGOBAMKTT5Z3RO7CR7T2ZGSMJA",
+                        "has_events": true,
+                        "action_item_count": 5,
+                        "completed_action_item_count": 5,
+                        "created_by": "PUSER123",
+                        "created_at": "2026-09-01T20:00:00Z",
+                        "updated_at": "2026-09-02T14:30:00Z",
+                        "completed_at": "2026-09-02T14:30:00Z"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ArgumentError"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        }
+      }
+    },
+    "/incidents/{id}/review/action_items": {
+      "description": "List the action items on a Post-Incident Review.",
+      "get": {
+        "x-pd-requires-scope": "incident_reviews.read",
+        "tags": [
+          "Post-Incident Reviews"
+        ],
+        "operationId": "listIncidentReviewActionItems",
+        "description": "List the action items on the Post-Incident Review for the specified Incident, oldest first by creation time.\n\nReturns an empty list for a Post-Incident Review that has no action items, and `404` when the Incident has no Post-Incident Review, or if the caller cannot see it.\n\nThis endpoint uses cursor pagination. Omit `cursor` for the first page, then pass the `next_cursor` from the previous response until it is `null`.\n\nScoped OAuth requires: `incident_reviews.read`\n",
+        "summary": "List action items for a Post-Incident Review",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/header_Accept"
+          },
+          {
+            "$ref": "#/components/parameters/header_Content-Type"
+          },
+          {
+            "$ref": "#/components/parameters/id"
+          },
+          {
+            "$ref": "#/components/parameters/incident_reviews_limit"
+          },
+          {
+            "$ref": "#/components/parameters/cursor_cursor"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "An array of action items on the Post-Incident Review.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "action_items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/IncidentReviewActionItem"
+                      }
+                    },
+                    "limit": {
+                      "type": "integer",
+                      "description": "The number of results per page requested."
+                    },
+                    "more": {
+                      "type": "boolean",
+                      "description": "Whether more action items exist after this page."
+                    },
+                    "next_cursor": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "The cursor to pass as `cursor` to fetch the next page, or `null` on the last page."
+                    }
+                  },
+                  "required": [
+                    "action_items"
+                  ]
+                },
+                "examples": {
+                  "response": {
+                    "summary": "Response Example",
+                    "value": {
+                      "action_items": [
+                        {
+                          "id": "AGOBAMKTT5Z3RO7CR7T2ZGSMJA",
+                          "incident_id": "P1234ABC",
+                          "name": "Update runbook",
+                          "description": "Add failover steps to the runbook",
+                          "status": "incomplete",
+                          "priority": "high",
+                          "assignee": "PABC123",
+                          "due_at": "2026-09-15T17:00:00Z",
+                          "type": "Jira",
+                          "external_url": "https://example.atlassian.net/browse/PROJ-123",
+                          "ai_generated": false,
+                          "created_by": "PUSER123",
+                          "created_at": "2026-09-01T20:00:00Z",
+                          "completed_at": null
+                        }
+                      ],
+                      "limit": 25,
+                      "more": false,
+                      "next_cursor": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ArgumentError"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        }
+      }
+    },
+    "/incidents/{id}/review/markers": {
+      "description": "List and add markers on a Post-Incident Review.",
+      "get": {
+        "x-pd-requires-scope": "incident_reviews.read",
+        "tags": [
+          "Post-Incident Reviews"
+        ],
+        "operationId": "listIncidentReviewMarkers",
+        "description": "List the markers in the Incident Narrative of the Post-Incident Review for the specified Incident, ordered by `start_time`. Markers without one come last. Each marker includes the events and attachments it cites.\n\nIf a Slack channel or Microsoft Teams chat is removed from the Post-Incident Review, markers no longer return its messages.\n\nReturns an empty list when there are no markers, and `404` when the Incident has no Post-Incident Review or the caller can't see it.\n\nThis endpoint uses cursor pagination. Omit `cursor` for the first page, then pass the `next_cursor` from the previous response until it is `null`.\n\nScoped OAuth requires: `incident_reviews.read`\n",
+        "summary": "List markers for a Post-Incident Review",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/header_Accept"
+          },
+          {
+            "$ref": "#/components/parameters/header_Content-Type"
+          },
+          {
+            "$ref": "#/components/parameters/id"
+          },
+          {
+            "$ref": "#/components/parameters/incident_review_markers_limit"
+          },
+          {
+            "$ref": "#/components/parameters/cursor_cursor"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of markers.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "markers": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/IncidentReviewMarker"
+                      }
+                    },
+                    "limit": {
+                      "type": "integer",
+                      "description": "The number of results per page requested."
+                    },
+                    "more": {
+                      "type": "boolean",
+                      "description": "Whether more markers exist after this page."
+                    },
+                    "next_cursor": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "The cursor to pass as `cursor` to fetch the next page, or `null` on the last page."
+                    }
+                  },
+                  "required": [
+                    "markers"
+                  ]
+                },
+                "examples": {
+                  "response": {
+                    "summary": "Response Example",
+                    "value": {
+                      "markers": [
+                        {
+                          "id": "AGRD5LLKJV3MJO7ASTIZ6UUUMA",
+                          "incident_review_id": "AGPUPRHR7F2TLF34H6ZDDEVCHM",
+                          "type": "Detection",
+                          "title": "Elevated error-budget burn and edge 5xxs detected",
+                          "summary": "The error-budget burn rate was first reported at 19:51 UTC, followed by elevated edge 5xx responses.",
+                          "start_time": "2026-09-01T19:51:25Z",
+                          "end_time": "2026-09-01T20:04:06Z",
+                          "ai_generated": true,
+                          "events": [
+                            {
+                              "id": "WIJEKG6UKUZSDIJ4BUQHEVU62U",
+                              "timestamp": "2026-09-01T19:51:25.311920Z",
+                              "source": "slack",
+                              "subtype": null,
+                              "body": "error budget burn rate is 4x",
+                              "link": null,
+                              "user_id": "U024BE7LH",
+                              "user_name": "Casey Petrov",
+                              "created_at": "2026-09-02T09:00:00Z"
+                            },
+                            {
+                              "id": "AGRD5LLKJV3MJO7ASTIZ6UUUMB",
+                              "timestamp": "2026-09-01T20:04:05Z",
+                              "source": "pagerduty",
+                              "subtype": "trigger_log_entry",
+                              "body": "Triggered: edge 5xx rate high",
+                              "link": "https://example.pagerduty.com/incidents/P1234ABC/log_entries/R2ABC345",
+                              "user_id": null,
+                              "user_name": null,
+                              "created_at": "2026-09-02T09:00:00Z"
+                            }
+                          ],
+                          "attachments": [
+                            {
+                              "id": "AGRD5LLKJV3MJO7ASTIZ6UUUMC",
+                              "file_name": "error-budget.png",
+                              "content_type": "image/png",
+                              "created_at": "2026-09-02T09:05:00Z"
+                            }
+                          ],
+                          "created_at": "2026-09-02T09:00:00Z",
+                          "updated_at": "2026-09-02T09:10:00Z"
+                        }
+                      ],
+                      "limit": 10,
+                      "more": true,
+                      "next_cursor": "eyJzdCI6MTc3NjcyMDc2NS4wMDAwMDAwMDAsImlkIjoiQUdSRDVMTEtPWlpUWk1OMlBYUklJUUM1QkEifQ"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ArgumentError"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        }
+      },
+      "post": {
+        "x-pd-requires-scope": "incident_reviews.write",
+        "tags": [
+          "Post-Incident Reviews"
+        ],
+        "operationId": "createIncidentReviewMarker",
+        "description": "Add a marker to the Incident Narrative of the Post-Incident Review for the specified Incident. A marker highlights a key moment, such as when impact began. Each entry in `notes` becomes its own event on the marker.\n\nReturns `404` when the Incident has no Post-Incident Review, or if the caller cannot see it, and `409` when the Post-Incident Review is `completed` and must be reopened first.\n\n`409` is also returned if the Post-Incident Review is locked, or if it uses a format this version of the API cannot edit.\n\nScoped OAuth requires: `incident_reviews.write`\n",
+        "summary": "Add a marker to a Post-Incident Review",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/header_Accept"
+          },
+          {
+            "$ref": "#/components/parameters/header_Content-Type"
+          },
+          {
+            "$ref": "#/components/parameters/id"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "description": "The title of the marker.",
+                    "maxLength": 255
+                  },
+                  "type": {
+                    "type": "string",
+                    "description": "The name of an existing marker type. Defaults to `Key Moment` if omitted."
+                  },
+                  "notes": {
+                    "type": "array",
+                    "description": "One or more notes to attach to the marker as supporting evidence. Each note becomes its own event on the marker.",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "required": [
+                  "title",
+                  "notes"
+                ]
+              },
+              "examples": {
+                "request": {
+                  "summary": "Request Example",
+                  "value": {
+                    "title": "Customer-reported impact update",
+                    "type": "Key Moment",
+                    "notes": [
+                      "Customer confirmed impact started at 10:42 UTC"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "The marker created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "marker": {
+                      "$ref": "#/components/schemas/IncidentReviewMarker"
+                    }
+                  },
+                  "required": [
+                    "marker"
+                  ]
+                },
+                "examples": {
+                  "response": {
+                    "summary": "Response Example",
+                    "value": {
+                      "marker": {
+                        "id": "AGOBAMKTT5Z3RO7CR7T2ZGSMJA",
+                        "incident_review_id": "AGOBAMKTT5Z3RO7CR7T2ZGSMJA",
+                        "type": "Key Moment",
+                        "title": "Customer-reported impact update",
+                        "summary": null,
+                        "start_time": null,
+                        "end_time": null,
+                        "ai_generated": false,
+                        "events": [
+                          {
+                            "id": "AGOBAMKTT5Z3RO7CR7T2ZGSMJB",
+                            "timestamp": "2026-09-01T20:00:00Z",
+                            "source": "note",
+                            "subtype": null,
+                            "body": "Customer confirmed impact started at 10:42 UTC",
+                            "link": null,
+                            "user_id": "PUSER123",
+                            "user_name": null,
+                            "created_at": "2026-09-01T20:00:00Z"
+                          }
+                        ],
+                        "attachments": [],
+                        "created_at": "2026-09-01T20:00:00Z",
+                        "updated_at": "2026-09-01T20:00:00Z"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ArgumentError"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        }
+      }
+    },
+    "/incidents/{id}/review/markers/{marker_id}": {
+      "description": "Get a marker on a Post-Incident Review.",
+      "get": {
+        "x-pd-requires-scope": "incident_reviews.read",
+        "tags": [
+          "Post-Incident Reviews"
+        ],
+        "operationId": "getIncidentReviewMarker",
+        "description": "Get a marker in the Incident Narrative of the Post-Incident Review for the specified Incident. If a Slack channel or Microsoft Teams chat is removed from the Post-Incident Review, markers no longer return its messages.\n\nReturns `404` when the Incident has no Post-Incident Review, the marker isn't on it, or the caller can't see it.\n\nScoped OAuth requires: `incident_reviews.read`\n",
+        "summary": "Get a marker",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/header_Accept"
+          },
+          {
+            "$ref": "#/components/parameters/header_Content-Type"
+          },
+          {
+            "$ref": "#/components/parameters/id"
+          },
+          {
+            "$ref": "#/components/parameters/incident_review_marker_id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The marker.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "marker": {
+                      "$ref": "#/components/schemas/IncidentReviewMarker"
+                    }
+                  },
+                  "required": [
+                    "marker"
+                  ]
+                },
+                "examples": {
+                  "response": {
+                    "summary": "Response Example",
+                    "value": {
+                      "marker": {
+                        "id": "AGRD5LLKJV3MJO7ASTIZ6UUUMA",
+                        "incident_review_id": "AGPUPRHR7F2TLF34H6ZDDEVCHM",
+                        "type": "Detection",
+                        "title": "Elevated error-budget burn and edge 5xxs detected",
+                        "summary": "The error-budget burn rate was first reported at 19:51 UTC, followed by elevated edge 5xx responses.",
+                        "start_time": "2026-09-01T19:51:25Z",
+                        "end_time": "2026-09-01T20:04:06Z",
+                        "ai_generated": true,
+                        "events": [
+                          {
+                            "id": "WIJEKG6UKUZSDIJ4BUQHEVU62U",
+                            "timestamp": "2026-09-01T19:51:25.311920Z",
+                            "source": "slack",
+                            "subtype": null,
+                            "body": "error budget burn rate is 4x",
+                            "link": null,
+                            "user_id": "U024BE7LH",
+                            "user_name": "Casey Petrov",
+                            "created_at": "2026-09-02T09:00:00Z"
+                          },
+                          {
+                            "id": "AGRD5LLKJV3MJO7ASTIZ6UUUMB",
+                            "timestamp": "2026-09-01T20:04:05Z",
+                            "source": "pagerduty",
+                            "subtype": "trigger_log_entry",
+                            "body": "Triggered: edge 5xx rate high",
+                            "link": "https://example.pagerduty.com/incidents/P1234ABC/log_entries/R2ABC345",
+                            "user_id": null,
+                            "user_name": null,
+                            "created_at": "2026-09-02T09:00:00Z"
+                          }
+                        ],
+                        "attachments": [
+                          {
+                            "id": "AGRD5LLKJV3MJO7ASTIZ6UUUMC",
+                            "file_name": "error-budget.png",
+                            "content_type": "image/png",
+                            "created_at": "2026-09-02T09:05:00Z"
+                          }
+                        ],
+                        "created_at": "2026-09-02T09:00:00Z",
+                        "updated_at": "2026-09-02T09:10:00Z"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ArgumentError"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        }
+      }
+    },
+    "/incidents/{id}/scribe_transcripts": {
+      "description": "Retrieve download links for an incident's Scribe transcripts.",
+      "get": {
+        "x-pd-requires-scope": "incidents.read",
+        "tags": [
+          "Incidents"
+        ],
+        "operationId": "getIncidentScribeTranscripts",
+        "description": "Get download links for the Scribe transcripts of the specified incident. Only Scribes that have completed are returned; a Scribe that is still in progress does not appear in the response.\n\nEach entry contains a presigned `download_url` for a single transcript format, selected with the `format` query parameter (`enhanced` by default, or `raw`). \n\nThe `download_url` is time-limited and expires after one hour, so request a new one if it has expired. `download_url` is `null` when the transcript is not available for the requested format.\n\nScoped OAuth requires: `incidents.read`\n",
+        "summary": "Get Scribe transcripts for an incident",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/header_Accept"
+          },
+          {
+            "$ref": "#/components/parameters/header_Content-Type"
+          },
+          {
+            "$ref": "#/components/parameters/id"
+          },
+          {
+            "$ref": "#/components/parameters/scribe_transcript_format"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The completed Scribe transcripts for the specified incident.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "scribe_transcripts": {
+                      "type": "array",
+                      "description": "The Scribe transcripts associated with the incident.",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "scribe_id": {
+                            "type": "string",
+                            "description": "The ID of the Scribe."
+                          },
+                          "format": {
+                            "type": "string",
+                            "description": "The transcript format that `download_url` corresponds to.",
+                            "enum": [
+                              "enhanced",
+                              "raw"
+                            ]
+                          },
+                          "started_at": {
+                            "type": "string",
+                            "format": "date-time",
+                            "description": "The time the Scribe started."
+                          },
+                          "ended_at": {
+                            "type": "string",
+                            "format": "date-time",
+                            "nullable": true,
+                            "description": "The time the Scribe ended."
+                          },
+                          "download_url": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "A presigned URL to download the transcript. Expires after one hour. `null` if the transcript is not available."
+                          }
+                        },
+                        "required": [
+                          "scribe_id",
+                          "format",
+                          "download_url"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "scribe_transcripts"
+                  ]
+                },
+                "examples": {
+                  "response": {
+                    "summary": "Response Example",
+                    "value": {
+                      "scribe_transcripts": [
+                        {
+                          "format": "enhanced",
+                          "started_at": "2026-09-28T09:22:57.896Z",
+                          "scribe_id": "AGQOOUXTMR3TPA3ULKC7KHPZCQ",
+                          "ended_at": "2026-09-28T09:24:50.097Z",
+                          "download_url": "https://s3.us-west-2.amazonaws.com/example-bucket/AGQOOUXTMR3TPA3ULKC7KHPZCQ_enhanced_transcript.json?X-Amz-Expires=3600&X-Amz-Signature=EXAMPLE"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ArgumentError"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "429": {
+            "$ref": "#/components/responses/TooManyRequests"
+          }
+        }
+      }
+    },
     "/incidents/{id}/snooze": {
       "description": "\"Snooze\" an incident. This suspends the acknowledgement timeout and auto-resolution for a given amount of time.",
       "post": {
@@ -49514,11 +51789,8 @@
         ],
         "summary": "Create an IP allow list",
         "operationId": "createIpAllowList",
-        "description": "<!-- theme: warning -->\n\n> ### Early Access\n> This API is in Early Access and may change at any time. You must pass the `X-EARLY-ACCESS: ip-allow-lists` header on every request, and your account must be enrolled in the IP Allow Lists Early Access program. Contact your PagerDuty account team to request access.\n\nCreate the account's IP allow list.\n\nOnly Account Owners, Global Admins, and Account API Keys can call this endpoint.\n\nScoped OAuth requires: `ip_allow_lists.write`\n",
+        "description": "Create the account's IP allow list.\n\n`targets` is required. A `400` is returned when `targets` is missing or empty, contains duplicates, or contains a value other than `web` or `mobile`.\n\nOnly Account Owners, Global Admins, and Account API Keys can call this endpoint.\n\nScoped OAuth requires: `ip_allow_lists.write`\n",
         "parameters": [
-          {
-            "$ref": "#/components/parameters/ip_allow_list_early_access"
-          },
           {
             "$ref": "#/components/parameters/header_Accept"
           },
@@ -49552,6 +51824,16 @@
                         {
                           "cidr": "192.168.1.0/24",
                           "description": "Office VPN"
+                        }
+                      ],
+                      "targets": [
+                        {
+                          "type": "surface",
+                          "value": "web"
+                        },
+                        {
+                          "type": "surface",
+                          "value": "mobile"
                         }
                       ]
                     }
@@ -49612,11 +51894,8 @@
         ],
         "summary": "List IP allow lists",
         "operationId": "listIpAllowLists",
-        "description": "<!-- theme: warning -->\n\n> ### Early Access\n> This API is in Early Access and may change at any time. You must pass the `X-EARLY-ACCESS: ip-allow-lists` header on every request, and your account must be enrolled in the IP Allow Lists Early Access program. Contact your PagerDuty account team to request access.\n\nReturn all IP allow lists for the account.\n\nOnly Account Owners, Global Admins, and Account API Keys can call this endpoint.\n\nScoped OAuth requires: `ip_allow_lists.read`\n",
+        "description": "Return all IP allow lists for the account.\n\nOnly Account Owners, Global Admins, and Account API Keys can call this endpoint.\n\nScoped OAuth requires: `ip_allow_lists.read`\n",
         "parameters": [
-          {
-            "$ref": "#/components/parameters/ip_allow_list_early_access"
-          },
           {
             "$ref": "#/components/parameters/header_Accept"
           }
@@ -49659,6 +51938,16 @@
                               "cidr": "10.0.0.0/24",
                               "description": "Data Center"
                             }
+                          ],
+                          "targets": [
+                            {
+                              "type": "surface",
+                              "value": "web"
+                            },
+                            {
+                              "type": "surface",
+                              "value": "mobile"
+                            }
                           ]
                         }
                       ]
@@ -49700,11 +51989,8 @@
         ],
         "summary": "Get an IP allow list",
         "operationId": "getIpAllowList",
-        "description": "<!-- theme: warning -->\n\n> ### Early Access\n> This API is in Early Access and may change at any time. You must pass the `X-EARLY-ACCESS: ip-allow-lists` header on every request, and your account must be enrolled in the IP Allow Lists Early Access program. Contact your PagerDuty account team to request access.\n\nReturn the IP allow list with the given `id`.\n\nOnly Account Owners, Global Admins, and Account API Keys can call this endpoint.\n\nScoped OAuth requires: `ip_allow_lists.read`\n",
+        "description": "Return the IP allow list with the given `id`.\n\nOnly Account Owners, Global Admins, and Account API Keys can call this endpoint.\n\nScoped OAuth requires: `ip_allow_lists.read`\n",
         "parameters": [
-          {
-            "$ref": "#/components/parameters/ip_allow_list_early_access"
-          },
           {
             "$ref": "#/components/parameters/header_Accept"
           }
@@ -49757,11 +52043,8 @@
         ],
         "summary": "Update an IP allow list",
         "operationId": "updateIpAllowList",
-        "description": "<!-- theme: warning -->\n\n> ### Early Access\n> This API is in Early Access and may change at any time. You must pass the `X-EARLY-ACCESS: ip-allow-lists` header on every request, and your account must be enrolled in the IP Allow Lists Early Access program. Contact your PagerDuty account team to request access.\n\nUpdate the IP allow list with the given `id`. The request body fully replaces the writable fields.\n\nOnly Account Owners, Global Admins, and Account API Keys can call this endpoint.\n\nScoped OAuth requires: `ip_allow_lists.write`\n",
+        "description": "Update the IP allow list with the given `id`. Updates are applied per field: any field omitted from the request body is left unchanged, and a provided `cidr_entries` or `targets` array fully replaces the existing one.\n\nA `400` is returned when `targets` is empty, contains duplicates, or contains a value other than `web` or `mobile`.\n\nOnly Account Owners, Global Admins, and Account API Keys can call this endpoint.\n\nScoped OAuth requires: `ip_allow_lists.write`\n",
         "parameters": [
-          {
-            "$ref": "#/components/parameters/ip_allow_list_early_access"
-          },
           {
             "$ref": "#/components/parameters/header_Accept"
           },
@@ -49780,7 +52063,7 @@
                 ],
                 "properties": {
                   "ip_allow_list": {
-                    "$ref": "#/components/schemas/IpAllowList"
+                    "$ref": "#/components/schemas/IpAllowListUpdate"
                   }
                 }
               },
@@ -49799,6 +52082,16 @@
                         {
                           "cidr": "10.0.0.0/24",
                           "description": "Data Center"
+                        }
+                      ],
+                      "targets": [
+                        {
+                          "type": "surface",
+                          "value": "web"
+                        },
+                        {
+                          "type": "surface",
+                          "value": "mobile"
                         }
                       ]
                     }
@@ -49859,11 +52152,8 @@
         ],
         "summary": "Delete an IP allow list",
         "operationId": "deleteIpAllowList",
-        "description": "<!-- theme: warning -->\n\n> ### Early Access\n> This API is in Early Access and may change at any time. You must pass the `X-EARLY-ACCESS: ip-allow-lists` header on every request, and your account must be enrolled in the IP Allow Lists Early Access program. Contact your PagerDuty account team to request access.\n\nDelete the IP allow list with the given `id`. Subsequent `GET` and `PUT` requests for the same `id` will return `404`. The list is no longer enforced once deleted.\n\nOnly Account Owners, Global Admins, and Account API Keys can call this endpoint.\n\nScoped OAuth requires: `ip_allow_lists.write`\n",
+        "description": "Delete the IP allow list with the given `id`. Subsequent `GET` and `PUT` requests for the same `id` will return `404`. The list is no longer enforced once deleted.\n\nOnly Account Owners, Global Admins, and Account API Keys can call this endpoint.\n\nScoped OAuth requires: `ip_allow_lists.write`\n",
         "parameters": [
-          {
-            "$ref": "#/components/parameters/ip_allow_list_early_access"
-          },
           {
             "$ref": "#/components/parameters/header_Accept"
           }
@@ -49899,11 +52189,8 @@
         ],
         "operationId": "listIpAllowListAuditRecords",
         "summary": "List audit records for an IP allow list",
-        "description": "<!-- theme: warning -->\n\n> ### Early Access\n> This API is in Early Access and may change at any time. You must pass the `X-EARLY-ACCESS: ip-allow-lists` header on every request, and your account must be enrolled in the IP Allow Lists Early Access program. Contact your PagerDuty account team to request access.\n\nThe response will include audit records with changes that are made to the given IP allow list.\n\nThe returned records are sorted by the `execution_time` from newest to oldest.\n\nSee [`Cursor-based pagination`](https://developer.pagerduty.com/docs/rest-api-v2/pagination/) for instructions on how to paginate through the result set.\n\nFor more information see the [Audit API Document](https://developer.pagerduty.com/docs/rest-api-v2/audit-records-api/).\n\nScoped OAuth requires: `audit_records.read`\n",
+        "description": "The response will include audit records with changes that are made to the given IP allow list.\n\nThe returned records are sorted by the `execution_time` from newest to oldest.\n\nSee [`Cursor-based pagination`](https://developer.pagerduty.com/docs/rest-api-v2/pagination/) for instructions on how to paginate through the result set.\n\nFor more information see the [Audit API Document](https://developer.pagerduty.com/docs/rest-api-v2/audit-records-api/).\n\nScoped OAuth requires: `audit_records.read`\n",
         "parameters": [
-          {
-            "$ref": "#/components/parameters/ip_allow_list_early_access"
-          },
           {
             "$ref": "#/components/parameters/header_Accept"
           },
@@ -59034,7 +61321,7 @@
         "x-pd-requires-scope": "services.read",
         "operationId": "listServiceFeatureEnablements",
         "summary": "Get Enablements for a Service",
-        "description": "List all feature enablement settings for a service. Currently, only the `aiops` enablement is supported.\n\nFor any account with the AIOps product addon, every service will have AIOps features enabled by default.\n\n**Warning conditions**:\n- If the account is not entitled to use AIOps features, a warning will be returned alongside the enablement data.\n\nScoped OAuth requires: `services.read`\n",
+        "description": "List all feature enablement settings for a service. Currently, only the `aiops` enablement is supported.\n\nFor any account with the AIOps product addon, every service will have AIOps features enabled by default.\n\n**Warning conditions**:\n- If the account is not entitled to use AIOps features, a warning will be returned alongside the enablement data.\n\nFor PDRP customers, this feature is branded **Signal Intelligence** in the PagerDuty product UI. The API field names and values (e.g. `aiops`) are unchanged.\n\nScoped OAuth requires: `services.read`\n",
         "parameters": [
           {
             "$ref": "#/components/parameters/id"
@@ -59098,7 +61385,7 @@
         "x-pd-requires-scope": "services.write",
         "operationId": "updateServiceFeatureEnablement",
         "summary": "Update an Enablement for a Service",
-        "description": "Update the feature enablement setting for a specific product addon on a service. This setting controls enabling or disabling the set of features contained within the addon.\nCurrently, only `aiops` is supported as a valid feature enablement.\n\n**Warning conditions**:\n- If the account is not entitled to use AIOps features, the setting will be updated, but a warning will be returned.\n\nScoped OAuth requires: `services.write`\n",
+        "description": "Update the feature enablement setting for a specific product addon on a service. This setting controls enabling or disabling the set of features contained within the addon.\nCurrently, only `aiops` is supported as a valid feature enablement.\n\n**Warning conditions**:\n- If the account is not entitled to use AIOps features, the setting will be updated, but a warning will be returned.\n\nFor PDRP customers, this feature is branded **Signal Intelligence** in the PagerDuty product UI. The API field names and values (e.g. `aiops`) are unchanged.\n\nScoped OAuth requires: `services.write`\n",
         "parameters": [
           {
             "$ref": "#/components/parameters/id"
@@ -60259,6 +62546,15 @@
           },
           {
             "$ref": "#/components/parameters/status_page_type"
+          },
+          {
+            "$ref": "#/components/parameters/status_page_limit"
+          },
+          {
+            "$ref": "#/components/parameters/status_page_offset"
+          },
+          {
+            "$ref": "#/components/parameters/offset_total"
           }
         ],
         "responses": {
@@ -60288,7 +62584,7 @@
                   "response": {
                     "summary": "Response Example",
                     "value": {
-                      "limit": 25,
+                      "limit": 100,
                       "more": false,
                       "offset": 0,
                       "status_pages": [
@@ -60343,6 +62639,15 @@
           },
           {
             "$ref": "#/components/parameters/status_page_impact_post_type"
+          },
+          {
+            "$ref": "#/components/parameters/status_page_limit"
+          },
+          {
+            "$ref": "#/components/parameters/status_page_offset"
+          },
+          {
+            "$ref": "#/components/parameters/offset_total"
           }
         ],
         "responses": {
@@ -60407,7 +62712,7 @@
                           "type": "status_page_impact"
                         }
                       ],
-                      "limit": 25,
+                      "limit": 100,
                       "more": false,
                       "offset": 0
                     }
@@ -60518,6 +62823,15 @@
           },
           {
             "$ref": "#/components/parameters/id"
+          },
+          {
+            "$ref": "#/components/parameters/status_page_limit"
+          },
+          {
+            "$ref": "#/components/parameters/status_page_offset"
+          },
+          {
+            "$ref": "#/components/parameters/offset_total"
           }
         ],
         "responses": {
@@ -60547,7 +62861,7 @@
                   "response": {
                     "summary": "Response Example",
                     "value": {
-                      "limit": 25,
+                      "limit": 100,
                       "more": false,
                       "offset": 0,
                       "services": [
@@ -60681,6 +62995,15 @@
           },
           {
             "$ref": "#/components/parameters/status_page_severity_post_type"
+          },
+          {
+            "$ref": "#/components/parameters/status_page_limit"
+          },
+          {
+            "$ref": "#/components/parameters/status_page_offset"
+          },
+          {
+            "$ref": "#/components/parameters/offset_total"
           }
         ],
         "responses": {
@@ -60710,7 +63033,7 @@
                   "response": {
                     "summary": "Response Example",
                     "value": {
-                      "limit": 25,
+                      "limit": 100,
                       "more": false,
                       "offset": 0,
                       "severities": [
@@ -60859,6 +63182,15 @@
           },
           {
             "$ref": "#/components/parameters/status_page_status_post_type"
+          },
+          {
+            "$ref": "#/components/parameters/status_page_limit"
+          },
+          {
+            "$ref": "#/components/parameters/status_page_offset"
+          },
+          {
+            "$ref": "#/components/parameters/offset_total"
           }
         ],
         "responses": {
@@ -60888,7 +63220,7 @@
                   "response": {
                     "summary": "Response Example",
                     "value": {
-                      "limit": 25,
+                      "limit": 100,
                       "more": false,
                       "offset": 0,
                       "statuses": [
@@ -61044,6 +63376,15 @@
           },
           {
             "$ref": "#/components/parameters/status_page_post_status"
+          },
+          {
+            "$ref": "#/components/parameters/status_page_limit"
+          },
+          {
+            "$ref": "#/components/parameters/status_page_offset"
+          },
+          {
+            "$ref": "#/components/parameters/offset_total"
           }
         ],
         "responses": {
@@ -61073,7 +63414,7 @@
                   "response": {
                     "summary": "Response Example",
                     "value": {
-                      "limit": 25,
+                      "limit": 100,
                       "more": false,
                       "offset": 0,
                       "posts": [
@@ -61534,6 +63875,15 @@
           },
           {
             "$ref": "#/components/parameters/status_page_post_update_reviewed_status"
+          },
+          {
+            "$ref": "#/components/parameters/status_page_limit"
+          },
+          {
+            "$ref": "#/components/parameters/status_page_offset"
+          },
+          {
+            "$ref": "#/components/parameters/offset_total"
           }
         ],
         "responses": {
@@ -61563,7 +63913,7 @@
                   "response": {
                     "summary": "Response Example",
                     "value": {
-                      "limit": 25,
+                      "limit": 100,
                       "more": false,
                       "offset": 0,
                       "post_updates": [
@@ -61679,6 +64029,7 @@
                   ],
                   "message": "<p>Message</p>",
                   "notify_subscribers": false,
+                  "update_frequency_ms": 300000,
                   "post": {
                     "id": "P6F2CJ3",
                     "type": "status_page_post"
@@ -61921,6 +64272,7 @@
                   ],
                   "message": "<p>Message</p>",
                   "notify_subscribers": false,
+                  "update_frequency_ms": 300000,
                   "post": {
                     "id": "P6F2CJ3",
                     "type": "status_page_post"
@@ -62323,6 +64675,15 @@
           },
           {
             "$ref": "#/components/parameters/status_page_subscription_channel"
+          },
+          {
+            "$ref": "#/components/parameters/status_page_limit"
+          },
+          {
+            "$ref": "#/components/parameters/status_page_offset"
+          },
+          {
+            "$ref": "#/components/parameters/offset_total"
           }
         ],
         "responses": {
@@ -62352,7 +64713,7 @@
                   "response": {
                     "summary": "Response Example",
                     "value": {
-                      "limit": 25,
+                      "limit": 100,
                       "more": false,
                       "offset": 0,
                       "subscriptions": [
@@ -62453,7 +64814,8 @@
                           }
                         },
                         "required": [
-                          "id"
+                          "id",
+                          "type"
                         ],
                         "type": "object"
                       },
@@ -67836,7 +70198,7 @@
           "Users"
         ],
         "operationId": "getUserSessions",
-        "description": "<!-- theme: warning -->\n> ### Deprecated\n> This endpoint is deprecated, please use the [List OAuth Delegations endpoint](https://developer.pagerduty.com/api-reference/fc03ba9dffd1f-list-user-oauth-delegations) instead.\n\nList active sessions of a PagerDuty user.\n\nBeginning November 2021, active sessions no longer includes newly issued OAuth tokens.\n\nUsers are members of a PagerDuty account that have the ability to interact with Incidents and other data on the account.\n\nFor more information see the [API Concepts Document](../../api-reference/a47605517c19a-api-concepts#users)\n\nScoped OAuth requires: `users:sessions.read`\n",
+        "description": "<!-- theme: warning -->\n> ### Deprecated\n> This endpoint is deprecated, please use the [List OAuth Delegations endpoint](https://developer.pagerduty.com/api-reference/4f8e257df4468-list-a-user-s-delegations) instead.\n\nList active sessions of a PagerDuty user.\n\nBeginning November 2021, active sessions no longer includes newly issued OAuth tokens.\n\nUsers are members of a PagerDuty account that have the ability to interact with Incidents and other data on the account.\n\nFor more information see the [API Concepts Document](../../api-reference/a47605517c19a-api-concepts#users)\n\nScoped OAuth requires: `users:sessions.read`\n",
         "summary": "List a user's active sessions",
         "deprecated": true,
         "parameters": [
@@ -67952,7 +70314,7 @@
           "Users"
         ],
         "operationId": "getUserSession",
-        "description": "<!-- theme: warning -->\n> ### Deprecated\n> This endpoint is deprecated, please use the [Get OAuth Delegation endpoint](https://developer.pagerduty.com/api-reference//e3c7cd550aa2b-get-a-user-oauth-delegation) instead.\nGet details about a user's session.\n\nBeginning November 2021, user sessions no longer includes newly issued OAuth tokens.\n\nUsers are members of a PagerDuty account that have the ability to interact with Incidents and other data on the account.\n\nFor more information see the [API Concepts Document](../../api-reference/a47605517c19a-api-concepts#users)\n\nScoped OAuth requires: `users:sessions.read`\n",
+        "description": "<!-- theme: warning -->\n> ### Deprecated\n> This endpoint is deprecated, please use the [Get OAuth Delegation endpoint](https://developer.pagerduty.com/api-reference/3e32112cd7324-get-a-user-s-delegation) instead.\nGet details about a user's session.\n\nBeginning November 2021, user sessions no longer includes newly issued OAuth tokens.\n\nUsers are members of a PagerDuty account that have the ability to interact with Incidents and other data on the account.\n\nFor more information see the [API Concepts Document](../../api-reference/a47605517c19a-api-concepts#users)\n\nScoped OAuth requires: `users:sessions.read`\n",
         "summary": "Get a user's session",
         "deprecated": true,
         "parameters": [
@@ -68774,6 +71136,9 @@
           },
           {
             "$ref": "#/components/parameters/team_ids"
+          },
+          {
+            "$ref": "#/components/parameters/schedule_v3_user_id"
           }
         ],
         "responses": {
@@ -68986,7 +71351,7 @@
           "Schedules_v3"
         ],
         "summary": "Update a schedule",
-        "description": "<!-- theme: info -->\n\n> **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**\n>\n> 1. **Update your automations** to use the V3 API for all new shift-based schedules\n> 2. **Keep the V2 endpoint** for your existing schedules\n>\n> An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. [Learn more](https://support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).\n\nUpdate schedule metadata (name, description, time zone). All fields are\noptional — only provided fields are updated.\n\nTo modify rotations or events, use their respective endpoints.\n\n**Rejected fields:** `rotations` and `escalation_policies` are not\naccepted and will result in a 400 error.\n",
+        "description": "<!-- theme: info -->\n\n> **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**\n>\n> 1. **Update your automations** to use the V3 API for all new shift-based schedules\n> 2. **Keep the V2 endpoint** for your existing schedules\n>\n> An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. [Learn more](https://support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).\n\nUpdate schedule metadata (name, description, time zone). `time_zone`\nis required; `name` and `description` are optional and keep their\ncurrent values when omitted.\n\nTo modify rotations or events, use their respective endpoints.\n\n**Rejected fields:** `rotations` and `escalation_policies` are not\naccepted and will result in a 400 error.\n",
         "operationId": "updateScheduleV3",
         "parameters": [
           {
@@ -69175,7 +71540,7 @@
           "Schedules_v3"
         ],
         "summary": "List custom shifts",
-        "description": "<!-- theme: info -->\n\n> **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**\n>\n> 1. **Update your automations** to use the V3 API for all new shift-based schedules\n> 2. **Keep the V2 endpoint** for your existing schedules\n>\n> An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. [Learn more](https://support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).\n\nRetrieve custom shifts for a schedule within a time range.\n\n**`since` and `until` are required.**\n",
+        "description": "<!-- theme: info -->\n\n> **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**\n>\n> 1. **Update your automations** to use the V3 API for all new shift-based schedules\n> 2. **Keep the V2 endpoint** for your existing schedules\n>\n> An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. [Learn more](https://support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).\n\nRetrieve custom shifts for a schedule within a time range.\n\n**`since` and `until` are required.**\n\nReturns every custom shift that overlaps the window.\n",
         "operationId": "listCustomShifts",
         "parameters": [
           {
@@ -69192,12 +71557,6 @@
           },
           {
             "$ref": "#/components/parameters/schedule_v3_overflow"
-          },
-          {
-            "$ref": "#/components/parameters/schedule_v3_limit"
-          },
-          {
-            "$ref": "#/components/parameters/schedule_v3_offset"
           }
         ],
         "responses": {
@@ -69216,15 +71575,6 @@
                       "items": {
                         "$ref": "#/components/schemas/CustomShift"
                       }
-                    },
-                    "limit": {
-                      "type": "integer"
-                    },
-                    "offset": {
-                      "type": "integer"
-                    },
-                    "more": {
-                      "type": "boolean"
                     }
                   }
                 },
@@ -69232,10 +71582,7 @@
                   "response": {
                     "summary": "Example response",
                     "value": {
-                      "custom_shifts": [],
-                      "limit": 25,
-                      "offset": 0,
-                      "more": false
+                      "custom_shifts": []
                     }
                   }
                 }
@@ -69437,6 +71784,7 @@
               },
               "example": {
                 "custom_shift": {
+                  "type": "custom_shift",
                   "start_time": "2025-03-15T10:00:00Z",
                   "end_time": "2025-03-15T18:00:00Z",
                   "assignments": [
@@ -69557,7 +71905,7 @@
           "Schedules_v3"
         ],
         "summary": "List overrides",
-        "description": "<!-- theme: info -->\n\n> **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**\n>\n> 1. **Update your automations** to use the V3 API for all new shift-based schedules\n> 2. **Keep the V2 endpoint** for your existing schedules\n>\n> An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. [Learn more](https://support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).\n\nRetrieve overrides for a schedule within a time range.\n\n**`since` and `until` are required.**\n",
+        "description": "<!-- theme: info -->\n\n> **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**\n>\n> 1. **Update your automations** to use the V3 API for all new shift-based schedules\n> 2. **Keep the V2 endpoint** for your existing schedules\n>\n> An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. [Learn more](https://support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).\n\nRetrieve overrides for a schedule within a time range.\n\n**`since` and `until` are required.**\n\nReturns every override that overlaps the window.\n",
         "operationId": "listOverrides",
         "parameters": [
           {
@@ -69574,12 +71922,6 @@
           },
           {
             "$ref": "#/components/parameters/schedule_v3_overflow"
-          },
-          {
-            "$ref": "#/components/parameters/schedule_v3_limit"
-          },
-          {
-            "$ref": "#/components/parameters/schedule_v3_offset"
           }
         ],
         "responses": {
@@ -69598,15 +71940,6 @@
                       "items": {
                         "$ref": "#/components/schemas/OverrideShift"
                       }
-                    },
-                    "limit": {
-                      "type": "integer"
-                    },
-                    "offset": {
-                      "type": "integer"
-                    },
-                    "more": {
-                      "type": "boolean"
                     }
                   }
                 },
@@ -69614,10 +71947,7 @@
                   "response": {
                     "summary": "Example response",
                     "value": {
-                      "overrides": [],
-                      "limit": 25,
-                      "offset": 0,
-                      "more": false
+                      "overrides": []
                     }
                   }
                 }
@@ -69788,7 +72118,7 @@
           "Schedules_v3"
         ],
         "summary": "Update an override",
-        "description": "<!-- theme: info -->\n\n> **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**\n>\n> 1. **Update your automations** to use the V3 API for all new shift-based schedules\n> 2. **Keep the V2 endpoint** for your existing schedules\n>\n> An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. [Learn more](https://support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).\n\nUpdate an existing override.\n",
+        "description": "<!-- theme: info -->\n\n> **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**\n>\n> 1. **Update your automations** to use the V3 API for all new shift-based schedules\n> 2. **Keep the V2 endpoint** for your existing schedules\n>\n> An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. [Learn more](https://support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).\n\nUpdate an existing override.\n\nOnce the override has started, only `end_time` can be changed.\n",
         "operationId": "updateOverride",
         "parameters": [
           {
@@ -69807,8 +72137,13 @@
               },
               "example": {
                 "override": {
+                  "type": "override_shift",
                   "start_time": "2025-03-15T10:00:00Z",
                   "end_time": "2025-03-15T18:00:00Z",
+                  "overridden_member": {
+                    "type": "user_member",
+                    "user_id": "PUSER123"
+                  },
                   "overriding_member": {
                     "type": "user_member",
                     "user_id": "PUSER789"
@@ -69914,7 +72249,7 @@
             "$ref": "#/components/parameters/schedule_v3_id"
           },
           {
-            "$ref": "#/components/parameters/schedule_v3_limit"
+            "$ref": "#/components/parameters/schedule_v3_limit_rotations_events"
           },
           {
             "$ref": "#/components/parameters/schedule_v3_offset"
@@ -70047,12 +72382,6 @@
           },
           {
             "$ref": "#/components/parameters/schedule_v3_rotation_id"
-          },
-          {
-            "$ref": "#/components/parameters/schedule_v3_since"
-          },
-          {
-            "$ref": "#/components/parameters/schedule_v3_until"
           }
         ],
         "responses": {
@@ -70146,7 +72475,7 @@
             "$ref": "#/components/parameters/schedule_v3_rotation_id"
           },
           {
-            "$ref": "#/components/parameters/schedule_v3_limit"
+            "$ref": "#/components/parameters/schedule_v3_limit_rotations_events"
           },
           {
             "$ref": "#/components/parameters/schedule_v3_offset"
@@ -70349,12 +72678,6 @@
           },
           {
             "$ref": "#/components/parameters/schedule_v3_event_id"
-          },
-          {
-            "$ref": "#/components/parameters/schedule_v3_since"
-          },
-          {
-            "$ref": "#/components/parameters/schedule_v3_until"
           }
         ],
         "responses": {
@@ -70422,17 +72745,58 @@
               "examples": {
                 "extendActive": {
                   "summary": "Extend an active event's end date",
+                  "description": "Send the full event. Only `effective_until` differs from\nthe current values.\n",
                   "value": {
                     "event": {
-                      "effective_until": "2025-09-01T00:00:00Z"
+                      "name": "Weekly On-Call",
+                      "start_time": {
+                        "date_time": "2025-03-03T09:00:00Z",
+                        "time_zone": "America/New_York"
+                      },
+                      "end_time": {
+                        "date_time": "2025-03-10T09:00:00Z",
+                        "time_zone": "America/New_York"
+                      },
+                      "effective_since": "2025-03-03T00:00:00Z",
+                      "effective_until": "2025-09-01T00:00:00Z",
+                      "recurrence": [
+                        "RRULE:FREQ=WEEKLY"
+                      ],
+                      "assignment_strategy": {
+                        "type": "rotating_member_assignment_strategy",
+                        "shifts_per_member": 1,
+                        "members": [
+                          {
+                            "type": "user_member",
+                            "user_id": "PUSER123"
+                          },
+                          {
+                            "type": "user_member",
+                            "user_id": "PUSER456"
+                          }
+                        ]
+                      }
                     }
                   }
                 },
                 "updateFuture": {
                   "summary": "Update a future event",
+                  "description": "Send the full event. `name` and `assignment_strategy`\ndiffer from the current values.\n",
                   "value": {
                     "event": {
                       "name": "Updated Weekly On-Call",
+                      "start_time": {
+                        "date_time": "2025-10-06T09:00:00Z",
+                        "time_zone": "America/New_York"
+                      },
+                      "end_time": {
+                        "date_time": "2025-10-13T09:00:00Z",
+                        "time_zone": "America/New_York"
+                      },
+                      "effective_since": "2025-10-06T00:00:00Z",
+                      "recurrence": [
+                        "RRULE:FREQ=WEEKLY"
+                      ],
                       "assignment_strategy": {
                         "type": "rotating_member_assignment_strategy",
                         "shifts_per_member": 1,
