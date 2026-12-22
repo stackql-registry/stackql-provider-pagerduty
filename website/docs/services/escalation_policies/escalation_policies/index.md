@@ -240,8 +240,8 @@ The following methods are available for this resource:
     <td>Creates a new escalation policy. At least one escalation rule must be provided.&lt;br /&gt;&lt;br /&gt;Escalation policies define which user should be alerted at which time.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#escalation-policies)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `escalation_policies.write`&lt;br /&gt;</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-escalation_policy"><code>escalation_policy</code></a></td>
     <td></td>
     <td>Updates an existing escalation policy and rules.&lt;br /&gt;&lt;br /&gt;Escalation policies define which user should be alerted at which time.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#escalation-policies)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `escalation_policies.write`&lt;br /&gt;</td>
@@ -460,20 +460,20 @@ escalation_policy
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates an existing escalation policy and rules.&lt;br /&gt;&lt;br /&gt;Escalation policies define which user should be alerted at which time.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#escalation-policies)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `escalation_policies.write`&lt;br /&gt;
 
 ```sql
-UPDATE pagerduty.escalation_policies.escalation_policies
+REPLACE pagerduty.escalation_policies.escalation_policies
 SET 
 escalation_policy = '{{ escalation_policy }}'
 WHERE 

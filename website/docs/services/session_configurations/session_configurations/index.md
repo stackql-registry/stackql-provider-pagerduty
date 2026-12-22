@@ -94,8 +94,8 @@ The following methods are available for this resource:
     <td>Retrieves session configurations for a PagerDuty account. Returns an array containing&lt;br /&gt;the requested configurations. If a specific type is requested, the array contains one item.&lt;br /&gt;If no type is specified, the array contains all available configurations (mobile and web).&lt;br /&gt;If no configurations exist, a 404 Not Found error will be returned.&lt;br /&gt;&lt;br /&gt;A Session Configuration needs to be created before it can be retrieved and used.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `session_configurations.read`&lt;br /&gt;</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-type"><code>type</code></a>, <a href="#parameter-session_configuration"><code>session_configuration</code></a></td>
     <td></td>
     <td>Creates or updates session configurations for a PagerDuty Account. The configurations will take effect immediately for new sessions, while existing sessions for the specified `types` are immediately revoked.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `session_configurations.write`&lt;br /&gt;</td>
@@ -161,20 +161,20 @@ WHERE type = '{{ type }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Creates or updates session configurations for a PagerDuty Account. The configurations will take effect immediately for new sessions, while existing sessions for the specified `types` are immediately revoked.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `session_configurations.write`&lt;br /&gt;
 
 ```sql
-UPDATE pagerduty.session_configurations.session_configurations
+REPLACE pagerduty.session_configurations.session_configurations
 SET 
 session_configuration = '{{ session_configuration }}'
 WHERE 

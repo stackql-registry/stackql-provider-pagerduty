@@ -104,8 +104,8 @@ The following methods are available for this resource:
     <td>Search SRE Agent memories for the account.&lt;br /&gt;&lt;br /&gt;Memories are knowledge learned by the SRE Agent, including service runbooks, service profiles,&lt;br /&gt;incident playbooks, and incident summaries. Filter by service ID, incident ID, or memory type to retrieve&lt;br /&gt;relevant memories.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident.read`&lt;br /&gt;</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-memory"><code>memory</code></a></td>
     <td></td>
     <td>Update an existing SRE Agent memory. Changes to the runbook may not update in a currently ongoing conversation, but will be available to new conversations. To modify the runbook for an in progress conversation update the runbook via the agent instead.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `sre_agent.write`&lt;br /&gt;</td>
@@ -191,20 +191,20 @@ AND type = '{{ type }}'
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update an existing SRE Agent memory. Changes to the runbook may not update in a currently ongoing conversation, but will be available to new conversations. To modify the runbook for an in progress conversation update the runbook via the agent instead.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `sre_agent.write`&lt;br /&gt;
 
 ```sql
-UPDATE pagerduty.sre_agent.memories
+REPLACE pagerduty.sre_agent.memories
 SET 
 memory = '{{ memory }}'
 WHERE 

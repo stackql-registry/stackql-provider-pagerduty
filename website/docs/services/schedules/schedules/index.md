@@ -260,8 +260,8 @@ The following methods are available for this resource:
     <td>Create a new on-call schedule.&lt;br /&gt;&lt;br /&gt;A Schedule determines the time periods that users are On-Call.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#schedules)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `schedules.write`&lt;br /&gt;</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-schedule"><code>schedule</code></a></td>
     <td><a href="#parameter-overflow"><code>overflow</code></a></td>
     <td>Update an existing on-call schedule.&lt;br /&gt;&lt;br /&gt;A Schedule determines the time periods that users are On-Call.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#schedules)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `schedules.write`&lt;br /&gt;</td>
@@ -550,20 +550,20 @@ schedule
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update an existing on-call schedule.&lt;br /&gt;&lt;br /&gt;A Schedule determines the time periods that users are On-Call.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#schedules)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `schedules.write`&lt;br /&gt;
 
 ```sql
-UPDATE pagerduty.schedules.schedules
+REPLACE pagerduty.schedules.schedules
 SET 
 schedule = '{{ schedule }}'
 WHERE 

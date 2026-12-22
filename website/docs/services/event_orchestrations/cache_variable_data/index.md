@@ -89,8 +89,8 @@ The following methods are available for this resource:
     <td>Get the data for an `external_data` type Cache Variable on a Global Orchestration.&lt;br /&gt;&lt;br /&gt;Use External Data type Cache Variables to store string, number, or boolean values via a dedicated API endpoint. These stored values can then be used in conditions or actions in Event Orchestration rules.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;Knowledge Base&#93;(https:​//support.pagerduty.com/main/docs/event-orchestration-cache-variables)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `event_orchestrations.read`&lt;br /&gt;</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-cache_variable_id"><code>cache_variable_id</code></a>, <a href="#parameter-cache_variable_data"><code>cache_variable_data</code></a></td>
     <td></td>
     <td>Update data for an `external_data` type Cache Variable on a Global Event Orchestration&lt;br /&gt;&lt;br /&gt;Use External Data type Cache Variables to store string, number, or boolean values via a dedicated API endpoint. These stored values can then be used in conditions or actions in Event Orchestration rules.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;Knowledge Base&#93;(https:​//support.pagerduty.com/main/docs/event-orchestration-cache-variables)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `event_orchestrations.write`&lt;br /&gt;</td>
@@ -156,20 +156,20 @@ AND cache_variable_id = '{{ cache_variable_id }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update data for an `external_data` type Cache Variable on a Global Event Orchestration&lt;br /&gt;&lt;br /&gt;Use External Data type Cache Variables to store string, number, or boolean values via a dedicated API endpoint. These stored values can then be used in conditions or actions in Event Orchestration rules.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;Knowledge Base&#93;(https:​//support.pagerduty.com/main/docs/event-orchestration-cache-variables)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `event_orchestrations.write`&lt;br /&gt;
 
 ```sql
-UPDATE pagerduty.event_orchestrations.cache_variable_data
+REPLACE pagerduty.event_orchestrations.cache_variable_data
 SET 
 cache_variable_data = '{{ cache_variable_data }}'
 WHERE 

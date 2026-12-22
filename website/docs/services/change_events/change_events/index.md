@@ -240,8 +240,8 @@ The following methods are available for this resource:
     <td>Sending Change Events is documented as part of the V2 Events API. See &#91;`Send Change Event`&#93;(https:​//developer.pagerduty.com/api-reference/b3A6Mjc0ODI2Ng-send-change-events-to-the-pager-duty-events-api).&lt;br /&gt;</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-change_event"><code>change_event</code></a></td>
     <td></td>
     <td>Update an existing Change Event&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `change_events.write`&lt;br /&gt;</td>
@@ -404,20 +404,20 @@ SELECT
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update an existing Change Event&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `change_events.write`&lt;br /&gt;
 
 ```sql
-UPDATE pagerduty.change_events.change_events
+REPLACE pagerduty.change_events.change_events
 SET 
 change_event = '{{ change_event }}'
 WHERE 

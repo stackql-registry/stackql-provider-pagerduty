@@ -205,8 +205,8 @@ The following methods are available for this resource:
     <td>&lt;!-- theme: info --&gt;&lt;br /&gt;&lt;br /&gt;&gt; **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**&lt;br /&gt;&gt;&lt;br /&gt;&gt; 1. **Update your automations** to use the V3 API for all new shift-based schedules&lt;br /&gt;&gt; 2. **Keep the V2 endpoint** for your existing schedules&lt;br /&gt;&gt;&lt;br /&gt;&gt; An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. &#91;Learn more&#93;(https:​//support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).&lt;br /&gt;&lt;br /&gt;Create a new on-call schedule with basic metadata. Rotations and events&lt;br /&gt;must be added via separate API calls after creation.&lt;br /&gt;&lt;br /&gt;**Rejected fields:** `rotations` and `escalation_policies` are not&lt;br /&gt;accepted in the request body and will result in a 400 error.&lt;br /&gt;</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-schedule"><code>schedule</code></a></td>
     <td></td>
     <td>&lt;!-- theme: info --&gt;&lt;br /&gt;&lt;br /&gt;&gt; **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**&lt;br /&gt;&gt;&lt;br /&gt;&gt; 1. **Update your automations** to use the V3 API for all new shift-based schedules&lt;br /&gt;&gt; 2. **Keep the V2 endpoint** for your existing schedules&lt;br /&gt;&gt;&lt;br /&gt;&gt; An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. &#91;Learn more&#93;(https:​//support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).&lt;br /&gt;&lt;br /&gt;Update schedule metadata (name, description, time zone). `time_zone`&lt;br /&gt;is required; `name` and `description` are optional and keep their&lt;br /&gt;current values when omitted.&lt;br /&gt;&lt;br /&gt;To modify rotations or events, use their respective endpoints.&lt;br /&gt;&lt;br /&gt;**Rejected fields:** `rotations` and `escalation_policies` are not&lt;br /&gt;accepted and will result in a 400 error.&lt;br /&gt;</td>
@@ -403,20 +403,20 @@ schedule
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 &lt;!-- theme: info --&gt;&lt;br /&gt;&lt;br /&gt;&gt; **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**&lt;br /&gt;&gt;&lt;br /&gt;&gt; 1. **Update your automations** to use the V3 API for all new shift-based schedules&lt;br /&gt;&gt; 2. **Keep the V2 endpoint** for your existing schedules&lt;br /&gt;&gt;&lt;br /&gt;&gt; An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. &#91;Learn more&#93;(https:​//support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).&lt;br /&gt;&lt;br /&gt;Update schedule metadata (name, description, time zone). `time_zone`&lt;br /&gt;is required; `name` and `description` are optional and keep their&lt;br /&gt;current values when omitted.&lt;br /&gt;&lt;br /&gt;To modify rotations or events, use their respective endpoints.&lt;br /&gt;&lt;br /&gt;**Rejected fields:** `rotations` and `escalation_policies` are not&lt;br /&gt;accepted and will result in a 400 error.&lt;br /&gt;
 
 ```sql
-UPDATE pagerduty.schedules_v3.schedules
+REPLACE pagerduty.schedules_v3.schedules
 SET 
 schedule = '{{ schedule }}'
 WHERE 

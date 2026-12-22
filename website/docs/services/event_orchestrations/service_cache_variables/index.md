@@ -110,8 +110,8 @@ The following methods are available for this resource:
     <td>Create a Cache Variable for a Service Event Orchestration.&lt;br /&gt;&lt;br /&gt;Cache Variables allow you to store event data on an Event Orchestration, which can then be used in Event Orchestration rules as part of conditions or actions.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#event-orchestrations)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-cache_variable_id"><code>cache_variable_id</code></a>, <a href="#parameter-cache_variable"><code>cache_variable</code></a></td>
     <td></td>
     <td>Update a Cache Variable for a Service Event Orchestration.&lt;br /&gt;&lt;br /&gt;Cache Variables allow you to store event data on an Event Orchestration, which can then be used in Event Orchestration rules as part of conditions or actions.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#event-orchestrations)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;</td>
@@ -231,20 +231,20 @@ cache_variable
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a Cache Variable for a Service Event Orchestration.&lt;br /&gt;&lt;br /&gt;Cache Variables allow you to store event data on an Event Orchestration, which can then be used in Event Orchestration rules as part of conditions or actions.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#event-orchestrations)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;
 
 ```sql
-UPDATE pagerduty.event_orchestrations.service_cache_variables
+REPLACE pagerduty.event_orchestrations.service_cache_variables
 SET 
 cache_variable = '{{ cache_variable }}'
 WHERE 

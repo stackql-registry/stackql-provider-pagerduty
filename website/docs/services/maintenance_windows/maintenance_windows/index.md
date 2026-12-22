@@ -230,8 +230,8 @@ The following methods are available for this resource:
     <td>Create a new maintenance window for the specified services. No new incidents will be created for a service that is in maintenance.&lt;br /&gt;&lt;br /&gt;A Maintenance Window is used to temporarily disable one or more Services for a set period of time.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#maintenance-windows)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-maintenance_window"><code>maintenance_window</code></a></td>
     <td></td>
     <td>Update an existing maintenance window.&lt;br /&gt;&lt;br /&gt;A Maintenance Window is used to temporarily disable one or more Services for a set period of time.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#maintenance-windows)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;</td>
@@ -448,20 +448,20 @@ maintenance_window
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update an existing maintenance window.&lt;br /&gt;&lt;br /&gt;A Maintenance Window is used to temporarily disable one or more Services for a set period of time.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#maintenance-windows)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;
 
 ```sql
-UPDATE pagerduty.maintenance_windows.maintenance_windows
+REPLACE pagerduty.maintenance_windows.maintenance_windows
 SET 
 maintenance_window = '{{ maintenance_window }}'
 WHERE 

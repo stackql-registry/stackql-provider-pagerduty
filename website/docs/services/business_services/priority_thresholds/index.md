@@ -87,8 +87,8 @@ The following methods are available for this resource:
     <td>Retrieves the priority threshold information for an account.  Currently, there is a `global_threshold` that can be set for the account.  Incidents that have a priority meeting or exceeding this threshold will be considered impacting on any Business Service that depends on the Service to which the Incident belongs.&lt;br /&gt;Scoped OAuth requires: `services.read`&lt;br /&gt;</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-global_threshold"><code>global_threshold</code></a></td>
     <td></td>
     <td>Set the Account-level priority threshold for Business Service.&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;</td>
@@ -142,20 +142,20 @@ FROM pagerduty.business_services.priority_thresholds
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Set the Account-level priority threshold for Business Service.&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;
 
 ```sql
-UPDATE pagerduty.business_services.priority_thresholds
+REPLACE pagerduty.business_services.priority_thresholds
 SET 
 global_threshold = '{{ global_threshold }}'
 WHERE 

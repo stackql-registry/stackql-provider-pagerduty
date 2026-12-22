@@ -5,7 +5,7 @@ Four layers, cheapest first. The first three need no PagerDuty account and run i
 | Layer | Command | What it proves |
 |---|---|---|
 | Offline validation | `make test-offline` | The generated documents load: 45 services, the expected resources and methods, `DESCRIBE` resolves nested schemas, cursor pagination and pushdown blocks are present, headers are optional, the auth block is right |
-| Integration (mock API) | `make test-integration` | Row-level results against an in-process mock of the REST API: the `Token token=` auth header, plural/singular key unwrapping, array query parameters (`"statuses[]"`), cursor pagination across pages, `LIMIT` pushdown, a team INSERT / UPDATE / DELETE lifecycle with the `{team: {...}}` wire body, team membership via PUT-as-INSERT, an incident INSERT carrying the `"From"` header, `EXEC snooze` with `@@json`, a POST-based analytics SELECT with a `filters` body, the 404 envelope |
+| Integration (mock API) | `make test-integration` | Row-level results against an in-process mock of the REST API: the `Token token=` auth header, plural/singular key unwrapping, array query parameters (`"statuses[]"`), cursor pagination across pages, `LIMIT` pushdown, a team INSERT / REPLACE / DELETE lifecycle with the `{team: {...}}` wire body, team membership via PUT-as-INSERT, an incident INSERT carrying the `"From"` header, `EXEC snooze` with `@@json`, a POST-based analytics SELECT with a `filters` body, the 404 envelope |
 | Meta routes | `make test-meta` | Every `SHOW` / `DESCRIBE` route over a local wire server (45 services, 166 resources, 473 methods) |
 | Smoke (live) | `make smoke`, `make smoke-live` | The manifest below against a real account |
 

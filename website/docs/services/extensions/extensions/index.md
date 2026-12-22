@@ -220,8 +220,8 @@ The following methods are available for this resource:
     <td>Create a new Extension.&lt;br /&gt;&lt;br /&gt;Extensions are representations of Extension Schema objects that are attached to Services.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#extensions)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `extensions.write`&lt;br /&gt;</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-extension"><code>extension</code></a></td>
     <td></td>
     <td>Update an existing extension.&lt;br /&gt;&lt;br /&gt;Extensions are representations of Extension Schema objects that are attached to Services.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#extensions)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `extensions.write`&lt;br /&gt;</td>
@@ -420,20 +420,20 @@ extension
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update an existing extension.&lt;br /&gt;&lt;br /&gt;Extensions are representations of Extension Schema objects that are attached to Services.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#extensions)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `extensions.write`&lt;br /&gt;
 
 ```sql
-UPDATE pagerduty.extensions.extensions
+REPLACE pagerduty.extensions.extensions
 SET 
 extension = '{{ extension }}'
 WHERE 

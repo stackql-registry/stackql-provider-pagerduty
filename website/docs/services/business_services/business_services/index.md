@@ -200,8 +200,8 @@ The following methods are available for this resource:
     <td>Create a new Business Service.&lt;br /&gt;&lt;br /&gt;Business services model capabilities that span multiple technical services and that may be owned by several different teams.&lt;br /&gt;&lt;br /&gt;There is a limit of 5,000 business services per account. If the limit is reached, the API will respond with an error.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#business-services)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
     <td>Update an existing Business Service. NOTE that this endpoint also accepts the PATCH verb.&lt;br /&gt;&lt;br /&gt;Business services model capabilities that span multiple technical services and that may be owned by several different teams.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#business-services)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;</td>
@@ -350,20 +350,20 @@ business_service
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update an existing Business Service. NOTE that this endpoint also accepts the PATCH verb.&lt;br /&gt;&lt;br /&gt;Business services model capabilities that span multiple technical services and that may be owned by several different teams.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#business-services)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;
 
 ```sql
-UPDATE pagerduty.business_services.business_services
+REPLACE pagerduty.business_services.business_services
 SET 
 business_service = '{{ business_service }}'
 WHERE 

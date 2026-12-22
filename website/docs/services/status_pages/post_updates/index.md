@@ -226,8 +226,8 @@ The following methods are available for this resource:
     <td>Create a Post Update for a Post by Post ID.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_pages.write`&lt;br /&gt;</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-post_id"><code>post_id</code></a>, <a href="#parameter-post_update_id"><code>post_update_id</code></a>, <a href="#parameter-post_update"><code>post_update</code></a></td>
     <td></td>
     <td>Update a Post Update for a Post by Post ID and Post Update ID.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_pages.write`&lt;br /&gt;</td>
@@ -429,20 +429,20 @@ post_update
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a Post Update for a Post by Post ID and Post Update ID.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_pages.write`&lt;br /&gt;
 
 ```sql
-UPDATE pagerduty.status_pages.post_updates
+REPLACE pagerduty.status_pages.post_updates
 SET 
 post_update = '{{ post_update }}'
 WHERE 

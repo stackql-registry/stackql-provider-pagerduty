@@ -190,8 +190,8 @@ The following methods are available for this resource:
     <td>Create a new OAuth client for webhook subscriptions. The client credentials will be validated by attempting to obtain an access token before creation.&lt;br /&gt;&lt;br /&gt;Requires admin or owner role permissions.&lt;br /&gt;&lt;br /&gt;Maximum of 10 OAuth clients per account.&lt;br /&gt;</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-oauth_client"><code>oauth_client</code></a></td>
     <td></td>
     <td>Update an existing OAuth client. Any change will trigger token validation with the OAuth server.&lt;br /&gt;&lt;br /&gt;Requires admin or owner role permissions.&lt;br /&gt;</td>
@@ -319,20 +319,20 @@ oauth_client
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update an existing OAuth client. Any change will trigger token validation with the OAuth server.&lt;br /&gt;&lt;br /&gt;Requires admin or owner role permissions.&lt;br /&gt;
 
 ```sql
-UPDATE pagerduty.webhooks.oauth_clients
+REPLACE pagerduty.webhooks.oauth_clients
 SET 
 oauth_client = '{{ oauth_client }}'
 WHERE 

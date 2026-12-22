@@ -240,8 +240,8 @@ The following methods are available for this resource:
     <td>Creates a new Custom Field for Services, along with the Field Options if provided.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.write`&lt;br /&gt;</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-field_id"><code>field_id</code></a>, <a href="#parameter-field"><code>field</code></a></td>
     <td></td>
     <td>Update a Custom Field for Services.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.write`&lt;br /&gt;</td>
@@ -392,20 +392,20 @@ field
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a Custom Field for Services.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.write`&lt;br /&gt;
 
 ```sql
-UPDATE pagerduty.custom_fields.service_fields
+REPLACE pagerduty.custom_fields.service_fields
 SET 
 field = '{{ field }}'
 WHERE 

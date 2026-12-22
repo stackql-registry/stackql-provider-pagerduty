@@ -140,8 +140,8 @@ The following methods are available for this resource:
     <td>Create an Integration associated with this Event Orchestration.&lt;br /&gt;&lt;br /&gt;You can then use the Routing Key from this new Integration to send events to PagerDuty!&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#event-orchestrations)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `event_orchestrations.write`&lt;br /&gt;</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-integration_id"><code>integration_id</code></a>, <a href="#parameter-integration"><code>integration</code></a></td>
     <td></td>
     <td>Update an Integration associated with this Event Orchestrations.&lt;br /&gt;&lt;br /&gt;You can use the Routing Key from this Integration to send events to PagerDuty!&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#event-orchestrations)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `event_orchestrations.write`&lt;br /&gt;</td>
@@ -273,20 +273,20 @@ integration
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update an Integration associated with this Event Orchestrations.&lt;br /&gt;&lt;br /&gt;You can use the Routing Key from this Integration to send events to PagerDuty!&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#event-orchestrations)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `event_orchestrations.write`&lt;br /&gt;
 
 ```sql
-UPDATE pagerduty.event_orchestrations.integrations
+REPLACE pagerduty.event_orchestrations.integrations
 SET 
 integration = '{{ integration }}'
 WHERE 

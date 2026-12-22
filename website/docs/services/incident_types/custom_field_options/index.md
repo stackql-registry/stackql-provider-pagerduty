@@ -160,8 +160,8 @@ The following methods are available for this resource:
     <td>Create a field option for a custom field.&lt;br /&gt;&lt;br /&gt;Custom Fields (CF) are a feature which will allow customers to extend Incidents with their own custom data,&lt;br /&gt;to provide additional context and support features such as customized filtering, search and analytics.&lt;br /&gt;Custom Fields can be applied to different incident types.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.write`&lt;br /&gt;</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-type_id_or_name"><code>type_id_or_name</code></a>, <a href="#parameter-field_option_id"><code>field_option_id</code></a>, <a href="#parameter-field_id"><code>field_id</code></a>, <a href="#parameter-field_option"><code>field_option</code></a></td>
     <td></td>
     <td>Update a field option for a custom field.&lt;br /&gt;&lt;br /&gt;Custom Fields (CF) are a feature which will allow customers to extend Incidents with their own custom data,&lt;br /&gt;to provide additional context and support features such as customized filtering, search and analytics.&lt;br /&gt;Custom Fields can be applied to different incident types.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.write`&lt;br /&gt;</td>
@@ -306,20 +306,20 @@ field_option
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update a field option for a custom field.&lt;br /&gt;&lt;br /&gt;Custom Fields (CF) are a feature which will allow customers to extend Incidents with their own custom data,&lt;br /&gt;to provide additional context and support features such as customized filtering, search and analytics.&lt;br /&gt;Custom Fields can be applied to different incident types.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.write`&lt;br /&gt;
 
 ```sql
-UPDATE pagerduty.incident_types.custom_field_options
+REPLACE pagerduty.incident_types.custom_field_options
 SET 
 field_option = '{{ field_option }}'
 WHERE 

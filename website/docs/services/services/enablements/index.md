@@ -99,8 +99,8 @@ The following methods are available for this resource:
     <td>List all feature enablement settings for a service. Currently, only the `aiops` enablement is supported.&lt;br /&gt;&lt;br /&gt;For any account with the AIOps product addon, every service will have AIOps features enabled by default.&lt;br /&gt;&lt;br /&gt;**Warning conditions**:&lt;br /&gt;- If the account is not entitled to use AIOps features, a warning will be returned alongside the enablement data.&lt;br /&gt;&lt;br /&gt;For PDRP customers, this feature is branded **Signal Intelligence** in the PagerDuty product UI. The API field names and values (e.g. `aiops`) are unchanged.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.read`&lt;br /&gt;</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-feature_name"><code>feature_name</code></a>, <a href="#parameter-enablement"><code>enablement</code></a></td>
     <td></td>
     <td>Update the feature enablement setting for a specific product addon on a service. This setting controls enabling or disabling the set of features contained within the addon.&lt;br /&gt;Currently, only `aiops` is supported as a valid feature enablement.&lt;br /&gt;&lt;br /&gt;**Warning conditions**:&lt;br /&gt;- If the account is not entitled to use AIOps features, the setting will be updated, but a warning will be returned.&lt;br /&gt;&lt;br /&gt;For PDRP customers, this feature is branded **Signal Intelligence** in the PagerDuty product UI. The API field names and values (e.g. `aiops`) are unchanged.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;</td>
@@ -160,20 +160,20 @@ WHERE id = '{{ id }}' -- required
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update the feature enablement setting for a specific product addon on a service. This setting controls enabling or disabling the set of features contained within the addon.&lt;br /&gt;Currently, only `aiops` is supported as a valid feature enablement.&lt;br /&gt;&lt;br /&gt;**Warning conditions**:&lt;br /&gt;- If the account is not entitled to use AIOps features, the setting will be updated, but a warning will be returned.&lt;br /&gt;&lt;br /&gt;For PDRP customers, this feature is branded **Signal Intelligence** in the PagerDuty product UI. The API field names and values (e.g. `aiops`) are unchanged.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;
 
 ```sql
-UPDATE pagerduty.services.enablements
+REPLACE pagerduty.services.enablements
 SET 
 enablement = '{{ enablement }}'
 WHERE 

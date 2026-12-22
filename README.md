@@ -8,7 +8,7 @@ Provider docs: [pagerduty-provider.stackql.io](https://pagerduty-provider.stackq
 
 - **Terraform-parity authentication.** A REST API token (User API token or account-level General Access key) read from `PAGERDUTY_TOKEN` - the variable the Terraform PagerDuty provider uses - and sent as `Authorization: Token token=...` (provider config `{"auth": {"type": "api_key", "valuePrefix": "Token token=", "credentialsenvvar": "PAGERDUTY_TOKEN"}}`).
 - **Fixed US server.** `https://api.pagerduty.com`. The EU service region is not addressable in this release: any-sdk treats a server variable as a required parameter unless it is resolved from an environment variable, which would break zero-configuration use for US accounts. See NOTES.md section 8 for the reasoning and the core follow-up.
-- **Wrapper-shaped bodies, snake_case wire.** PagerDuty bodies wrap the entity (`{"team": {...}}`); INSERT and UPDATE take the wrapper as a JSON string in the wrapper column (`--naive-req-body-translate`). The API is already snake_case, so no casing engine is needed. Array query parameters keep their bracketed wire names and are double-quoted in SQL: `WHERE "statuses[]" = 'triggered'`.
+- **Wrapper-shaped bodies, snake_case wire.** PagerDuty bodies wrap the entity (`{"team": {...}}`); INSERT and REPLACE take the wrapper as a JSON string in the wrapper column (`--naive-req-body-translate`). The API is already snake_case, so no casing engine is needed. Array query parameters keep their bracketed wire names and are double-quoted in SQL: `WHERE "statuses[]" = 'triggered'`.
 - **The `From` header.** PagerDuty attributes incident, note, snooze, status update, escalation policy, maintenance window and user writes to a person; with an account-level key the `From` header must carry a user's email. `from` is a reserved word in the StackQL grammar, so the parameter is double-quoted: `INSERT INTO pagerduty.incidents.incidents (incident, "From") SELECT '{...}', 'user@example.com'`.
 - **Cursor pagination configured; offset pagination documented.** The 22 cursor-paginated collections (audit records, automation actions, workflow integrations, post-incident reviews, ...) are traversed automatically. The 47 classic `offset`/`limit` collections cannot be traversed by any-sdk today (no offset algorithm); they return one page of up to 100 rows and take `limit` / `offset` in the WHERE clause. A SQL `LIMIT` is pushed down to `limit`.
 - **Durable mappings.** `provider-dev/config/all_services.csv` records every operation's resource, method, SQL verb and object key and is committed. `make check-mappings` fails when a spec refresh would change a previously mapped operation, so a resource or method rename between releases is always a reviewed decision.
@@ -83,7 +83,8 @@ Mapping conventions (rules in `provider-dev/scripts/map_operations.mjs`):
 | GET collection (`{<key>: [...]}`) | `SELECT` | `<resource>.list`, objectKey `$.<key>` |
 | GET single (`{<key>: {...}}`) | `SELECT` | `<resource>.get`, objectKey `$.<key>` |
 | POST create | `INSERT` | `<resource>.create` |
-| PUT / PATCH update | `UPDATE` | `<resource>.update` |
+| PATCH update | `UPDATE` | `<resource>.update` |
+| PUT update (fleet rule: PUT is `REPLACE`) | `REPLACE` | `<resource>.replace` |
 | DELETE | `DELETE` | `<resource>.delete` |
 | POST action segment (snooze, render, preview, enable, ping, convert, migrate, dismiss, accept, unsubscribe, change_tags, associate, ...) | `EXEC` | `<parent>.<action>` |
 | PUT command segment (merge, cancel, channel) | `EXEC` | `<parent>.<command>` |
@@ -91,7 +92,7 @@ Mapping conventions (rules in `provider-dev/scripts/map_operations.mjs`):
 | Analytics POST reads | `SELECT` | `<metric>.list`, objectKey `$.data` |
 | Team membership PUT / DELETE | `INSERT` / `DELETE` | `teams.members.add` / `remove` |
 
-Resource names are plural snake_case derived from the path (scoping pairs stripped, intermediate segments singularized); explicit overrides live in `RESOURCE_RULES` / `METHOD_RULES`. Result: 45 services, 166 resources, 473 methods - 230 `SELECT`, 74 `INSERT`, 72 `UPDATE`, 69 `DELETE`, 28 `EXEC`.
+Resource names are plural snake_case derived from the path (scoping pairs stripped, intermediate segments singularized); explicit overrides live in `RESOURCE_RULES` / `METHOD_RULES`. Result: 45 services, 166 resources, 473 methods - 230 `SELECT`, 74 `INSERT`, 1 `UPDATE`, 71 `REPLACE`, 69 `DELETE`, 28 `EXEC`.
 
 ## 3. Normalize the service specs
 
@@ -117,7 +118,7 @@ make test              # test-offline + test-integration + test-meta
 ```
 
 - `make test-offline` - `SHOW` / `DESCRIBE` against the local file registry: the 45 services, representative resources and methods, nested-schema resolution, pagination and pushdown blocks, optional headers, the auth block (35 checks).
-- `make test-integration` - row-level tests against an in-process mock of the REST API (`tests/integration/`): the `Token token=` header and the 401 failure mode, plural/singular unwrapping, `"statuses[]"` filters, cursor pagination across pages, `LIMIT` pushdown, a team INSERT / UPDATE / DELETE lifecycle with the `{team: {...}}` body, team membership add/remove, an incident INSERT with `"From"`, `EXEC snooze` with `@@json`, an analytics POST-based SELECT with a `filters` body, the IP allow list read without an early-access header, the 404 envelope (45 checks).
+- `make test-integration` - row-level tests against an in-process mock of the REST API (`tests/integration/`): the `Token token=` header and the 401 failure mode, plural/singular unwrapping, `"statuses[]"` filters, cursor pagination across pages, `LIMIT` pushdown, a team INSERT / REPLACE / DELETE lifecycle with the `{team: {...}}` body, team membership add/remove, an incident INSERT with `"From"`, `EXEC snooze` with `@@json`, an analytics POST-based SELECT with a `filters` body, the IP allow list read without an early-access header, the 404 envelope (45 checks).
 - `make test-meta` - every `SHOW` / `DESCRIBE` route over a local wire server (45 services, 166 resources, 473 methods, 230 selectable).
 
 ### Smoke tests (live)

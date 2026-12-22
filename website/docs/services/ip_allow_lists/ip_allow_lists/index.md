@@ -160,8 +160,8 @@ The following methods are available for this resource:
     <td>Create the account's IP allow list.&lt;br /&gt;&lt;br /&gt;`targets` is required. A `400` is returned when `targets` is missing or empty, contains duplicates, or contains a value other than `web` or `mobile`.&lt;br /&gt;&lt;br /&gt;Only Account Owners, Global Admins, and Account API Keys can call this endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `ip_allow_lists.write`&lt;br /&gt;</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-ip_allow_list"><code>ip_allow_list</code></a></td>
     <td></td>
     <td>Update the IP allow list with the given `id`. Updates are applied per field: any field omitted from the request body is left unchanged, and a provided `cidr_entries` or `targets` array fully replaces the existing one.&lt;br /&gt;&lt;br /&gt;A `400` is returned when `targets` is empty, contains duplicates, or contains a value other than `web` or `mobile`.&lt;br /&gt;&lt;br /&gt;Only Account Owners, Global Admins, and Account API Keys can call this endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `ip_allow_lists.write`&lt;br /&gt;</td>
@@ -290,20 +290,20 @@ ip_allow_list
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update the IP allow list with the given `id`. Updates are applied per field: any field omitted from the request body is left unchanged, and a provided `cidr_entries` or `targets` array fully replaces the existing one.&lt;br /&gt;&lt;br /&gt;A `400` is returned when `targets` is empty, contains duplicates, or contains a value other than `web` or `mobile`.&lt;br /&gt;&lt;br /&gt;Only Account Owners, Global Admins, and Account API Keys can call this endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `ip_allow_lists.write`&lt;br /&gt;
 
 ```sql
-UPDATE pagerduty.ip_allow_lists.ip_allow_lists
+REPLACE pagerduty.ip_allow_lists.ip_allow_lists
 SET 
 ip_allow_list = '{{ ip_allow_list }}'
 WHERE 

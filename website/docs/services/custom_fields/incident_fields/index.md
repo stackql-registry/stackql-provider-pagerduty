@@ -240,8 +240,8 @@ The following methods are available for this resource:
     <td>&lt;br /&gt;&lt;!-- theme: warning --&gt;&lt;br /&gt;&gt; ### Deprecated&lt;br /&gt;&gt; This endpoint is deprecated and only works for fields on the Base Incident Type. \&lt;br /&gt;&gt; For more flexibility, we recommend using the Incident Types endpoint: \&lt;br /&gt;&gt; /incidents/types/&#123;type_id_or_name&#125;/custom_fields&lt;br /&gt;&lt;br /&gt;Creates a new Custom Field on the Base Incident Type, along with the Field Options if provided. \&lt;br /&gt;An account may have up to 10 Fields.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.write`&lt;br /&gt;</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-field_id"><code>field_id</code></a>, <a href="#parameter-field"><code>field</code></a></td>
     <td></td>
     <td>&lt;br /&gt;&lt;!-- theme: warning --&gt;&lt;br /&gt;&gt; ### Deprecated&lt;br /&gt;&gt; This endpoint is deprecated and only works for fields on the Base Incident Type. \&lt;br /&gt;&gt; For more flexibility, we recommend using the Incident Types endpoint: \&lt;br /&gt;&gt; /incidents/types/&#123;type_id_or_name&#125;/custom_fields/&#123;field_id&#125;&lt;br /&gt;&lt;br /&gt;Update a Custom Field on the Base Incident Type.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.write`&lt;br /&gt;</td>
@@ -400,20 +400,20 @@ field
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 <br />&lt;!-- theme: warning --&gt;<br />&gt; ### Deprecated<br />&gt; This endpoint is deprecated and only works for fields on the Base Incident Type. \<br />&gt; For more flexibility, we recommend using the Incident Types endpoint: \<br />&gt; /incidents/types/&#123;type_id_or_name&#125;/custom_fields/&#123;field_id&#125;<br /><br />Update a Custom Field on the Base Incident Type.<br /><br />Scoped OAuth requires: `custom_fields.write`<br />
 
 ```sql
-UPDATE pagerduty.custom_fields.incident_fields
+REPLACE pagerduty.custom_fields.incident_fields
 SET 
 field = '{{ field }}'
 WHERE 

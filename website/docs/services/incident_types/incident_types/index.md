@@ -200,8 +200,8 @@ The following methods are available for this resource:
     <td>Create a new incident type.&lt;br /&gt;&lt;br /&gt;Incident Types are a feature which will allow customers to categorize incidents, such as a security incident, a major incident, or a fraud incident.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidentType)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_types.write`&lt;br /&gt;</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-type_id_or_name"><code>type_id_or_name</code></a>, <a href="#parameter-incident_type"><code>incident_type</code></a></td>
     <td></td>
     <td>Update an Incident Type.&lt;br /&gt;&lt;br /&gt;Incident Types are a feature which will allow customers to categorize incidents, such as a security incident, a major incident, or a fraud incident.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incident)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_types.write`&lt;br /&gt;</td>
@@ -331,20 +331,20 @@ incident_type
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update an Incident Type.&lt;br /&gt;&lt;br /&gt;Incident Types are a feature which will allow customers to categorize incidents, such as a security incident, a major incident, or a fraud incident.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incident)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_types.write`&lt;br /&gt;
 
 ```sql
-UPDATE pagerduty.incident_types.incident_types
+REPLACE pagerduty.incident_types.incident_types
 SET 
 incident_type = '{{ incident_type }}'
 WHERE 

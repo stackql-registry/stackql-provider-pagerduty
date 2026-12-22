@@ -270,8 +270,8 @@ The following methods are available for this resource:
     <td>Create a Process Automation or a Runbook Automation runner.&lt;br /&gt;</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-runner"><code>runner</code></a></td>
     <td></td>
     <td>Update an Automation Action runner&lt;br /&gt;</td>
@@ -444,20 +444,20 @@ runner
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update an Automation Action runner&lt;br /&gt;
 
 ```sql
-UPDATE pagerduty.automation_actions.runners
+REPLACE pagerduty.automation_actions.runners
 SET 
 runner = '{{ runner }}'
 WHERE 

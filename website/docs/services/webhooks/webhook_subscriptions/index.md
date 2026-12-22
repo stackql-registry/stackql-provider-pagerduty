@@ -190,8 +190,8 @@ The following methods are available for this resource:
     <td>Creates a new webhook subscription.&lt;br /&gt;&lt;br /&gt;For more information on webhook subscriptions and how they are used to configure v3 webhooks&lt;br /&gt;see the &#91;Webhooks v3 Developer Documentation&#93;(https:​//developer.pagerduty.com/docs/webhooks/v3-overview/).&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `webhook_subscriptions.write`&lt;br /&gt;</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
     <td>Updates an existing webhook subscription.&lt;br /&gt;&lt;br /&gt;Only the fields being updated need to be included on the request.  This operation does not&lt;br /&gt;support updating the `delivery_method` of the webhook subscription.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `webhook_subscriptions.write`&lt;br /&gt;</td>
@@ -379,20 +379,20 @@ webhook_subscription
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Updates an existing webhook subscription.&lt;br /&gt;&lt;br /&gt;Only the fields being updated need to be included on the request.  This operation does not&lt;br /&gt;support updating the `delivery_method` of the webhook subscription.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `webhook_subscriptions.write`&lt;br /&gt;
 
 ```sql
-UPDATE pagerduty.webhooks.webhook_subscriptions
+REPLACE pagerduty.webhooks.webhook_subscriptions
 SET 
 webhook_subscription = '{{ webhook_subscription }}'
 WHERE 

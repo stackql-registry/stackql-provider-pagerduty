@@ -7986,7 +7986,7 @@ components:
             mediaType: application/json
             openAPIDocKey: '200'
             objectKey: $.incident
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -8019,10 +8019,10 @@ components:
           - $ref: '#/components/x-stackQL-resources/incidents/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/incidents/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/incidents/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/incidents/methods/replace'
     alerts:
       id: pagerduty.incidents.alerts
       name: alerts
@@ -8062,7 +8062,7 @@ components:
             mediaType: application/json
             openAPIDocKey: '200'
             objectKey: $.alert
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -8076,16 +8076,16 @@ components:
           - $ref: '#/components/x-stackQL-resources/alerts/methods/get'
           - $ref: '#/components/x-stackQL-resources/alerts/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/alerts/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/alerts/methods/replace'
     business_service_impacts:
       id: pagerduty.incidents.business_service_impacts
       name: business_service_impacts
       title: Business Service Impacts
       methods:
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -8105,10 +8105,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/business_service_impacts/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/business_service_impacts/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/business_service_impacts/methods/replace'
     custom_field_values:
       id: pagerduty.incidents.custom_field_values
       name: custom_field_values
@@ -8121,7 +8121,7 @@ components:
             mediaType: application/json
             openAPIDocKey: '200'
             objectKey: $.custom_fields
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -8134,10 +8134,10 @@ components:
         select:
           - $ref: '#/components/x-stackQL-resources/custom_field_values/methods/list'
         insert: []
-        update:
-          - $ref: '#/components/x-stackQL-resources/custom_field_values/methods/update'
+        update: []
         delete: []
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/custom_field_values/methods/replace'
     log_entries:
       id: pagerduty.incidents.log_entries
       name: log_entries
@@ -8183,7 +8183,7 @@ components:
           response:
             mediaType: application/json
             openAPIDocKey: '200'
-        update:
+        replace:
           config:
             requestBodyTranslate:
               algorithm: naive
@@ -8203,11 +8203,11 @@ components:
           - $ref: '#/components/x-stackQL-resources/notes/methods/list'
         insert:
           - $ref: '#/components/x-stackQL-resources/notes/methods/create'
-        update:
-          - $ref: '#/components/x-stackQL-resources/notes/methods/update'
+        update: []
         delete:
           - $ref: '#/components/x-stackQL-resources/notes/methods/delete'
-        replace: []
+        replace:
+          - $ref: '#/components/x-stackQL-resources/notes/methods/replace'
     outlier_incidents:
       id: pagerduty.incidents.outlier_incidents
       name: outlier_incidents

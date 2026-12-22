@@ -180,8 +180,8 @@ The following methods are available for this resource:
     <td>Install an Add-on for your account.&lt;br /&gt;&lt;br /&gt;Addon's are pieces of functionality that developers can write to insert new functionality into PagerDuty's UI.&lt;br /&gt;&lt;br /&gt;Given a configuration containing a `src` parameter, that URL will be embedded in an `iframe` on a page that's available to users from a drop-down menu.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#add-ons)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `addons.write`&lt;br /&gt;</td>
 </tr>
 <tr>
-    <td><a href="#update"><CopyableCode code="update" /></a></td>
-    <td><CopyableCode code="update" /></td>
+    <td><a href="#replace"><CopyableCode code="replace" /></a></td>
+    <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-addon"><code>addon</code></a></td>
     <td></td>
     <td>Update an existing Add-on.&lt;br /&gt;&lt;br /&gt;Addon's are pieces of functionality that developers can write to insert new functionality into PagerDuty's UI.&lt;br /&gt;&lt;br /&gt;Given a configuration containing a `src` parameter, that URL will be embedded in an `iframe` on a page that's available to users from a drop-down menu.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#add-ons)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `addons.write`&lt;br /&gt;</td>
@@ -344,20 +344,20 @@ addon
 </Tabs>
 
 
-## `UPDATE` examples
+## `REPLACE` examples
 
 <Tabs
-    defaultValue="update"
+    defaultValue="replace"
     values={[
-        { label: 'update', value: 'update' }
+        { label: 'replace', value: 'replace' }
     ]}
 >
-<TabItem value="update">
+<TabItem value="replace">
 
 Update an existing Add-on.&lt;br /&gt;&lt;br /&gt;Addon's are pieces of functionality that developers can write to insert new functionality into PagerDuty's UI.&lt;br /&gt;&lt;br /&gt;Given a configuration containing a `src` parameter, that URL will be embedded in an `iframe` on a page that's available to users from a drop-down menu.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#add-ons)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `addons.write`&lt;br /&gt;
 
 ```sql
-UPDATE pagerduty.add_ons.add_ons
+REPLACE pagerduty.add_ons.add_ons
 SET 
 addon = '{{ addon }}'
 WHERE 
