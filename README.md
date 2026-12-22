@@ -1,6 +1,6 @@
 # `pagerduty` provider for [`stackql`](https://github.com/stackql/stackql)
 
-This repository builds and documents the `pagerduty` provider for StackQL, enabling SQL-based query and provisioning operations against the [PagerDuty REST API v2](https://developer.pagerduty.com/api-reference/) - incidents and their alerts, notes, log entries, status updates and responder requests; services and integrations; escalation policies; schedules and on-calls; teams and members; users, contact methods and notification rules; maintenance windows; business services; event orchestrations; incident workflows; automation actions; tags; webhooks; status pages; standards; audit records; analytics. The full published surface: 44 services, 162 resources, 463 methods.
+This repository builds and documents the `pagerduty` provider for StackQL, enabling SQL-based query and provisioning operations against the [PagerDuty REST API v2](https://developer.pagerduty.com/api-reference/) - incidents and their alerts, notes, log entries, status updates and responder requests; services and integrations; escalation policies; schedules and on-calls; teams and members; users, contact methods and notification rules; maintenance windows; business services; event orchestrations; incident workflows; automation actions; tags; webhooks; status pages; standards; post-incident reviews; audit records; analytics. The full published surface: 45 services, 166 resources, 473 methods.
 
 Provider docs: [pagerduty-provider.stackql.io](https://pagerduty-provider.stackql.io).
 
@@ -10,7 +10,7 @@ Provider docs: [pagerduty-provider.stackql.io](https://pagerduty-provider.stackq
 - **Fixed US server.** `https://api.pagerduty.com`. The EU service region is not addressable in this release: any-sdk treats a server variable as a required parameter unless it is resolved from an environment variable, which would break zero-configuration use for US accounts. See NOTES.md section 8 for the reasoning and the core follow-up.
 - **Wrapper-shaped bodies, snake_case wire.** PagerDuty bodies wrap the entity (`{"team": {...}}`); INSERT and UPDATE take the wrapper as a JSON string in the wrapper column (`--naive-req-body-translate`). The API is already snake_case, so no casing engine is needed. Array query parameters keep their bracketed wire names and are double-quoted in SQL: `WHERE "statuses[]" = 'triggered'`.
 - **The `From` header.** PagerDuty attributes incident, note, snooze, status update, escalation policy, maintenance window and user writes to a person; with an account-level key the `From` header must carry a user's email. `from` is a reserved word in the StackQL grammar, so the parameter is double-quoted: `INSERT INTO pagerduty.incidents.incidents (incident, "From") SELECT '{...}', 'user@example.com'`.
-- **Cursor pagination configured; offset pagination documented.** The 18 cursor-paginated collections (audit records, automation actions, workflow integrations, ...) are traversed automatically. The 41 classic `offset`/`limit` collections cannot be traversed by any-sdk today (no offset algorithm); they return one page of up to 100 rows and take `limit` / `offset` in the WHERE clause. A SQL `LIMIT` is pushed down to `limit`.
+- **Cursor pagination configured; offset pagination documented.** The 22 cursor-paginated collections (audit records, automation actions, workflow integrations, post-incident reviews, ...) are traversed automatically. The 47 classic `offset`/`limit` collections cannot be traversed by any-sdk today (no offset algorithm); they return one page of up to 100 rows and take `limit` / `offset` in the WHERE clause. A SQL `LIMIT` is pushed down to `limit`.
 - **Durable mappings.** `provider-dev/config/all_services.csv` records every operation's resource, method, SQL verb and object key and is committed. `make check-mappings` fails when a spec refresh would change a previously mapped operation, so a resource or method rename between releases is always a reviewed decision.
 - **Deterministic builds.** Every pipeline step is a re-runnable script; manual mapping decisions are rules in `provider-dev/scripts`, never hand-edits to CSVs or specs. Scripts validate and fail without writing on any violation.
 
@@ -46,7 +46,7 @@ PAGERDUTY_FROM_EMAIL=...       # optional; needed with an account-level key for 
 
 ## 0. Download and pin the spec
 
-PagerDuty publishes the REST API description in the [`PagerDuty/api-schema`](https://github.com/PagerDuty/api-schema) repository (`reference/REST/openapiv3.json`, OpenAPI 3.0.2, 273 paths, 465 operations, 47 tags). There are no release tags, so the snapshot in `provider-dev/downloaded/` and the sha256 pin in `provider-dev/config/spec_pin.json` are the record of what was built.
+PagerDuty publishes the REST API description in the [`PagerDuty/api-schema`](https://github.com/PagerDuty/api-schema) repository (`reference/REST/openapiv3.json`, OpenAPI 3.0.2, 280 paths, 475 operations, 48 tags). There are no release tags, so the snapshot in `provider-dev/downloaded/` and the sha256 pin in `provider-dev/config/spec_pin.json` are the record of what was built.
 
 ```bash
 make fetch-spec      # download, validate (@apidevtools/swagger-parser), verify against the pin
@@ -61,9 +61,9 @@ make inventory
 
 Builds `provider-dev/config/endpoint_inventory.csv` from the pinned spec: one row per operation with the resolved service, the response envelope classification (the payload key that becomes the object key), the pagination style (cursor / offset / none), header parameters, the OAuth scope from `x-pd-requires-scope`, the deprecation flag, the request body media type, a skip reason where applicable and a draft resource / verb.
 
-Inventory for the pinned spec (465 operations): 211 GET, 105 POST, 77 PUT, 1 PATCH, 71 DELETE; 151 collection responses, 207 single-object responses, 32 bare-field responses, 73 without a body; 18 cursor-paginated and 39 offset-paginated GETs; 14 deprecated operations; 2 skipped (`no_success_response` - the OAuth revocation status read has no 2xx; `non_json_request_body` - the enrichment CSV upload is multipart).
+Inventory for the pinned spec (475 operations): 218 GET, 107 POST, 78 PUT, 1 PATCH, 71 DELETE; 156 collection responses, 212 single-object responses, 32 bare-field responses, 73 without a body; 22 cursor-paginated and 45 offset-paginated GETs; 14 deprecated operations; 2 skipped (`no_success_response` - the OAuth revocation status read has no 2xx; `non_json_request_body` - the enrichment CSV upload is multipart).
 
-The split is by the operation's first tag through the map in `provider-dev/config/service_names.json` (path rules override the tag). The vendor's 47 tags collapse to 44 services: the three enrichment tags become `enrichment`, and the incident (deprecated) and service custom field definitions become `custom_fields`.
+The split is by the operation's first tag through the map in `provider-dev/config/service_names.json` (path rules override the tag). The vendor's 48 tags collapse to 45 services: the three enrichment tags become `enrichment`, and the incident (deprecated) and service custom field definitions become `custom_fields`.
 
 ```bash
 make split
@@ -91,7 +91,7 @@ Mapping conventions (rules in `provider-dev/scripts/map_operations.mjs`):
 | Analytics POST reads | `SELECT` | `<metric>.list`, objectKey `$.data` |
 | Team membership PUT / DELETE | `INSERT` / `DELETE` | `teams.members.add` / `remove` |
 
-Resource names are plural snake_case derived from the path (scoping pairs stripped, intermediate segments singularized); explicit overrides live in `RESOURCE_RULES` / `METHOD_RULES`. Result: 44 services, 162 resources, 463 methods - 223 `SELECT`, 72 `INSERT`, 71 `UPDATE`, 69 `DELETE`, 28 `EXEC`.
+Resource names are plural snake_case derived from the path (scoping pairs stripped, intermediate segments singularized); explicit overrides live in `RESOURCE_RULES` / `METHOD_RULES`. Result: 45 services, 166 resources, 473 methods - 230 `SELECT`, 74 `INSERT`, 72 `UPDATE`, 69 `DELETE`, 28 `EXEC`.
 
 ## 3. Normalize the service specs
 
@@ -100,7 +100,7 @@ make pre-normalize
 make normalize
 ```
 
-`pre_normalize.mjs` applies the PagerDuty-specific repairs before the generic provider-utils pass: removes the `Accept` / `Content-Type` header parameters (stackql sets both itself), makes `From` and `X-EARLY-ACCESS` optional (with a default for the latter), inlines the vendor's deep JSON-pointer refs (`.../allOf/0` and friends, which the generic pass would otherwise orphan), inlines two responses that reference a request-body component, merges the bare `oneOf` body unions, and rewrites relative documentation links. The generic pass then flattens `allOf`, lowers `oneOf`/`anyOf` and wraps the one bare-array response.
+`pre_normalize.mjs` applies the PagerDuty-specific repairs before the generic provider-utils pass: removes the `Accept` / `Content-Type` header parameters (stackql sets both itself), makes `From` optional (and `X-EARLY-ACCESS`, with a default, should an early-access header return; none is declared since the 2026-12 refresh), inlines the vendor's deep JSON-pointer refs (`.../allOf/0` and friends, which the generic pass would otherwise orphan), inlines two responses that reference a request-body component, merges the bare `oneOf` body unions, and rewrites relative documentation links. The generic pass then flattens `allOf`, lowers `oneOf`/`anyOf` and wraps the one bare-array response.
 
 ## 4. Generate the provider
 
@@ -108,7 +108,7 @@ make normalize
 make generate
 ```
 
-which runs `generate-provider` with the fixed server (`provider-dev/config/servers.json`), the api_key auth block (`provider-dev/config/provider_config.json`) and `--naive-req-body-translate`, then `post_process.mjs`: cursor pagination on the 18 cursor lists, `limit` (`top`) and `sort_by` (`orderBy`) pushdown, object keys on the 15 POST-based selects, and the `@@json` calling convention for the one EXEC whose body attribute is integer-typed (incident snooze).
+which runs `generate-provider` with the fixed server (`provider-dev/config/servers.json`), the api_key auth block (`provider-dev/config/provider_config.json`) and `--naive-req-body-translate`, then `post_process.mjs`: cursor pagination on the 22 cursor lists, `limit` (`top`) and `sort_by` (`orderBy`) pushdown, object keys on the 15 POST-based selects, and the `@@json` calling convention for the one EXEC whose body attribute is integer-typed (incident snooze).
 
 ## 5. Test the provider
 
@@ -116,9 +116,9 @@ which runs `generate-provider` with the fixed server (`provider-dev/config/serve
 make test              # test-offline + test-integration + test-meta
 ```
 
-- `make test-offline` - `SHOW` / `DESCRIBE` against the local file registry: the 44 services, representative resources and methods, nested-schema resolution, pagination and pushdown blocks, optional headers, the auth block (33 checks).
-- `make test-integration` - row-level tests against an in-process mock of the REST API (`tests/integration/`): the `Token token=` header and the 401 failure mode, plural/singular unwrapping, `"statuses[]"` filters, cursor pagination across pages, `LIMIT` pushdown, a team INSERT / UPDATE / DELETE lifecycle with the `{team: {...}}` body, team membership add/remove, an incident INSERT with `"From"`, `EXEC snooze` with `@@json`, an analytics POST-based SELECT with a `filters` body, the early-access header, the 404 envelope (46 checks).
-- `make test-meta` - every `SHOW` / `DESCRIBE` route over a local wire server (44 services, 162 resources, 463 methods, 223 selectable).
+- `make test-offline` - `SHOW` / `DESCRIBE` against the local file registry: the 45 services, representative resources and methods, nested-schema resolution, pagination and pushdown blocks, optional headers, the auth block (35 checks).
+- `make test-integration` - row-level tests against an in-process mock of the REST API (`tests/integration/`): the `Token token=` header and the 401 failure mode, plural/singular unwrapping, `"statuses[]"` filters, cursor pagination across pages, `LIMIT` pushdown, a team INSERT / UPDATE / DELETE lifecycle with the `{team: {...}}` body, team membership add/remove, an incident INSERT with `"From"`, `EXEC snooze` with `@@json`, an analytics POST-based SELECT with a `filters` body, the IP allow list read without an early-access header, the 404 envelope (45 checks).
+- `make test-meta` - every `SHOW` / `DESCRIBE` route over a local wire server (45 services, 166 resources, 473 methods, 230 selectable).
 
 ### Smoke tests (live)
 

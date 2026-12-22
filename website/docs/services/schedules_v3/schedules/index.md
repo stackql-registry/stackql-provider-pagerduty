@@ -194,7 +194,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a>, <a href="#parameter-query"><code>query</code></a>, <a href="#parameter-total"><code>total</code></a>, <a href="#parameter-team_ids[]"><code>team_ids[]</code></a></td>
+    <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a>, <a href="#parameter-query"><code>query</code></a>, <a href="#parameter-total"><code>total</code></a>, <a href="#parameter-team_ids[]"><code>team_ids[]</code></a>, <a href="#parameter-user_id"><code>user_id</code></a></td>
     <td>&lt;!-- theme: info --&gt;&lt;br /&gt;&lt;br /&gt;&gt; **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**&lt;br /&gt;&gt;&lt;br /&gt;&gt; 1. **Update your automations** to use the V3 API for all new shift-based schedules&lt;br /&gt;&gt; 2. **Keep the V2 endpoint** for your existing schedules&lt;br /&gt;&gt;&lt;br /&gt;&gt; An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. &#91;Learn more&#93;(https:​//support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).&lt;br /&gt;&lt;br /&gt;Retrieve a paginated list of schedule references. Returns lightweight&lt;br /&gt;objects without embedded rotations or events.&lt;br /&gt;&lt;br /&gt;Each result is filtered by the caller's read permission; schedules the&lt;br /&gt;caller cannot read are silently excluded.&lt;br /&gt;</td>
 </tr>
 <tr>
@@ -209,7 +209,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-schedule"><code>schedule</code></a></td>
     <td></td>
-    <td>&lt;!-- theme: info --&gt;&lt;br /&gt;&lt;br /&gt;&gt; **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**&lt;br /&gt;&gt;&lt;br /&gt;&gt; 1. **Update your automations** to use the V3 API for all new shift-based schedules&lt;br /&gt;&gt; 2. **Keep the V2 endpoint** for your existing schedules&lt;br /&gt;&gt;&lt;br /&gt;&gt; An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. &#91;Learn more&#93;(https:​//support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).&lt;br /&gt;&lt;br /&gt;Update schedule metadata (name, description, time zone). All fields are&lt;br /&gt;optional — only provided fields are updated.&lt;br /&gt;&lt;br /&gt;To modify rotations or events, use their respective endpoints.&lt;br /&gt;&lt;br /&gt;**Rejected fields:** `rotations` and `escalation_policies` are not&lt;br /&gt;accepted and will result in a 400 error.&lt;br /&gt;</td>
+    <td>&lt;!-- theme: info --&gt;&lt;br /&gt;&lt;br /&gt;&gt; **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**&lt;br /&gt;&gt;&lt;br /&gt;&gt; 1. **Update your automations** to use the V3 API for all new shift-based schedules&lt;br /&gt;&gt; 2. **Keep the V2 endpoint** for your existing schedules&lt;br /&gt;&gt;&lt;br /&gt;&gt; An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. &#91;Learn more&#93;(https:​//support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).&lt;br /&gt;&lt;br /&gt;Update schedule metadata (name, description, time zone). `time_zone`&lt;br /&gt;is required; `name` and `description` are optional and keep their&lt;br /&gt;current values when omitted.&lt;br /&gt;&lt;br /&gt;To modify rotations or events, use their respective endpoints.&lt;br /&gt;&lt;br /&gt;**Rejected fields:** `rotations` and `escalation_policies` are not&lt;br /&gt;accepted and will result in a 400 error.&lt;br /&gt;</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
@@ -242,7 +242,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-include[]">
     <td><CopyableCode code="include[]" /></td>
     <td><code>array</code></td>
-    <td>Additional data to include in the schedule response: - `final_schedule`: computed on-call assignments for the time range  (example: &#91;final_schedule&#93;)</td>
+    <td>Additional data to include in the schedule response: - `final_schedule`: computed on-call assignments for the time range - `users`: all users referenced in the schedule  (example: &#91;final_schedule&#93;)</td>
 </tr>
 <tr id="parameter-limit">
     <td><CopyableCode code="limit" /></td>
@@ -267,7 +267,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-since">
     <td><CopyableCode code="since" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Start of time range (ISO 8601) (example: 2025-01-01T00:00:00Z)</td>
+    <td>Start of time range (ISO 8601). Send `since` and `until` together. `since` can be at most 3 years in the future.  (example: 2025-01-01T00:00:00Z)</td>
 </tr>
 <tr id="parameter-team_ids[]">
     <td><CopyableCode code="team_ids[]" /></td>
@@ -287,7 +287,12 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-until">
     <td><CopyableCode code="until" /></td>
     <td><code>string (date-time)</code></td>
-    <td>End of time range (ISO 8601) (example: 2025-01-31T23:59:59Z)</td>
+    <td>End of time range (ISO 8601). Send `since` and `until` together. `until` must be after `since`, and can be at most 3 years and 2 weeks in the future.  (example: 2025-01-31T23:59:59Z)</td>
+</tr>
+<tr id="parameter-user_id">
+    <td><CopyableCode code="user_id" /></td>
+    <td><code>string</code></td>
+    <td>Return only schedules that include this user. (example: PUSER123)</td>
 </tr>
 </tbody>
 </table>
@@ -348,6 +353,7 @@ AND offset = '{{ offset }}'
 AND query = '{{ query }}'
 AND total = '{{ total }}'
 AND team_ids[] = '{{ team_ids[] }}'
+AND user_id = '{{ user_id }}'
 ;
 ```
 </TabItem>
@@ -407,7 +413,7 @@ schedule
 >
 <TabItem value="update">
 
-&lt;!-- theme: info --&gt;&lt;br /&gt;&lt;br /&gt;&gt; **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**&lt;br /&gt;&gt;&lt;br /&gt;&gt; 1. **Update your automations** to use the V3 API for all new shift-based schedules&lt;br /&gt;&gt; 2. **Keep the V2 endpoint** for your existing schedules&lt;br /&gt;&gt;&lt;br /&gt;&gt; An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. &#91;Learn more&#93;(https:​//support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).&lt;br /&gt;&lt;br /&gt;Update schedule metadata (name, description, time zone). All fields are&lt;br /&gt;optional — only provided fields are updated.&lt;br /&gt;&lt;br /&gt;To modify rotations or events, use their respective endpoints.&lt;br /&gt;&lt;br /&gt;**Rejected fields:** `rotations` and `escalation_policies` are not&lt;br /&gt;accepted and will result in a 400 error.&lt;br /&gt;
+&lt;!-- theme: info --&gt;&lt;br /&gt;&lt;br /&gt;&gt; **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**&lt;br /&gt;&gt;&lt;br /&gt;&gt; 1. **Update your automations** to use the V3 API for all new shift-based schedules&lt;br /&gt;&gt; 2. **Keep the V2 endpoint** for your existing schedules&lt;br /&gt;&gt;&lt;br /&gt;&gt; An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. &#91;Learn more&#93;(https:​//support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).&lt;br /&gt;&lt;br /&gt;Update schedule metadata (name, description, time zone). `time_zone`&lt;br /&gt;is required; `name` and `description` are optional and keep their&lt;br /&gt;current values when omitted.&lt;br /&gt;&lt;br /&gt;To modify rotations or events, use their respective endpoints.&lt;br /&gt;&lt;br /&gt;**Rejected fields:** `rotations` and `escalation_policies` are not&lt;br /&gt;accepted and will result in a 400 error.&lt;br /&gt;
 
 ```sql
 UPDATE pagerduty.schedules_v3.schedules

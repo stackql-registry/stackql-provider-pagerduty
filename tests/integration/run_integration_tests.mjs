@@ -123,7 +123,7 @@ const qget = (entry, key) => (entry?.query || []).filter(([k]) => k === key).map
 try {
   // --- meta sanity
   let r = await runSql('SHOW SERVICES IN pagerduty');
-  check('show services (44)', r.rows && r.rows.length === 44, r.err || `got ${r.rows?.length}`);
+  check('show services (45)', r.rows && r.rows.length === 45, r.err || `got ${r.rows?.length}`);
 
   // --- auth + accept header
   let mark = log.length;
@@ -260,15 +260,11 @@ try {
     info('EXEC @From (bare) parses and sets the From header', !r.err && fromCalls.length === 1 && fromCalls[0].from === 'mock.user@example.com', r.err || JSON.stringify(fromCalls.map((c) => c.from)));
   }
 
-  // --- early access header: explicit WHERE value reaches the wire; default prefill reported
-  mark = log.length;
-  r = await runSql(`SELECT id FROM pagerduty.ip_allow_lists.ip_allow_lists WHERE "X-EARLY-ACCESS" = 'ip-allow-lists'`);
-  let eaCalls = calls(mark, 'GET', '/ip_allow_lists');
-  check('X-EARLY-ACCESS passed in WHERE reaches the wire (1 row)', eaCalls.length === 1 && eaCalls[0].earlyAccess === 'ip-allow-lists' && r.rows?.length === 1, r.err || JSON.stringify(eaCalls.map((c) => c.earlyAccess)));
+  // --- IP allow lists left early access (2026-12 spec): no X-EARLY-ACCESS header is declared or sent
   mark = log.length;
   r = await runSql(`SELECT id FROM pagerduty.ip_allow_lists.ip_allow_lists`);
-  eaCalls = calls(mark, 'GET', '/ip_allow_lists');
-  info('X-EARLY-ACCESS default prefilled without a WHERE value', eaCalls.length === 1 && eaCalls[0].earlyAccess === 'ip-allow-lists', r.err || JSON.stringify(eaCalls.map((c) => c.earlyAccess)));
+  const ipCalls = calls(mark, 'GET', '/ip_allow_lists');
+  check('ip_allow_lists list without an early-access header (1 row, no X-EARLY-ACCESS sent)', ipCalls.length === 1 && ipCalls[0].earlyAccess === '' && r.rows?.length === 1, r.err || JSON.stringify(ipCalls.map((c) => c.earlyAccess)));
 
   // --- EXEC over a GET (ability check, 204)
   mark = log.length;

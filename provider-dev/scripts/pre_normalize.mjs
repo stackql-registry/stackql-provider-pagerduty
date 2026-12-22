@@ -5,18 +5,19 @@
 // fails without writing on any unexpected shape.
 //
 // 1. Header parameters. The vendor spec declares `Accept` (424 operations)
-//    and `Content-Type` (334) as REQUIRED header parameters carrying
-//    defaults, plus `X-EARLY-ACCESS` (6) and `From` (14). any-sdk treats a
+//    and `Content-Type` (343) as REQUIRED header parameters carrying
+//    defaults, plus `From` (14). any-sdk treats a
 //    required parameter as a required WHERE / INSERT key, which would make
 //    every query demand `Accept = '...'`. `Accept` and `Content-Type` are
 //    removed outright: stackql sets both from the operation's media types
 //    (the mock-server probe showed a WHERE value for Accept is overridden
 //    with application/json, which the API serves as v2), so the parameters
 //    carry no information and only clutter SHOW METHODS and the generated
-//    examples. The remaining header parameters (`From`, `X-EARLY-ACCESS`)
-//    are made optional; `X-EARLY-ACCESS` gets its enum value as the default
-//    where the vendor left it out (ip-allow-lists), and is passed explicitly
-//    in the WHERE clause when the early-access surface is used.
+//    examples. The remaining header parameters (`From`, and `X-EARLY-ACCESS`
+//    should the vendor declare one again) are made optional; `X-EARLY-ACCESS`
+//    gets its enum value as the default where the vendor left it out. No
+//    operation declares `X-EARLY-ACCESS` since the 2026-12 refresh: the IP
+//    allow lists (its only user, `ip-allow-lists`) left early access.
 //
 // 2. `From`. The `From` header (the email of the acting user, needed with an
 //    account-level REST key for the write operations PagerDuty attributes to

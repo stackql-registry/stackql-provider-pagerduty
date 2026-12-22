@@ -59,7 +59,7 @@ The list of feature enablement settings for the service.
 <tr>
     <td><CopyableCode code="feature" /></td>
     <td><code>string</code></td>
-    <td>The name of the product addon whose set of features will be enabled or disabled. (example: aiops)</td>
+    <td>The name of the product addon whose set of features will be enabled or disabled. For PDRP customers, this feature is branded **Signal Intelligence** in the PagerDuty product UI. The API field names and values (e.g. `aiops`) are unchanged. (example: aiops)</td>
 </tr>
 <tr>
     <td><CopyableCode code="updated_at" /></td>
@@ -96,14 +96,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>List all feature enablement settings for a service. Currently, only the `aiops` enablement is supported.&lt;br /&gt;&lt;br /&gt;For any account with the AIOps product addon, every service will have AIOps features enabled by default.&lt;br /&gt;&lt;br /&gt;**Warning conditions**:&lt;br /&gt;- If the account is not entitled to use AIOps features, a warning will be returned alongside the enablement data.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.read`&lt;br /&gt;</td>
+    <td>List all feature enablement settings for a service. Currently, only the `aiops` enablement is supported.&lt;br /&gt;&lt;br /&gt;For any account with the AIOps product addon, every service will have AIOps features enabled by default.&lt;br /&gt;&lt;br /&gt;**Warning conditions**:&lt;br /&gt;- If the account is not entitled to use AIOps features, a warning will be returned alongside the enablement data.&lt;br /&gt;&lt;br /&gt;For PDRP customers, this feature is branded **Signal Intelligence** in the PagerDuty product UI. The API field names and values (e.g. `aiops`) are unchanged.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.read`&lt;br /&gt;</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-feature_name"><code>feature_name</code></a>, <a href="#parameter-enablement"><code>enablement</code></a></td>
     <td></td>
-    <td>Update the feature enablement setting for a specific product addon on a service. This setting controls enabling or disabling the set of features contained within the addon.&lt;br /&gt;Currently, only `aiops` is supported as a valid feature enablement.&lt;br /&gt;&lt;br /&gt;**Warning conditions**:&lt;br /&gt;- If the account is not entitled to use AIOps features, the setting will be updated, but a warning will be returned.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;</td>
+    <td>Update the feature enablement setting for a specific product addon on a service. This setting controls enabling or disabling the set of features contained within the addon.&lt;br /&gt;Currently, only `aiops` is supported as a valid feature enablement.&lt;br /&gt;&lt;br /&gt;**Warning conditions**:&lt;br /&gt;- If the account is not entitled to use AIOps features, the setting will be updated, but a warning will be returned.&lt;br /&gt;&lt;br /&gt;For PDRP customers, this feature is branded **Signal Intelligence** in the PagerDuty product UI. The API field names and values (e.g. `aiops`) are unchanged.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;</td>
 </tr>
 </tbody>
 </table>
@@ -124,7 +124,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-feature_name">
     <td><CopyableCode code="feature_name" /></td>
     <td><code>string</code></td>
-    <td>The feature enablement identifier, typically the name of the product addon. Currently only `aiops` is supported.</td>
+    <td>The feature enablement identifier, typically the name of the product addon. Currently only `aiops` is supported. For PDRP customers, this feature is branded **Signal Intelligence** in the PagerDuty product UI. The API field names and values (e.g. `aiops`) are unchanged.</td>
 </tr>
 <tr id="parameter-id">
     <td><CopyableCode code="id" /></td>
@@ -144,7 +144,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-List all feature enablement settings for a service. Currently, only the `aiops` enablement is supported.&lt;br /&gt;&lt;br /&gt;For any account with the AIOps product addon, every service will have AIOps features enabled by default.&lt;br /&gt;&lt;br /&gt;**Warning conditions**:&lt;br /&gt;- If the account is not entitled to use AIOps features, a warning will be returned alongside the enablement data.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.read`&lt;br /&gt;
+List all feature enablement settings for a service. Currently, only the `aiops` enablement is supported.&lt;br /&gt;&lt;br /&gt;For any account with the AIOps product addon, every service will have AIOps features enabled by default.&lt;br /&gt;&lt;br /&gt;**Warning conditions**:&lt;br /&gt;- If the account is not entitled to use AIOps features, a warning will be returned alongside the enablement data.&lt;br /&gt;&lt;br /&gt;For PDRP customers, this feature is branded **Signal Intelligence** in the PagerDuty product UI. The API field names and values (e.g. `aiops`) are unchanged.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.read`&lt;br /&gt;
 
 ```sql
 SELECT
@@ -170,7 +170,7 @@ WHERE id = '{{ id }}' -- required
 >
 <TabItem value="update">
 
-Update the feature enablement setting for a specific product addon on a service. This setting controls enabling or disabling the set of features contained within the addon.&lt;br /&gt;Currently, only `aiops` is supported as a valid feature enablement.&lt;br /&gt;&lt;br /&gt;**Warning conditions**:&lt;br /&gt;- If the account is not entitled to use AIOps features, the setting will be updated, but a warning will be returned.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;
+Update the feature enablement setting for a specific product addon on a service. This setting controls enabling or disabling the set of features contained within the addon.&lt;br /&gt;Currently, only `aiops` is supported as a valid feature enablement.&lt;br /&gt;&lt;br /&gt;**Warning conditions**:&lt;br /&gt;- If the account is not entitled to use AIOps features, the setting will be updated, but a warning will be returned.&lt;br /&gt;&lt;br /&gt;For PDRP customers, this feature is branded **Signal Intelligence** in the PagerDuty product UI. The API field names and values (e.g. `aiops`) are unchanged.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;
 
 ```sql
 UPDATE pagerduty.services.enablements

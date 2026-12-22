@@ -105,6 +105,10 @@ const RESOURCE_RULES = [
   { service: 'incident_types', re: /^\/incidents\/types(\/\{\})?$/, resource: 'incident_types' },
   { service: 'incident_types', re: /^\/incidents\/types\/\{\}\/custom_fields(\/\{\})?$/, resource: 'custom_fields' },
   { service: 'incident_types', re: /^\/incidents\/types\/\{\}\/custom_fields\/\{\}\/field_options(\/\{\})?$/, resource: 'custom_field_options' },
+  // post-incident reviews: one review per incident, listed account-wide at /incidents/reviews
+  { service: 'incident_reviews', re: /^\/incidents\/(reviews|\{\}\/review)$/, resource: 'incident_reviews' },
+  { service: 'incident_reviews', re: /^\/incidents\/(reviews|\{\}\/review)\/action_items$/, resource: 'incident_review_action_items' },
+  { service: 'incident_reviews', re: /^\/incidents\/\{\}\/review\/markers(\/\{\})?$/, resource: 'incident_review_markers' },
   // incidents
   { service: 'incidents', re: /^\/incidents\/\{\}\/business_services\/\{\}\/impacts$/, resource: 'business_service_impacts' },
   { service: 'incidents', re: /^\/incidents\/\{\}\/status_updates\/unsubscribe$/, resource: 'status_update_subscribers' },
@@ -157,6 +161,8 @@ const METHOD_RULES = [
   { verb: 'delete', re: /^\/oauth_delegations$/, method: 'revoke', sqlVerb: 'exec', objectKey: '' },
   // recommendations: the accepted-rule delete is an action on the recommended rules
   { verb: 'delete', re: /^\/recommendations\/event_orchestrations\/services\/\{\}\/accepted_rules\/\{\}$/, method: 'delete_accepted_rule', sqlVerb: 'exec', objectKey: '' },
+  // review action items are listed account-wide and per incident: one resource, two reads
+  { verb: 'get', re: /^\/incidents\/\{\}\/review\/action_items$/, method: 'list_by_incident', sqlVerb: 'select', objectKey: '$.action_items' },
   // the postmortem PUT is create-or-update
   { verb: 'put', re: /^\/status_pages\/\{\}\/posts\/\{\}\/postmortem$/, method: 'update', sqlVerb: 'update', objectKey: '' }
 ];

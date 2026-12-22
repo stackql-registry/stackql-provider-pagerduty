@@ -56,14 +56,15 @@ function check(name, cond, note = '') {
 const EXPECTED_SERVICES = [
   'abilities', 'add_ons', 'alert_grouping_settings', 'analytics', 'audit', 'automation_actions', 'business_services',
   'change_events', 'custom_fields', 'enrichment', 'escalation_policies', 'event_orchestrations', 'extension_schemas',
-  'extensions', 'incident_types', 'incident_workflows', 'incidents', 'ip_allow_lists', 'licenses', 'log_entries',
+  'extensions', 'incident_reviews', 'incident_types', 'incident_workflows', 'incidents', 'ip_allow_lists', 'licenses', 'log_entries',
   'maintenance_windows', 'notifications', 'oauth_delegations', 'on_calls', 'paused_incident_reports', 'priorities',
   'recommendations', 'rulesets', 'schedules', 'schedules_v3', 'service_dependencies', 'services', 'session_configurations',
   'sre_agent', 'standards', 'status_dashboards', 'status_pages', 'tags', 'teams', 'templates', 'users', 'vendors',
   'webhooks', 'workflow_integrations'
 ];
 const EXPECTED_RESOURCES = {
-  incidents: ['alerts', 'business_service_impacts', 'custom_field_values', 'incidents', 'log_entries', 'notes', 'outlier_incidents', 'past_incidents', 'related_incidents', 'responder_requests', 'status_update_subscribers', 'status_updates'],
+  incidents: ['alerts', 'business_service_impacts', 'custom_field_values', 'incidents', 'log_entries', 'notes', 'outlier_incidents', 'past_incidents', 'related_incidents', 'responder_requests', 'scribe_transcripts', 'status_update_subscribers', 'status_updates'],
+  incident_reviews: ['incident_review_action_items', 'incident_review_markers', 'incident_reviews'],
   services: ['audit_records', 'custom_field_values', 'enablements', 'integrations', 'rules', 'services'],
   teams: ['audit_records', 'escalation_policies', 'members', 'notification_subscriptions', 'teams'],
   users: ['audit_records', 'contact_methods', 'licenses', 'me', 'notification_rules', 'notification_subscriptions', 'oauth_delegations', 'oncall_handoff_notification_rules', 'sessions', 'status_update_notification_rules', 'users'],
@@ -133,7 +134,8 @@ const methods = (f, res) => docs[f].components['x-stackQL-resources'][res].metho
 check('audit.records.list carries cursor pagination', methods('audit.yaml', 'records').list.config?.pagination?.requestToken?.key === 'cursor' && methods('audit.yaml', 'records').list.config.pagination.responseToken.key === 'next_cursor');
 let paginated = 0;
 for (const d of Object.values(docs)) for (const res of Object.values(d.components['x-stackQL-resources'])) for (const m of Object.values(res.methods)) if (m.config?.pagination) paginated++;
-check('18 cursor-paginated list methods', paginated === 18, `got ${paginated}`);
+check('22 cursor-paginated list methods', paginated === 22, `got ${paginated}`);
+check('incident_review_action_items list / list_by_incident both cursor-paginated', ['list', 'list_by_incident'].every((m) => methods('incident_reviews.yaml', 'incident_review_action_items')[m]?.config?.pagination?.responseToken?.key === 'next_cursor'));
 check('incidents.list has limit (top) pushdown', methods('incidents.yaml', 'incidents').list.config?.queryParamPushdown?.top?.paramName === 'limit');
 check('analytics.incident_metrics.list objectKey $.data', methods('analytics.yaml', 'incident_metrics').list.response?.objectKey === '$.data');
 const fromParam = Object.values(docs['incidents.yaml'].components.parameters).find((p) => p.name === 'From');

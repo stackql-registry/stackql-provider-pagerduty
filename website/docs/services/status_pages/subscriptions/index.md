@@ -175,7 +175,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
-    <td><a href="#parameter-status"><code>status</code></a>, <a href="#parameter-channel"><code>channel</code></a></td>
+    <td><a href="#parameter-status"><code>status</code></a>, <a href="#parameter-channel"><code>channel</code></a>, <a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a>, <a href="#parameter-total"><code>total</code></a></td>
     <td>List Subscriptions for a Status Page by Status Page ID.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_pages.read`&lt;br /&gt;</td>
 </tr>
 <tr>
@@ -223,10 +223,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>Filter by Subscription channel.</td>
 </tr>
+<tr id="parameter-limit">
+    <td><CopyableCode code="limit" /></td>
+    <td><code>integer</code></td>
+    <td>The number of results per page.</td>
+</tr>
+<tr id="parameter-offset">
+    <td><CopyableCode code="offset" /></td>
+    <td><code>integer</code></td>
+    <td>Offset to start pagination search results.</td>
+</tr>
 <tr id="parameter-status">
     <td><CopyableCode code="status" /></td>
     <td><code>string</code></td>
     <td>Filter by Subscription status.</td>
+</tr>
+<tr id="parameter-total">
+    <td><CopyableCode code="total" /></td>
+    <td><code>boolean</code></td>
+    <td>By default the `total` field in pagination responses is set to `null` to provide the fastest possible response times. Set `total` to `true` for this field to be populated.  See our &#91;Pagination Docs&#93;(https:​//developer.pagerduty.com/docs/rest-api-v2/pagination/) for more information. </td>
 </tr>
 </tbody>
 </table>
@@ -278,6 +293,9 @@ FROM pagerduty.status_pages.subscriptions
 WHERE id = '{{ id }}' -- required
 AND status = '{{ status }}'
 AND channel = '{{ channel }}'
+AND limit = '{{ limit }}'
+AND offset = '{{ offset }}'
+AND total = '{{ total }}'
 ;
 ```
 </TabItem>

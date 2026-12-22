@@ -181,6 +181,15 @@ extensions,get,/extensions/{id},getExtension,Extensions,Get an extension,200,obj
 extensions,put,/extensions/{id},updateExtension,Extensions,Update an extension,200,object,extension,none,Accept|Content-Type,,application/json,extensions.write,,,extensions,update
 extensions,delete,/extensions/{id},deleteExtension,Extensions,Delete an extension,204,none,,none,Accept|Content-Type,,,extensions.write,,,extensions,delete
 extensions,post,/extensions/{id}/enable,enableExtension,Extensions,Enable an extension,200,object,extension,none,Accept|Content-Type,,,extensions.write,,,extensions,exec
+incident_reviews,get,/incidents/{id}/review,getIncidentReview,Post-Incident Reviews,Get a Post-Incident Review,200,object,incident_review,none,Accept|Content-Type,,,incident_reviews.read,,,reviews,select
+incident_reviews,post,/incidents/{id}/review,createIncidentReview,Post-Incident Reviews,Create a Post-Incident Review,201,object,incident_review,none,Accept|Content-Type,,application/json,incident_reviews.write,,,reviews,insert
+incident_reviews,put,/incidents/{id}/review,updateIncidentReview,Post-Incident Reviews,Update a Post-Incident Review,200,object,incident_review,none,Accept|Content-Type,,application/json,incident_reviews.write,,,reviews,update
+incident_reviews,get,/incidents/{id}/review/action_items,listIncidentReviewActionItems,Post-Incident Reviews,List action items for a Post-Incident Review,200,array,action_items,cursor,Accept|Content-Type,limit|cursor,,incident_reviews.read,,,review_action_items,select
+incident_reviews,get,/incidents/{id}/review/markers,listIncidentReviewMarkers,Post-Incident Reviews,List markers for a Post-Incident Review,200,array,markers,cursor,Accept|Content-Type,limit|cursor,,incident_reviews.read,,,review_markers,select
+incident_reviews,post,/incidents/{id}/review/markers,createIncidentReviewMarker,Post-Incident Reviews,Add a marker to a Post-Incident Review,201,object,marker,none,Accept|Content-Type,,application/json,incident_reviews.write,,,review_markers,insert
+incident_reviews,get,/incidents/{id}/review/markers/{marker_id},getIncidentReviewMarker,Post-Incident Reviews,Get a marker,200,object,marker,none,Accept|Content-Type,,,incident_reviews.read,,,review_markers,select
+incident_reviews,get,/incidents/reviews,listIncidentReviews,Post-Incident Reviews,List Post-Incident Reviews,200,array,incident_reviews,cursor,Accept|Content-Type,limit|cursor|status|status_not|status_not_empty|created_since|created_until|has_open_action_items,,incident_reviews.read,,,incident_reviews,select
+incident_reviews,get,/incidents/reviews/action_items,listAccountIncidentReviewActionItems,Post-Incident Reviews,List action items across all Post-Incident Reviews,200,array,action_items,cursor,Accept|Content-Type,limit|cursor|assignee|assignee_not|assignee_not_empty|status|status_not|status_not_empty|created_since|created_until,,incident_reviews.read,,,incident_review_action_items,select
 incident_types,get,/incidents/types,listIncidentTypes,Incident Types,List incident types,200,array,incident_types,none,Accept|Content-Type,filter,,incident_types.read,,,incident_types,select
 incident_types,post,/incidents/types,createIncidentType,Incident Types,Create an Incident Type,201,object,incident_type,none,Accept|Content-Type,,application/json,incident_types.write,,,incident_types,insert
 incident_types,get,/incidents/types/{type_id_or_name},getIncidentType,Incident Types,Get an Incident Type,200,object,incident_type,none,Accept|Content-Type,,,incident_types.read,,,incident_types,select
@@ -234,17 +243,18 @@ incidents,get,/incidents/{id}/past_incidents,getPastIncidents,Incidents,Get Past
 incidents,get,/incidents/{id}/related_incidents,getRelatedIncidents,Incidents,Get Related Incidents,200,array,related_incidents,none,Accept|Content-Type,additional_details[],,incidents.read,,,related_incidents,select
 incidents,post,/incidents/{id}/responder_requests,createIncidentResponderRequest,Incidents,Create a responder request for an incident,200,object,responder_request,none,Accept|Content-Type,,application/json,incidents.write,,,responder_requests,insert
 incidents,put,/incidents/{id}/responder_requests/cancel,cancelIncidentResponderRequest,Incidents,Cancel responder requests for an incident,200,array,responder_request_targets,none,Accept|Content-Type,,application/json,incidents.write,,,responder_requests,exec
+incidents,get,/incidents/{id}/scribe_transcripts,getIncidentScribeTranscripts,Incidents,Get Scribe transcripts for an incident,200,array,scribe_transcripts,none,Accept|Content-Type,format,,incidents.read,,,scribe_transcripts,select
 incidents,post,/incidents/{id}/snooze,createIncidentSnooze,Incidents,Snooze an incident,201,object,incident,none,Accept|Content-Type|From,,application/json,incidents.write,,,incidents,exec
 incidents,post,/incidents/{id}/status_updates,createIncidentStatusUpdate,Incidents,Create a status update on an incident,200,object,status_update,none,Accept|Content-Type|From,,application/json,incidents.write,,,status_updates,insert
 incidents,get,/incidents/{id}/status_updates/subscribers,getIncidentNotificationSubscribers,Incidents,List Notification Subscribers,200,array,subscribers,none,Accept,,,subscribers.read,,,status_update_subscribers,select
 incidents,post,/incidents/{id}/status_updates/subscribers,createIncidentNotificationSubscribers,Incidents,Add Notification Subscribers,200,array,subscriptions,none,Accept,,application/json,subscribers.write,,,status_update_subscribers,insert
 incidents,post,/incidents/{id}/status_updates/unsubscribe,removeIncidentNotificationSubscribers,Incidents,Remove Notification Subscriber,200,fields,,none,Accept,,application/json,subscribers.write,,,status_updates,exec
-ip_allow_lists,get,/ip_allow_lists,listIpAllowLists,IP Allow Lists,List IP allow lists,200,array,ip_allow_lists,none,X-EARLY-ACCESS|Accept,,,ip_allow_lists.read,,,ip_allow_lists,select
-ip_allow_lists,post,/ip_allow_lists,createIpAllowList,IP Allow Lists,Create an IP allow list,201,object,ip_allow_list,none,X-EARLY-ACCESS|Accept|Content-Type,,application/json,ip_allow_lists.write,,,ip_allow_lists,insert
-ip_allow_lists,get,/ip_allow_lists/{id},getIpAllowList,IP Allow Lists,Get an IP allow list,200,object,ip_allow_list,none,X-EARLY-ACCESS|Accept,,,ip_allow_lists.read,,,ip_allow_lists,select
-ip_allow_lists,put,/ip_allow_lists/{id},updateIpAllowList,IP Allow Lists,Update an IP allow list,200,object,ip_allow_list,none,X-EARLY-ACCESS|Accept|Content-Type,,application/json,ip_allow_lists.write,,,ip_allow_lists,update
-ip_allow_lists,delete,/ip_allow_lists/{id},deleteIpAllowList,IP Allow Lists,Delete an IP allow list,204,none,,none,X-EARLY-ACCESS|Accept,,,ip_allow_lists.write,,,ip_allow_lists,delete
-ip_allow_lists,get,/ip_allow_lists/{id}/audit/records,listIpAllowListAuditRecords,IP Allow Lists,List audit records for an IP allow list,200,array,records,cursor,X-EARLY-ACCESS|Accept|Content-Type,limit|cursor|since|until,,audit_records.read,,,audit_records,select
+ip_allow_lists,get,/ip_allow_lists,listIpAllowLists,IP Allow Lists,List IP allow lists,200,array,ip_allow_lists,none,Accept,,,ip_allow_lists.read,,,ip_allow_lists,select
+ip_allow_lists,post,/ip_allow_lists,createIpAllowList,IP Allow Lists,Create an IP allow list,201,object,ip_allow_list,none,Accept|Content-Type,,application/json,ip_allow_lists.write,,,ip_allow_lists,insert
+ip_allow_lists,get,/ip_allow_lists/{id},getIpAllowList,IP Allow Lists,Get an IP allow list,200,object,ip_allow_list,none,Accept,,,ip_allow_lists.read,,,ip_allow_lists,select
+ip_allow_lists,put,/ip_allow_lists/{id},updateIpAllowList,IP Allow Lists,Update an IP allow list,200,object,ip_allow_list,none,Accept|Content-Type,,application/json,ip_allow_lists.write,,,ip_allow_lists,update
+ip_allow_lists,delete,/ip_allow_lists/{id},deleteIpAllowList,IP Allow Lists,Delete an IP allow list,204,none,,none,Accept,,,ip_allow_lists.write,,,ip_allow_lists,delete
+ip_allow_lists,get,/ip_allow_lists/{id}/audit/records,listIpAllowListAuditRecords,IP Allow Lists,List audit records for an IP allow list,200,array,records,cursor,Accept|Content-Type,limit|cursor|since|until,,audit_records.read,,,audit_records,select
 licenses,get,/license_allocations,listLicenseAllocations,Licenses,List License Allocations,200,array,license_allocations,offset,Accept|Content-Type,limit|offset,,licenses.read,,,license_allocations,select
 licenses,get,/licenses,listLicenses,Licenses,List Licenses,200,array,licenses,none,Accept|Content-Type,,,licenses.read,,,licenses,select
 log_entries,get,/log_entries,listLogEntries,Log Entries,List log entries,200,array,log_entries,offset,Accept|Content-Type,limit|offset|total|time_zone|since|until|is_overview|include[]|team_ids[],,incidents.read,,,log_entries,select
@@ -287,29 +297,29 @@ schedules,post,/schedules/{id}/overrides,createScheduleOverride,Schedules,Create
 schedules,delete,/schedules/{id}/overrides/{override_id},deleteScheduleOverride,Schedules,Delete an override,200,none,,none,Accept|Content-Type,,,schedules.write,,,overrides,delete
 schedules,get,/schedules/{id}/users,listScheduleUsers,Schedules,List users on call.,200,array,users,none,Accept|Content-Type,since|until,,users.read,,,users,select
 schedules,post,/schedules/preview,createSchedulePreview,Schedules,Preview a schedule,200,object,schedule,none,Accept|Content-Type,since|until|overflow,application/json,schedules.write,,,schedules,exec
-schedules_v3,get,/v3/schedules,listSchedulesV3,Schedules_v3,List schedules,200,array,schedules,offset,,limit|offset|query|total|team_ids[],,,,,schedules,select
+schedules_v3,get,/v3/schedules,listSchedulesV3,Schedules_v3,List schedules,200,array,schedules,offset,,limit|offset|query|total|team_ids[]|user_id,,,,,schedules,select
 schedules_v3,post,/v3/schedules,createScheduleV3,Schedules_v3,Create a schedule,201,object,schedule,none,,,application/json,,,,schedules,insert
 schedules_v3,get,/v3/schedules/{id},getScheduleV3,Schedules_v3,Get a schedule,200,object,schedule,none,,since|until|time_zone|overflow|include[],,,,,schedules,select
 schedules_v3,put,/v3/schedules/{id},updateScheduleV3,Schedules_v3,Update a schedule,200,object,schedule,none,,,application/json,,,,schedules,update
 schedules_v3,delete,/v3/schedules/{id},deleteScheduleV3,Schedules_v3,Delete a schedule,204,none,,none,,,,,,,schedules,delete
 schedules_v3,get,/v3/schedules/{id}/audit/records,listSchedulesAuditRecordsV3,Schedules_v3,List audit records for a schedule,200,array,records,cursor,Accept|Content-Type,limit|cursor|since|until,,audit_records.read,,,audit_records,select
-schedules_v3,get,/v3/schedules/{id}/custom_shifts,listCustomShifts,Schedules_v3,List custom shifts,200,array,custom_shifts,offset,,since|until|time_zone|overflow|limit|offset,,,,,custom_shifts,select
+schedules_v3,get,/v3/schedules/{id}/custom_shifts,listCustomShifts,Schedules_v3,List custom shifts,200,array,custom_shifts,none,,since|until|time_zone|overflow,,,,,custom_shifts,select
 schedules_v3,post,/v3/schedules/{id}/custom_shifts,createCustomShifts,Schedules_v3,Create custom shifts,201,array,custom_shifts,none,,,application/json,,,,custom_shifts,insert
 schedules_v3,get,/v3/schedules/{id}/custom_shifts/{custom_shift_id},getCustomShift,Schedules_v3,Get a custom shift,200,object,custom_shift,none,,,,,,,custom_shifts,select
 schedules_v3,put,/v3/schedules/{id}/custom_shifts/{custom_shift_id},updateCustomShift,Schedules_v3,Update a custom shift,200,object,custom_shift,none,,,application/json,,,,custom_shifts,update
 schedules_v3,delete,/v3/schedules/{id}/custom_shifts/{custom_shift_id},deleteCustomShift,Schedules_v3,Delete a custom shift,204,none,,none,,,,,,,custom_shifts,delete
-schedules_v3,get,/v3/schedules/{id}/overrides,listOverrides,Schedules_v3,List overrides,200,array,overrides,offset,,since|until|time_zone|overflow|limit|offset,,,,,overrides,select
+schedules_v3,get,/v3/schedules/{id}/overrides,listOverrides,Schedules_v3,List overrides,200,array,overrides,none,,since|until|time_zone|overflow,,,,,overrides,select
 schedules_v3,post,/v3/schedules/{id}/overrides,createOverrides,Schedules_v3,Create overrides,201,array,overrides,none,,,application/json,,,,overrides,insert
 schedules_v3,get,/v3/schedules/{id}/overrides/{override_id},getOverride,Schedules_v3,Get an override,200,object,override,none,,,,,,,overrides,select
 schedules_v3,put,/v3/schedules/{id}/overrides/{override_id},updateOverride,Schedules_v3,Update an override,200,object,override,none,,,application/json,,,,overrides,update
 schedules_v3,delete,/v3/schedules/{id}/overrides/{override_id},deleteOverride,Schedules_v3,Delete an override,204,none,,none,,,,,,,overrides,delete
 schedules_v3,get,/v3/schedules/{id}/rotations,listRotations,Schedules_v3,List rotations,200,array,rotations,offset,,limit|offset,,,,,rotations,select
 schedules_v3,post,/v3/schedules/{id}/rotations,createRotation,Schedules_v3,Create a rotation,201,object,rotation,none,,,application/json,,,,rotations,insert
-schedules_v3,get,/v3/schedules/{id}/rotations/{rotation_id},getRotation,Schedules_v3,Get a rotation,200,object,rotation,none,,since|until,,,,,rotations,select
+schedules_v3,get,/v3/schedules/{id}/rotations/{rotation_id},getRotation,Schedules_v3,Get a rotation,200,object,rotation,none,,,,,,,rotations,select
 schedules_v3,delete,/v3/schedules/{id}/rotations/{rotation_id},deleteRotation,Schedules_v3,Delete a rotation,204,none,,none,,,,,,,rotations,delete
 schedules_v3,get,/v3/schedules/{id}/rotations/{rotation_id}/events,listEvents,Schedules_v3,List events,200,array,events,offset,,limit|offset,,,,,events,select
 schedules_v3,post,/v3/schedules/{id}/rotations/{rotation_id}/events,createEvent,Schedules_v3,Create an event,201,object,event,none,,,application/json,,,,events,insert
-schedules_v3,get,/v3/schedules/{id}/rotations/{rotation_id}/events/{event_id},getEvent,Schedules_v3,Get an event,200,object,event,none,,since|until,,,,,events,select
+schedules_v3,get,/v3/schedules/{id}/rotations/{rotation_id}/events/{event_id},getEvent,Schedules_v3,Get an event,200,object,event,none,,,,,,,events,select
 schedules_v3,put,/v3/schedules/{id}/rotations/{rotation_id}/events/{event_id},updateEvent,Schedules_v3,Update an event,200,object,event,none,,,application/json,,,,events,update
 schedules_v3,delete,/v3/schedules/{id}/rotations/{rotation_id}/events/{event_id},deleteEvent,Schedules_v3,Delete an event,204,none,,none,,,,,,,events,delete
 service_dependencies,post,/service_dependencies/associate,createServiceDependency,Service Dependencies,Associate service dependencies,200,array,relationships,none,Accept|Content-Type,,application/json,services.write,,,service_dependencies,exec
@@ -350,15 +360,15 @@ status_dashboards,get,/status_dashboards/{id},getStatusDashboardById,Status Dash
 status_dashboards,get,/status_dashboards/{id}/service_impacts,getStatusDashboardServiceImpactsById,Status Dashboards,Get impacted Business Services for a Status Dashboard by `id`.,200,array,services,none,Accept,additional_fields[],,status_dashboards.read,,,service_impacts,select
 status_dashboards,get,/status_dashboards/url_slugs/{url_slug},getStatusDashboardByUrlSlug,Status Dashboards,Get a single Status Dashboard by `url_slug`,200,object,status_dashboard,none,Accept,,,status_dashboards.read,,,url_slugs,select
 status_dashboards,get,/status_dashboards/url_slugs/{url_slug}/service_impacts,getStatusDashboardServiceImpactsByUrlSlug,Status Dashboards,Get impacted Business Services for a  Status Dashboard by `url_slug`,200,array,services,none,Accept,additional_fields[],,status_dashboards.read,,,url_slug_service_impacts,select
-status_pages,get,/status_pages,listStatusPages,Status Pages,List Status Pages,200,array,status_pages,none,Accept,status_page_type,,status_pages.read,,,status_pages,select
-status_pages,get,/status_pages/{id}/impacts,listStatusPageImpacts,Status Pages,List Status Page Impacts,200,array,impacts,none,Accept,post_type,,status_pages.read,,,impacts,select
+status_pages,get,/status_pages,listStatusPages,Status Pages,List Status Pages,200,array,status_pages,offset,Accept,status_page_type|limit|offset|total,,status_pages.read,,,status_pages,select
+status_pages,get,/status_pages/{id}/impacts,listStatusPageImpacts,Status Pages,List Status Page Impacts,200,array,impacts,offset,Accept,post_type|limit|offset|total,,status_pages.read,,,impacts,select
 status_pages,get,/status_pages/{id}/impacts/{impact_id},getStatusPageImpact,Status Pages,Get a Status Page Impact,200,object,impact,none,Accept,,,status_pages.read,,,impacts,select
-status_pages,get,/status_pages/{id}/posts,listStatusPagePosts,Status Pages,List Status Page Posts,200,array,posts,none,Accept,post_type|reviewed_status|status[],,status_pages.read,,,posts,select
+status_pages,get,/status_pages/{id}/posts,listStatusPagePosts,Status Pages,List Status Page Posts,200,array,posts,offset,Accept,post_type|reviewed_status|status[]|limit|offset|total,,status_pages.read,,,posts,select
 status_pages,post,/status_pages/{id}/posts,createStatusPagePost,Status Pages,Create a Status Page Post,201,object,post,none,Accept,,application/json,status_pages.write,,,posts,insert
 status_pages,get,/status_pages/{id}/posts/{post_id},getStatusPagePost,Status Pages,Get a Status Page Post,200,object,post,none,Accept,include[],,status_pages.read,,,posts,select
 status_pages,put,/status_pages/{id}/posts/{post_id},updateStatusPagePost,Status Pages,Update a Status Page Post,200,object,post,none,Accept,,application/json,status_pages.write,,,posts,update
 status_pages,delete,/status_pages/{id}/posts/{post_id},deleteStatusPagePost,Status Pages,Delete a Status Page Post,204,none,,none,Accept,,,status_pages.write,,,posts,delete
-status_pages,get,/status_pages/{id}/posts/{post_id}/post_updates,listStatusPagePostUpdates,Status Pages,List Status Page Post Updates,200,array,post_updates,none,Accept,reviewed_status,,status_pages.read,,,post_updates,select
+status_pages,get,/status_pages/{id}/posts/{post_id}/post_updates,listStatusPagePostUpdates,Status Pages,List Status Page Post Updates,200,array,post_updates,offset,Accept,reviewed_status|limit|offset|total,,status_pages.read,,,post_updates,select
 status_pages,post,/status_pages/{id}/posts/{post_id}/post_updates,createStatusPagePostUpdate,Status Pages,Create a Status Page Post Update,201,object,post_update,none,Accept,,application/json,status_pages.write,,,post_updates,insert
 status_pages,get,/status_pages/{id}/posts/{post_id}/post_updates/{post_update_id},getPostUpdate,Status Pages,Get a Status Page Post Update,200,object,post_update,none,Accept,,,status_pages.read,,,post_updates,select
 status_pages,put,/status_pages/{id}/posts/{post_id}/post_updates/{post_update_id},updateStatusPagePostUpdate,Status Pages,Update a Status Page Post Update,200,object,post_update,none,Accept,,application/json,status_pages.write,,,post_updates,update
@@ -366,13 +376,13 @@ status_pages,delete,/status_pages/{id}/posts/{post_id}/post_updates/{post_update
 status_pages,get,/status_pages/{id}/posts/{post_id}/postmortem,getPostmortem,Status Pages,Get a Post Postmortem,200,object,postmortem,none,Accept,,,status_pages.read,,,postmortems,select
 status_pages,put,/status_pages/{id}/posts/{post_id}/postmortem,createOrUpdateStatusPagePostmortem,Status Pages,Create or Update a Post Postmortem,200,object,postmortem,none,Accept,,application/json,status_pages.write,,,postmortems,update
 status_pages,delete,/status_pages/{id}/posts/{post_id}/postmortem,deleteStatusPagePostmortem,Status Pages,Delete a Post Postmortem,204,none,,none,Accept,,,status_pages.write,,,postmortems,delete
-status_pages,get,/status_pages/{id}/services,listStatusPageServices,Status Pages,List Status Page Services,200,array,services,none,Accept,,,status_pages.read,,,services,select
+status_pages,get,/status_pages/{id}/services,listStatusPageServices,Status Pages,List Status Page Services,200,array,services,offset,Accept,limit|offset|total,,status_pages.read,,,services,select
 status_pages,get,/status_pages/{id}/services/{service_id},getStatusPageService,Status Pages,Get a Status Page Service,200,object,service,none,Accept,,,status_pages.read,,,services,select
-status_pages,get,/status_pages/{id}/severities,listStatusPageSeverities,Status Pages,List Status Page Severities,200,array,severities,none,Accept,post_type,,status_pages.read,,,severities,select
+status_pages,get,/status_pages/{id}/severities,listStatusPageSeverities,Status Pages,List Status Page Severities,200,array,severities,offset,Accept,post_type|limit|offset|total,,status_pages.read,,,severities,select
 status_pages,get,/status_pages/{id}/severities/{severity_id},getStatusPageSeverity,Status Pages,Get a Status Page Severity,200,object,severity,none,Accept,,,status_pages.read,,,severities,select
-status_pages,get,/status_pages/{id}/statuses,listStatusPageStatuses,Status Pages,List Status Page Statuses,200,array,statuses,none,Accept,post_type,,status_pages.read,,,statuses,select
+status_pages,get,/status_pages/{id}/statuses,listStatusPageStatuses,Status Pages,List Status Page Statuses,200,array,statuses,offset,Accept,post_type|limit|offset|total,,status_pages.read,,,statuses,select
 status_pages,get,/status_pages/{id}/statuses/{status_id},getStatusPageStatus,Status Pages,Get a Status Page Status,200,object,status,none,Accept,,,status_pages.read,,,statuses,select
-status_pages,get,/status_pages/{id}/subscriptions,listStatusPageSubscriptions,Status Pages,List Status Page Subscriptions,200,array,subscriptions,none,Accept,status|channel,,status_pages.read,,,subscriptions,select
+status_pages,get,/status_pages/{id}/subscriptions,listStatusPageSubscriptions,Status Pages,List Status Page Subscriptions,200,array,subscriptions,offset,Accept,status|channel|limit|offset|total,,status_pages.read,,,subscriptions,select
 status_pages,post,/status_pages/{id}/subscriptions,createStatusPageSubscription,Status Pages,Create a Status Page Subscription,201,object,subscription,none,Accept,,application/json,status_pages.write,,,subscriptions,insert
 status_pages,get,/status_pages/{id}/subscriptions/{subscription_id},getStatusPageSubscription,Status Pages,Get a Status Page Subscription,200,object,subscription,none,Accept,,,status_pages.read,,,subscriptions,select
 status_pages,delete,/status_pages/{id}/subscriptions/{subscription_id},deleteStatusPageSubscription,Status Pages,Delete a Status Page Subscription,204,none,,none,Accept,,,status_pages.write,,,subscriptions,delete

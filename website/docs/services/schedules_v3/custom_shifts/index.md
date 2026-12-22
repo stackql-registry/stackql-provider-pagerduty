@@ -169,8 +169,8 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-since"><code>since</code></a>, <a href="#parameter-until"><code>until</code></a></td>
-    <td><a href="#parameter-time_zone"><code>time_zone</code></a>, <a href="#parameter-overflow"><code>overflow</code></a>, <a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a></td>
-    <td>&lt;!-- theme: info --&gt;&lt;br /&gt;&lt;br /&gt;&gt; **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**&lt;br /&gt;&gt;&lt;br /&gt;&gt; 1. **Update your automations** to use the V3 API for all new shift-based schedules&lt;br /&gt;&gt; 2. **Keep the V2 endpoint** for your existing schedules&lt;br /&gt;&gt;&lt;br /&gt;&gt; An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. &#91;Learn more&#93;(https:​//support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).&lt;br /&gt;&lt;br /&gt;Retrieve custom shifts for a schedule within a time range.&lt;br /&gt;&lt;br /&gt;**`since` and `until` are required.**&lt;br /&gt;</td>
+    <td><a href="#parameter-time_zone"><code>time_zone</code></a>, <a href="#parameter-overflow"><code>overflow</code></a></td>
+    <td>&lt;!-- theme: info --&gt;&lt;br /&gt;&lt;br /&gt;&gt; **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**&lt;br /&gt;&gt;&lt;br /&gt;&gt; 1. **Update your automations** to use the V3 API for all new shift-based schedules&lt;br /&gt;&gt; 2. **Keep the V2 endpoint** for your existing schedules&lt;br /&gt;&gt;&lt;br /&gt;&gt; An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. &#91;Learn more&#93;(https:​//support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).&lt;br /&gt;&lt;br /&gt;Retrieve custom shifts for a schedule within a time range.&lt;br /&gt;&lt;br /&gt;**`since` and `until` are required.**&lt;br /&gt;&lt;br /&gt;Returns every custom shift that overlaps the window.&lt;br /&gt;</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
@@ -222,22 +222,12 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-since">
     <td><CopyableCode code="since" /></td>
     <td><code>string (date-time)</code></td>
-    <td>Start of time range (ISO 8601) (example: 2026-06-01T00:00:00Z)</td>
+    <td>Start of time range (ISO 8601). Can be at most 2 years in the future.  (example: 2026-06-01T00:00:00Z)</td>
 </tr>
 <tr id="parameter-until">
     <td><CopyableCode code="until" /></td>
     <td><code>string (date-time)</code></td>
-    <td>End of time range (ISO 8601) (example: 2026-06-28T23:59:59Z)</td>
-</tr>
-<tr id="parameter-limit">
-    <td><CopyableCode code="limit" /></td>
-    <td><code>integer</code></td>
-    <td></td>
-</tr>
-<tr id="parameter-offset">
-    <td><CopyableCode code="offset" /></td>
-    <td><code>integer</code></td>
-    <td></td>
+    <td>End of time range (ISO 8601). Can be at most 2 years and 2 weeks in the future.  (example: 2026-06-28T23:59:59Z)</td>
 </tr>
 <tr id="parameter-overflow">
     <td><CopyableCode code="overflow" /></td>
@@ -282,7 +272,7 @@ AND custom_shift_id = '{{ custom_shift_id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-&lt;!-- theme: info --&gt;&lt;br /&gt;&lt;br /&gt;&gt; **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**&lt;br /&gt;&gt;&lt;br /&gt;&gt; 1. **Update your automations** to use the V3 API for all new shift-based schedules&lt;br /&gt;&gt; 2. **Keep the V2 endpoint** for your existing schedules&lt;br /&gt;&gt;&lt;br /&gt;&gt; An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. &#91;Learn more&#93;(https:​//support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).&lt;br /&gt;&lt;br /&gt;Retrieve custom shifts for a schedule within a time range.&lt;br /&gt;&lt;br /&gt;**`since` and `until` are required.**&lt;br /&gt;
+&lt;!-- theme: info --&gt;&lt;br /&gt;&lt;br /&gt;&gt; **Important note:** Shift-based schedules use the V3 API and are not compatible with V2 automations. **To create automations for Shift-Based Schedules, you need to:**&lt;br /&gt;&gt;&lt;br /&gt;&gt; 1. **Update your automations** to use the V3 API for all new shift-based schedules&lt;br /&gt;&gt; 2. **Keep the V2 endpoint** for your existing schedules&lt;br /&gt;&gt;&lt;br /&gt;&gt; An upgrade tool for existing schedules is coming soon; your legacy schedules will keep working in the meantime. &#91;Learn more&#93;(https:​//support.pagerduty.com/main/docs/shift-based-schedules-api-upgrade-examples).&lt;br /&gt;&lt;br /&gt;Retrieve custom shifts for a schedule within a time range.&lt;br /&gt;&lt;br /&gt;**`since` and `until` are required.**&lt;br /&gt;&lt;br /&gt;Returns every custom shift that overlaps the window.&lt;br /&gt;
 
 ```sql
 SELECT
@@ -299,8 +289,6 @@ AND since = '{{ since }}' -- required
 AND until = '{{ until }}' -- required
 AND time_zone = '{{ time_zone }}'
 AND overflow = '{{ overflow }}'
-AND limit = '{{ limit }}'
-AND offset = '{{ offset }}'
 ;
 ```
 </TabItem>

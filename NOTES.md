@@ -10,7 +10,7 @@ Compared with the previous provider (33 services, 438 methods): 11 new services 
 
 ## 2. Header parameters
 
-`Accept` (424 operations) and `Content-Type` (334) are declared REQUIRED with defaults. any-sdk's required-parameter check is `param.Required && !param.AllowEmptyValue` (params.go), defaults notwithstanding, so unmodified they would be required WHERE / INSERT keys on every method. Probe: with the parameters present and optional, stackql sent `Accept: application/json` regardless of a WHERE value (the response media type wins), and `Content-Type: application/json` on writes. The API serves v2 for that Accept (the previous release behaved identically). Both parameters are therefore removed by `pre_normalize.mjs` (758 references dropped). `X-EARLY-ACCESS` (6 operations, `ip_allow_lists`) is given the enum value as its default and IS prefilled by any-sdk (operation_store.go header prefill; verified by the mock: the header arrives without a WHERE value, and a WHERE value also arrives).
+`Accept` (424 operations) and `Content-Type` (334) are declared REQUIRED with defaults. any-sdk's required-parameter check is `param.Required && !param.AllowEmptyValue` (params.go), defaults notwithstanding, so unmodified they would be required WHERE / INSERT keys on every method. Probe: with the parameters present and optional, stackql sent `Accept: application/json` regardless of a WHERE value (the response media type wins), and `Content-Type: application/json` on writes. The API serves v2 for that Accept (the previous release behaved identically). Both parameters are therefore removed by `pre_normalize.mjs` (758 references dropped). `X-EARLY-ACCESS` (6 operations, `ip_allow_lists`) is given the enum value as its default and IS prefilled by any-sdk (operation_store.go header prefill; verified by the mock: the header arrives without a WHERE value, and a WHERE value also arrives). Since the 2026-12-22 refresh no operation declares `X-EARLY-ACCESS`: the IP allow lists left early access and the vendor dropped the header (section 12); the default logic stays for the next early-access surface.
 
 ## 3. The From header
 
@@ -38,8 +38,8 @@ Verified by the failure they fix (stackql load errors) and by DESCRIBE afterward
 
 Two styles in the spec (inventory, `provider-dev/config/endpoint_inventory.csv`):
 
-- **Cursor** (18 GETs: audit records at seven scopes, automation actions and runners, incident workflow actions and triggers, workflow integrations and connections, enrichment records, user OAuth delegations, recommended rules, status dashboards, impacted business services): `cursor` query parameter, `next_cursor` in the body. Configured per method (`config.pagination`, requestToken `cursor`/query, responseToken `next_cursor`/body); verified by the mock - `audit.records` returns 3 rows across 2 pages and the second request carries `cursor=<next_cursor>`.
-- **Classic offset** (41 GETs: incidents, services, users, teams, schedules, log entries, notifications, on-calls, etc.): `offset` / `limit` parameters, `more` / `total` in the body, no next token. any-sdk's pagination algorithms are token (request token + response token), `page_number` (current page vs total pages), `link_header_next` and `odata_next_link` - none can express "offset += limit while more" (pagination.go). Not configured; `limit` (max 100, default 25) and `offset` are ordinary WHERE parameters, documented on the landing page. **Core follow-up**: an `offset` pagination algorithm in any-sdk (`requestToken` offset, `responseTerminator` `more`) would make these 41 collections traverse automatically.
+- **Cursor** (22 GETs: audit records at seven scopes, automation actions and runners, incident workflow actions and triggers, workflow integrations and connections, enrichment records, user OAuth delegations, recommended rules, status dashboards, impacted business services, post-incident reviews, review action items account-wide and per incident, review markers): `cursor` query parameter, `next_cursor` in the body. Configured per method (`config.pagination`, requestToken `cursor`/query, responseToken `next_cursor`/body); verified by the mock - `audit.records` returns 3 rows across 2 pages and the second request carries `cursor=<next_cursor>`.
+- **Classic offset** (47 GETs: incidents, services, users, teams, schedules, log entries, notifications, on-calls, the status page lists, etc.): `offset` / `limit` parameters, `more` / `total` in the body, no next token. any-sdk's pagination algorithms are token (request token + response token), `page_number` (current page vs total pages), `link_header_next` and `odata_next_link` - none can express "offset += limit while more" (pagination.go). Not configured; `limit` (max 100, default 25) and `offset` are ordinary WHERE parameters, documented on the landing page. **Core follow-up**: an `offset` pagination algorithm in any-sdk (`requestToken` offset, `responseTerminator` `more`) would make these 41 collections traverse automatically.
 
 ## 6. Query parameter pushdown
 
@@ -67,10 +67,21 @@ PagerDuty applies a per-key rate limit to the REST API (documented on the develo
 
 | Layer | Status |
 |---|---|
-| Offline validation (`make test-offline`) | 33/33 |
-| Mock-server integration (`make test-integration`) | 46/46 (6 informational: Accept value, orderBy pushdown, exec From spellings, early-access prefill) |
-| Meta routes (`make test-meta`) | 44 services, 162 resources, 463 methods, 223 selectable, 9 non-selectable resources, no failures |
+| Offline validation (`make test-offline`) | 35/35 |
+| Mock-server integration (`make test-integration`) | 45/45 (5 informational: Accept value, orderBy pushdown, exec From spellings) |
+| Meta routes (`make test-meta`) | 45 services, 166 resources, 473 methods, 230 selectable, 9 non-selectable resources, no failures |
 | Docs + website (`make docs`, `make website`) | 206 pages, no broken links |
 | Live smoke (`make smoke`) | not run during the refresh (no account access) - run before publishing, then `make smoke-live` after |
 
 Non-selectable resources (write-only surfaces): `business_services.account_subscriptions`, `enrichment.servicenow_tables`, `incident_workflows.instances`, `incident_workflows.trigger_services`, `incidents.responder_requests`, `incidents.status_updates`, `oauth_delegations.oauth_delegations`, `service_dependencies.dependencies`, `teams.escalation_policies`.
+
+## 12. Spec refreshes
+
+2026-12-22: `make refresh-spec` accepted the upstream change flagged by the spec-drift issue (sha256 `b2e80f8b83b1...` -> `5d94888ecd30...`; 273 -> 280 paths, 465 -> 475 operations, 47 -> 48 tags). No operation was removed or renamed.
+
+- **Added**: the `Post-Incident Reviews` tag (9 operations) becomes the `incident_reviews` service: `incident_reviews` (list account-wide at `/incidents/reviews`; get, create, update per incident at `/incidents/{id}/review`), `incident_review_action_items` (`list` account-wide, `list_by_incident` per incident; one resource, disambiguated by `METHOD_RULES` as `workflow_integrations.connections` is) and `incident_review_markers` (list, get, create). The lists are cursor-paginated (`next_cursor`), so post-process configures them. `GET /incidents/{id}/scribe_transcripts` becomes `incidents.scribe_transcripts.list`.
+- **IP allow lists left early access**: the required `X-EARLY-ACCESS: ip-allow-lists` header is gone from all six operations. The SQL parameter goes with it, so a query that still passes `"X-EARLY-ACCESS"` in WHERE now fails with `could not locate symbol`; queries that left it to the default are unaffected. The mock no longer requires the header and the integration check asserts none is sent.
+- **Parameters**: the eight status page lists gained `limit` / `offset` / `total` (classic offset pagination, not configured, as in section 5); `GET /v3/schedules` gained `user_id`; the v3 custom shift and override lists lost `limit` / `offset`, and the v3 rotation and event reads lost `since` / `until` (WHERE values for those now fail the same way). The `ip_allow_lists` create body documents `targets` (web / mobile surfaces).
+
+`make build`: 45 services, 166 resources, 473 methods (+1 service, +4 resources, +10 methods; no method removed or re-verbed); `make test` passes (offline 35/35, integration 45/45, meta routes with no failures).
+

@@ -205,7 +205,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
-    <td><a href="#parameter-post_type"><code>post_type</code></a>, <a href="#parameter-reviewed_status"><code>reviewed_status</code></a>, <a href="#parameter-status[]"><code>status[]</code></a></td>
+    <td><a href="#parameter-post_type"><code>post_type</code></a>, <a href="#parameter-reviewed_status"><code>reviewed_status</code></a>, <a href="#parameter-status[]"><code>status[]</code></a>, <a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a>, <a href="#parameter-total"><code>total</code></a></td>
     <td>List Posts for a Status Page by Status Page ID.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_pages.read`&lt;br /&gt;</td>
 </tr>
 <tr>
@@ -260,6 +260,16 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>array</code></td>
     <td>Array of additional Models to include in response.</td>
 </tr>
+<tr id="parameter-limit">
+    <td><CopyableCode code="limit" /></td>
+    <td><code>integer</code></td>
+    <td>The number of results per page.</td>
+</tr>
+<tr id="parameter-offset">
+    <td><CopyableCode code="offset" /></td>
+    <td><code>integer</code></td>
+    <td>Offset to start pagination search results.</td>
+</tr>
 <tr id="parameter-post_type">
     <td><CopyableCode code="post_type" /></td>
     <td><code>string</code></td>
@@ -274,6 +284,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="status[]" /></td>
     <td><code>array</code></td>
     <td>Filter by an array of Status identifiers.</td>
+</tr>
+<tr id="parameter-total">
+    <td><CopyableCode code="total" /></td>
+    <td><code>boolean</code></td>
+    <td>By default the `total` field in pagination responses is set to `null` to provide the fastest possible response times. Set `total` to `true` for this field to be populated.  See our &#91;Pagination Docs&#93;(https:​//developer.pagerduty.com/docs/rest-api-v2/pagination/) for more information. </td>
 </tr>
 </tbody>
 </table>
@@ -333,6 +348,9 @@ WHERE id = '{{ id }}' -- required
 AND post_type = '{{ post_type }}'
 AND reviewed_status = '{{ reviewed_status }}'
 AND status[] = '{{ status[] }}'
+AND limit = '{{ limit }}'
+AND offset = '{{ offset }}'
+AND total = '{{ total }}'
 ;
 ```
 </TabItem>
@@ -384,9 +402,6 @@ post
         ends_at: "{{ ends_at }}"
         updates:
           - self: "{{ self }}"
-            post:
-              id: "{{ id }}"
-              type: "{{ type }}"
             message: "{{ message }}"
             status:
               id: "{{ id }}"

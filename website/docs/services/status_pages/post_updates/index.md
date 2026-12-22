@@ -215,7 +215,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-post_id"><code>post_id</code></a></td>
-    <td><a href="#parameter-reviewed_status"><code>reviewed_status</code></a></td>
+    <td><a href="#parameter-reviewed_status"><code>reviewed_status</code></a>, <a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a>, <a href="#parameter-total"><code>total</code></a></td>
     <td>List Post Updates for a Status Page by Status Page ID and Post ID.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_pages.read`&lt;br /&gt;</td>
 </tr>
 <tr>
@@ -270,10 +270,25 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td>The ID of the Status Page Post Update.</td>
 </tr>
+<tr id="parameter-limit">
+    <td><CopyableCode code="limit" /></td>
+    <td><code>integer</code></td>
+    <td>The number of results per page.</td>
+</tr>
+<tr id="parameter-offset">
+    <td><CopyableCode code="offset" /></td>
+    <td><code>integer</code></td>
+    <td>Offset to start pagination search results.</td>
+</tr>
 <tr id="parameter-reviewed_status">
     <td><CopyableCode code="reviewed_status" /></td>
     <td><code>string</code></td>
     <td>Filter by the reviewed status of the Post Update to retrieve.</td>
+</tr>
+<tr id="parameter-total">
+    <td><CopyableCode code="total" /></td>
+    <td><code>boolean</code></td>
+    <td>By default the `total` field in pagination responses is set to `null` to provide the fastest possible response times. Set `total` to `true` for this field to be populated.  See our &#91;Pagination Docs&#93;(https:​//developer.pagerduty.com/docs/rest-api-v2/pagination/) for more information. </td>
 </tr>
 </tbody>
 </table>
@@ -334,6 +349,9 @@ FROM pagerduty.status_pages.post_updates
 WHERE id = '{{ id }}' -- required
 AND post_id = '{{ post_id }}' -- required
 AND reviewed_status = '{{ reviewed_status }}'
+AND limit = '{{ limit }}'
+AND offset = '{{ offset }}'
+AND total = '{{ total }}'
 ;
 ```
 </TabItem>

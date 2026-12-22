@@ -19,13 +19,13 @@ softwareApplication: true
 
 import CopyableCode from '@site/src/components/CopyableCode/CopyableCode';
 
-Query, provision and operate PagerDuty using SQL - incidents (with their alerts, notes, log entries, status updates and responder requests), services and their integrations, escalation policies, schedules and on-calls, teams and users, maintenance windows, business services, event orchestrations, incident workflows, automation actions, tags, webhooks, status pages, audit records and analytics. The full REST API v2 surface (44 services, 162 resources, 463 methods) generated from the vendor's published OpenAPI description.
+Query, provision and operate PagerDuty using SQL - incidents (with their alerts, notes, log entries, status updates and responder requests), services and their integrations, escalation policies, schedules and on-calls, teams and users, maintenance windows, business services, event orchestrations, incident workflows, automation actions, tags, webhooks, status pages, post-incident reviews, audit records and analytics. The full REST API v2 surface (45 services, 166 resources, 473 methods) generated from the vendor's published OpenAPI description.
 
 
 :::info[Provider Summary] 
 
-total services: __44__  
-total resources: __206__  
+total services: __45__  
+total resources: __211__  
 source project: __[stackql-provider-pagerduty](https://github.com/stackql-registry/stackql-provider-pagerduty)__  
 
 :::
@@ -297,6 +297,7 @@ WHERE "service_ids[]" = 'PSVCXXX' AND filter = 'future';
 <a href="/services/event_orchestrations/">event_orchestrations</a><br />
 <a href="/services/extension_schemas/">extension_schemas</a><br />
 <a href="/services/extensions/">extensions</a><br />
+<a href="/services/incident_reviews/">incident_reviews</a><br />
 <a href="/services/incident_types/">incident_types</a><br />
 <a href="/services/incident_workflows/">incident_workflows</a><br />
 <a href="/services/incidents/">incidents</a><br />
