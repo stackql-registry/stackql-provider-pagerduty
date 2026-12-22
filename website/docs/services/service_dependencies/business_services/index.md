@@ -96,7 +96,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Get all immediate dependencies of any Business Service.&lt;br /&gt;&lt;br /&gt;Business Services model capabilities that span multiple technical services and that may be owned by several different teams.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#business-services)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.read`&lt;br /&gt;</td>
+    <td>Get all immediate dependencies of any Business Service.<br /><br />Business Services model capabilities that span multiple technical services and that may be owned by several different teams.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#business-services)<br /><br />Scoped OAuth requires: `services.read`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -132,7 +132,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Get all immediate dependencies of any Business Service.&lt;br /&gt;&lt;br /&gt;Business Services model capabilities that span multiple technical services and that may be owned by several different teams.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#business-services)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.read`&lt;br /&gt;
+Get all immediate dependencies of any Business Service.<br /><br />Business Services model capabilities that span multiple technical services and that may be owned by several different teams.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#business-services)<br /><br />Scoped OAuth requires: `services.read`<br />
 
 ```sql
 SELECT

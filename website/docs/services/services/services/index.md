@@ -343,35 +343,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td><a href="#parameter-include[]"><code>include[]</code></a></td>
-    <td>Get details about an existing service.&lt;br /&gt;&lt;br /&gt;A service may represent an application, component, or team you wish to open incidents against.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#services)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.read`&lt;br /&gt;</td>
+    <td>Get details about an existing service.<br /><br />A service may represent an application, component, or team you wish to open incidents against.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#services)<br /><br />Scoped OAuth requires: `services.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-query"><code>query</code></a>, <a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a>, <a href="#parameter-total"><code>total</code></a>, <a href="#parameter-team_ids[]"><code>team_ids[]</code></a>, <a href="#parameter-time_zone"><code>time_zone</code></a>, <a href="#parameter-sort_by"><code>sort_by</code></a>, <a href="#parameter-include[]"><code>include[]</code></a>, <a href="#parameter-name"><code>name</code></a></td>
-    <td>List existing Services.&lt;br /&gt;&lt;br /&gt;A service may represent an application, component, or team you wish to open incidents against.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#services)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.read`&lt;br /&gt;</td>
+    <td>List existing Services.<br /><br />A service may represent an application, component, or team you wish to open incidents against.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#services)<br /><br />Scoped OAuth requires: `services.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-service"><code>service</code></a></td>
     <td></td>
-    <td>Create a new service.&lt;br /&gt;&lt;br /&gt;If `status` is included in the request, it must have a value of `active` when creating a new service. If a different status is required, make a second request to update the service.&lt;br /&gt;&lt;br /&gt;A service may represent an application, component, or team you wish to open incidents against.&lt;br /&gt;&lt;br /&gt;There is a limit of 25,000 services per account. If the limit is reached, the API will respond with an error. There is also a limit of 100,000 open Incidents per Service. If the limit is reached and `auto_resolve_timeout` is disabled (set to 0 or null), the `auto_resolve_timeout` property will automatically be set to  84600 (1 day).&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#services)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;</td>
+    <td>Create a new service.<br /><br />If `status` is included in the request, it must have a value of `active` when creating a new service. If a different status is required, make a second request to update the service.<br /><br />A service may represent an application, component, or team you wish to open incidents against.<br /><br />There is a limit of 25,000 services per account. If the limit is reached, the API will respond with an error. There is also a limit of 100,000 open Incidents per Service. If the limit is reached and `auto_resolve_timeout` is disabled (set to 0 or null), the `auto_resolve_timeout` property will automatically be set to  84600 (1 day).<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#services)<br /><br />Scoped OAuth requires: `services.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#replace"><CopyableCode code="replace" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service"><code>service</code></a></td>
     <td></td>
-    <td>Update an existing service.&lt;br /&gt;&lt;br /&gt;A service may represent an application, component, or team you wish to open incidents against.&lt;br /&gt;&lt;br /&gt;There is a limit of 100,000 open Incidents per Service. If the limit is reached and you disable `auto_resolve_timeout` (set to 0 or null), the API will respond with an error.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#services)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;</td>
+    <td>Update an existing service.<br /><br />A service may represent an application, component, or team you wish to open incidents against.<br /><br />There is a limit of 100,000 open Incidents per Service. If the limit is reached and you disable `auto_resolve_timeout` (set to 0 or null), the API will respond with an error.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#services)<br /><br />Scoped OAuth requires: `services.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Delete an existing service.&lt;br /&gt;&lt;br /&gt;Once the service is deleted, it will not be accessible from the web UI and new incidents won't be able to be created for this service.&lt;br /&gt;&lt;br /&gt;A service may represent an application, component, or team you wish to open incidents against.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#services)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;</td>
+    <td>Delete an existing service.<br /><br />Once the service is deleted, it will not be accessible from the web UI and new incidents won't be able to be created for this service.<br /><br />A service may represent an application, component, or team you wish to open incidents against.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#services)<br /><br />Scoped OAuth requires: `services.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -453,7 +453,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get details about an existing service.&lt;br /&gt;&lt;br /&gt;A service may represent an application, component, or team you wish to open incidents against.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#services)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.read`&lt;br /&gt;
+Get details about an existing service.<br /><br />A service may represent an application, component, or team you wish to open incidents against.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#services)<br /><br />Scoped OAuth requires: `services.read`<br />
 
 ```sql
 SELECT
@@ -490,7 +490,7 @@ AND include[] = '{{ include[] }}'
 </TabItem>
 <TabItem value="list">
 
-List existing Services.&lt;br /&gt;&lt;br /&gt;A service may represent an application, component, or team you wish to open incidents against.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#services)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.read`&lt;br /&gt;
+List existing Services.<br /><br />A service may represent an application, component, or team you wish to open incidents against.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#services)<br /><br />Scoped OAuth requires: `services.read`<br />
 
 ```sql
 SELECT
@@ -546,7 +546,7 @@ AND name = '{{ name }}'
 >
 <TabItem value="create">
 
-Create a new service.&lt;br /&gt;&lt;br /&gt;If `status` is included in the request, it must have a value of `active` when creating a new service. If a different status is required, make a second request to update the service.&lt;br /&gt;&lt;br /&gt;A service may represent an application, component, or team you wish to open incidents against.&lt;br /&gt;&lt;br /&gt;There is a limit of 25,000 services per account. If the limit is reached, the API will respond with an error. There is also a limit of 100,000 open Incidents per Service. If the limit is reached and `auto_resolve_timeout` is disabled (set to 0 or null), the `auto_resolve_timeout` property will automatically be set to  84600 (1 day).&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#services)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;
+Create a new service.<br /><br />If `status` is included in the request, it must have a value of `active` when creating a new service. If a different status is required, make a second request to update the service.<br /><br />A service may represent an application, component, or team you wish to open incidents against.<br /><br />There is a limit of 25,000 services per account. If the limit is reached, the API will respond with an error. There is also a limit of 100,000 open Incidents per Service. If the limit is reached and `auto_resolve_timeout` is disabled (set to 0 or null), the `auto_resolve_timeout` property will automatically be set to  84600 (1 day).<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#services)<br /><br />Scoped OAuth requires: `services.write`<br />
 
 ```sql
 INSERT INTO pagerduty.services.services (
@@ -651,7 +651,7 @@ service
 >
 <TabItem value="replace">
 
-Update an existing service.&lt;br /&gt;&lt;br /&gt;A service may represent an application, component, or team you wish to open incidents against.&lt;br /&gt;&lt;br /&gt;There is a limit of 100,000 open Incidents per Service. If the limit is reached and you disable `auto_resolve_timeout` (set to 0 or null), the API will respond with an error.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#services)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;
+Update an existing service.<br /><br />A service may represent an application, component, or team you wish to open incidents against.<br /><br />There is a limit of 100,000 open Incidents per Service. If the limit is reached and you disable `auto_resolve_timeout` (set to 0 or null), the API will respond with an error.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#services)<br /><br />Scoped OAuth requires: `services.write`<br />
 
 ```sql
 REPLACE pagerduty.services.services
@@ -677,7 +677,7 @@ service;
 >
 <TabItem value="delete">
 
-Delete an existing service.&lt;br /&gt;&lt;br /&gt;Once the service is deleted, it will not be accessible from the web UI and new incidents won't be able to be created for this service.&lt;br /&gt;&lt;br /&gt;A service may represent an application, component, or team you wish to open incidents against.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#services)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;
+Delete an existing service.<br /><br />Once the service is deleted, it will not be accessible from the web UI and new incidents won't be able to be created for this service.<br /><br />A service may represent an application, component, or team you wish to open incidents against.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#services)<br /><br />Scoped OAuth requires: `services.write`<br />
 
 ```sql
 DELETE FROM pagerduty.services.services

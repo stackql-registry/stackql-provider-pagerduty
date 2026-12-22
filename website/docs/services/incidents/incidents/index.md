@@ -423,49 +423,49 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td><a href="#parameter-include[]"><code>include[]</code></a></td>
-    <td>Show detailed information about an incident. Accepts either an incident id, or an incident number.&lt;br /&gt;&lt;br /&gt;An incident represents a problem or an issue that needs to be addressed and resolved.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidents)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incidents.read`&lt;br /&gt;</td>
+    <td>Show detailed information about an incident. Accepts either an incident id, or an incident number.<br /><br />An incident represents a problem or an issue that needs to be addressed and resolved.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidents)<br /><br />Scoped OAuth requires: `incidents.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a>, <a href="#parameter-total"><code>total</code></a>, <a href="#parameter-date_range"><code>date_range</code></a>, <a href="#parameter-incident_key"><code>incident_key</code></a>, <a href="#parameter-service_ids[]"><code>service_ids[]</code></a>, <a href="#parameter-team_ids[]"><code>team_ids[]</code></a>, <a href="#parameter-user_ids[]"><code>user_ids[]</code></a>, <a href="#parameter-urgencies[]"><code>urgencies[]</code></a>, <a href="#parameter-time_zone"><code>time_zone</code></a>, <a href="#parameter-statuses[]"><code>statuses[]</code></a>, <a href="#parameter-sort_by"><code>sort_by</code></a>, <a href="#parameter-include[]"><code>include[]</code></a>, <a href="#parameter-since"><code>since</code></a>, <a href="#parameter-until"><code>until</code></a></td>
-    <td>List existing incidents.&lt;br /&gt;&lt;br /&gt;An incident represents a problem or an issue that needs to be addressed and resolved.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidents)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incidents.read`&lt;br /&gt;</td>
+    <td>List existing incidents.<br /><br />An incident represents a problem or an issue that needs to be addressed and resolved.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidents)<br /><br />Scoped OAuth requires: `incidents.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-incident"><code>incident</code></a></td>
     <td><a href="#parameter-From"><code>From</code></a></td>
-    <td>Create an incident synchronously without a corresponding event from a monitoring service.&lt;br /&gt;&lt;br /&gt;An incident represents a problem or an issue that needs to be addressed and resolved.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidents)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incidents.write`&lt;br /&gt;&lt;br /&gt;This API operation has operation specific rate limits. See the &#91;Rate Limits&#93;(https:​//developer.pagerduty.com/docs/72d3b724589e3-rest-api-rate-limits) page for more information.&lt;br /&gt;</td>
+    <td>Create an incident synchronously without a corresponding event from a monitoring service.<br /><br />An incident represents a problem or an issue that needs to be addressed and resolved.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidents)<br /><br />Scoped OAuth requires: `incidents.write`<br /><br />This API operation has operation specific rate limits. See the &#91;Rate Limits&#93;(https:​//developer.pagerduty.com/docs/72d3b724589e3-rest-api-rate-limits) page for more information.<br /></td>
 </tr>
 <tr>
     <td><a href="#replace"><CopyableCode code="replace" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-incident"><code>incident</code></a></td>
     <td><a href="#parameter-From"><code>From</code></a></td>
-    <td>Acknowledge, resolve, escalate or reassign an incident.&lt;br /&gt;&lt;br /&gt;An incident represents a problem or an issue that needs to be addressed and resolved.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidents)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incidents.write`&lt;br /&gt;</td>
+    <td>Acknowledge, resolve, escalate or reassign an incident.<br /><br />An incident represents a problem or an issue that needs to be addressed and resolved.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidents)<br /><br />Scoped OAuth requires: `incidents.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#update_bulk"><CopyableCode code="update_bulk" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-incidents"><code>incidents</code></a></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a>, <a href="#parameter-total"><code>total</code></a>, <a href="#parameter-From"><code>From</code></a></td>
-    <td>Acknowledge, resolve, escalate or reassign one or more incidents.&lt;br /&gt;&lt;br /&gt;An incident represents a problem or an issue that needs to be addressed and resolved.&lt;br /&gt;&lt;br /&gt;A maximum of 250 incidents may be updated at a time. If more than this number of incidents are given, the API will respond with status 413 (Request Entity Too Large).&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidents)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incidents.write`&lt;br /&gt;&lt;br /&gt;This API operation has operation specific rate limits. See the &#91;Rate Limits&#93;(https:​//developer.pagerduty.com/docs/72d3b724589e3-rest-api-rate-limits) page for more information.&lt;br /&gt;</td>
+    <td>Acknowledge, resolve, escalate or reassign one or more incidents.<br /><br />An incident represents a problem or an issue that needs to be addressed and resolved.<br /><br />A maximum of 250 incidents may be updated at a time. If more than this number of incidents are given, the API will respond with status 413 (Request Entity Too Large).<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidents)<br /><br />Scoped OAuth requires: `incidents.write`<br /><br />This API operation has operation specific rate limits. See the &#91;Rate Limits&#93;(https:​//developer.pagerduty.com/docs/72d3b724589e3-rest-api-rate-limits) page for more information.<br /></td>
 </tr>
 <tr>
     <td><a href="#merge"><CopyableCode code="merge" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-source_incidents"><code>source_incidents</code></a></td>
     <td><a href="#parameter-From"><code>From</code></a></td>
-    <td>Merge a list of source incidents into the target &#91;incident&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidents).&lt;br /&gt;&lt;br /&gt;After the merge is performed the target incident will contain the source incidents' &#91;alerts&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#alerts),&lt;br /&gt;and the source incidents will be resolved.&lt;br /&gt;&lt;br /&gt;Only incidents that have alerts or incidents that were created manually in the UI can be merged.&lt;br /&gt;&lt;br /&gt;Open incidents cannot be merged into a resolved incident. The target incident must be open.&lt;br /&gt;&lt;br /&gt;An incident cannot have more than 1000 alerts. The server will return an error if merging the source incidents&lt;br /&gt;will result in the target incident having more than 1000 alerts.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incidents.write`&lt;br /&gt;</td>
+    <td>Merge a list of source incidents into the target &#91;incident&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidents).<br /><br />After the merge is performed the target incident will contain the source incidents' &#91;alerts&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#alerts),<br />and the source incidents will be resolved.<br /><br />Only incidents that have alerts or incidents that were created manually in the UI can be merged.<br /><br />Open incidents cannot be merged into a resolved incident. The target incident must be open.<br /><br />An incident cannot have more than 1000 alerts. The server will return an error if merging the source incidents<br />will result in the target incident having more than 1000 alerts.<br /><br />Scoped OAuth requires: `incidents.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#snooze"><CopyableCode code="snooze" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td><a href="#parameter-From"><code>From</code></a></td>
-    <td>Snooze an incident.&lt;br /&gt;&lt;br /&gt;An incident represents a problem or an issue that needs to be addressed and resolved.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidents)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incidents.write`&lt;br /&gt;&lt;br /&gt;&lt;br /&gt;StackQL: call this method with the raw JSON body, for example `EXEC incidents.incidents.snooze @id = '...' @@json='&#123;"duration": &lt;integer&gt;&#125;'` - the duration attribute is integer-typed, which the EXEC parameter form does not accept.</td>
+    <td>Snooze an incident.<br /><br />An incident represents a problem or an issue that needs to be addressed and resolved.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidents)<br /><br />Scoped OAuth requires: `incidents.write`<br /><br /><br />StackQL: call this method with the raw JSON body, for example `EXEC incidents.incidents.snooze @id = '...' @@json='&#123;"duration": &lt;integer&gt;&#125;'` - the duration attribute is integer-typed, which the EXEC parameter form does not accept.</td>
 </tr>
 </tbody>
 </table>
@@ -582,7 +582,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Show detailed information about an incident. Accepts either an incident id, or an incident number.&lt;br /&gt;&lt;br /&gt;An incident represents a problem or an issue that needs to be addressed and resolved.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidents)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incidents.read`&lt;br /&gt;
+Show detailed information about an incident. Accepts either an incident id, or an incident number.<br /><br />An incident represents a problem or an issue that needs to be addressed and resolved.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidents)<br /><br />Scoped OAuth requires: `incidents.read`<br />
 
 ```sql
 SELECT
@@ -627,7 +627,7 @@ AND include[] = '{{ include[] }}'
 </TabItem>
 <TabItem value="list">
 
-List existing incidents.&lt;br /&gt;&lt;br /&gt;An incident represents a problem or an issue that needs to be addressed and resolved.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidents)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incidents.read`&lt;br /&gt;
+List existing incidents.<br /><br />An incident represents a problem or an issue that needs to be addressed and resolved.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidents)<br /><br />Scoped OAuth requires: `incidents.read`<br />
 
 ```sql
 SELECT
@@ -697,7 +697,7 @@ AND until = '{{ until }}'
 >
 <TabItem value="create">
 
-Create an incident synchronously without a corresponding event from a monitoring service.&lt;br /&gt;&lt;br /&gt;An incident represents a problem or an issue that needs to be addressed and resolved.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidents)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incidents.write`&lt;br /&gt;&lt;br /&gt;This API operation has operation specific rate limits. See the &#91;Rate Limits&#93;(https:​//developer.pagerduty.com/docs/72d3b724589e3-rest-api-rate-limits) page for more information.&lt;br /&gt;
+Create an incident synchronously without a corresponding event from a monitoring service.<br /><br />An incident represents a problem or an issue that needs to be addressed and resolved.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidents)<br /><br />Scoped OAuth requires: `incidents.write`<br /><br />This API operation has operation specific rate limits. See the &#91;Rate Limits&#93;(https:​//developer.pagerduty.com/docs/72d3b724589e3-rest-api-rate-limits) page for more information.<br />
 
 ```sql
 INSERT INTO pagerduty.incidents.incidents (
@@ -778,7 +778,7 @@ incident
 >
 <TabItem value="replace">
 
-Acknowledge, resolve, escalate or reassign an incident.&lt;br /&gt;&lt;br /&gt;An incident represents a problem or an issue that needs to be addressed and resolved.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidents)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incidents.write`&lt;br /&gt;
+Acknowledge, resolve, escalate or reassign an incident.<br /><br />An incident represents a problem or an issue that needs to be addressed and resolved.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidents)<br /><br />Scoped OAuth requires: `incidents.write`<br />
 
 ```sql
 REPLACE pagerduty.incidents.incidents
@@ -807,7 +807,7 @@ incident;
 >
 <TabItem value="update_bulk">
 
-Acknowledge, resolve, escalate or reassign one or more incidents.&lt;br /&gt;&lt;br /&gt;An incident represents a problem or an issue that needs to be addressed and resolved.&lt;br /&gt;&lt;br /&gt;A maximum of 250 incidents may be updated at a time. If more than this number of incidents are given, the API will respond with status 413 (Request Entity Too Large).&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidents)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incidents.write`&lt;br /&gt;&lt;br /&gt;This API operation has operation specific rate limits. See the &#91;Rate Limits&#93;(https:​//developer.pagerduty.com/docs/72d3b724589e3-rest-api-rate-limits) page for more information.&lt;br /&gt;
+Acknowledge, resolve, escalate or reassign one or more incidents.<br /><br />An incident represents a problem or an issue that needs to be addressed and resolved.<br /><br />A maximum of 250 incidents may be updated at a time. If more than this number of incidents are given, the API will respond with status 413 (Request Entity Too Large).<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidents)<br /><br />Scoped OAuth requires: `incidents.write`<br /><br />This API operation has operation specific rate limits. See the &#91;Rate Limits&#93;(https:​//developer.pagerduty.com/docs/72d3b724589e3-rest-api-rate-limits) page for more information.<br />
 
 ```sql
 EXEC pagerduty.incidents.incidents.update_bulk 
@@ -824,7 +824,7 @@ EXEC pagerduty.incidents.incidents.update_bulk
 </TabItem>
 <TabItem value="merge">
 
-Merge a list of source incidents into the target &#91;incident&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidents).&lt;br /&gt;&lt;br /&gt;After the merge is performed the target incident will contain the source incidents' &#91;alerts&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#alerts),&lt;br /&gt;and the source incidents will be resolved.&lt;br /&gt;&lt;br /&gt;Only incidents that have alerts or incidents that were created manually in the UI can be merged.&lt;br /&gt;&lt;br /&gt;Open incidents cannot be merged into a resolved incident. The target incident must be open.&lt;br /&gt;&lt;br /&gt;An incident cannot have more than 1000 alerts. The server will return an error if merging the source incidents&lt;br /&gt;will result in the target incident having more than 1000 alerts.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incidents.write`&lt;br /&gt;
+Merge a list of source incidents into the target &#91;incident&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidents).<br /><br />After the merge is performed the target incident will contain the source incidents' &#91;alerts&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#alerts),<br />and the source incidents will be resolved.<br /><br />Only incidents that have alerts or incidents that were created manually in the UI can be merged.<br /><br />Open incidents cannot be merged into a resolved incident. The target incident must be open.<br /><br />An incident cannot have more than 1000 alerts. The server will return an error if merging the source incidents<br />will result in the target incident having more than 1000 alerts.<br /><br />Scoped OAuth requires: `incidents.write`<br />
 
 ```sql
 EXEC pagerduty.incidents.incidents.merge 
@@ -839,7 +839,7 @@ EXEC pagerduty.incidents.incidents.merge
 </TabItem>
 <TabItem value="snooze">
 
-Snooze an incident.&lt;br /&gt;&lt;br /&gt;An incident represents a problem or an issue that needs to be addressed and resolved.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidents)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incidents.write`&lt;br /&gt;&lt;br /&gt;&lt;br /&gt;StackQL: call this method with the raw JSON body, for example `EXEC incidents.incidents.snooze @id = '...' @@json='&#123;"duration": &lt;integer&gt;&#125;'` - the duration attribute is integer-typed, which the EXEC parameter form does not accept.
+Snooze an incident.<br /><br />An incident represents a problem or an issue that needs to be addressed and resolved.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidents)<br /><br />Scoped OAuth requires: `incidents.write`<br /><br /><br />StackQL: call this method with the raw JSON body, for example `EXEC incidents.incidents.snooze @id = '...' @@json='&#123;"duration": &lt;integer&gt;&#125;'` - the duration attribute is integer-typed, which the EXEC parameter form does not accept.
 
 ```sql
 EXEC pagerduty.incidents.incidents.snooze 

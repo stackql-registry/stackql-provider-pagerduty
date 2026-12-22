@@ -173,35 +173,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Get an existing Alert Grouping Setting.&lt;br /&gt;&lt;br /&gt;The settings part of Alert Grouper service allows us to create Alert Grouping Settings and configs that are required to be used during grouping of the alerts.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.read`&lt;br /&gt;</td>
+    <td>Get an existing Alert Grouping Setting.<br /><br />The settings part of Alert Grouper service allows us to create Alert Grouping Settings and configs that are required to be used during grouping of the alerts.<br /><br />Scoped OAuth requires: `services.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-after"><code>after</code></a>, <a href="#parameter-before"><code>before</code></a>, <a href="#parameter-total"><code>total</code></a>, <a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-service_ids[]"><code>service_ids[]</code></a></td>
-    <td>List all of your alert grouping settings including both single service settings and global content based settings.&lt;br /&gt;&lt;br /&gt;The settings part of Alert Grouper service allows us to create Alert Grouping Settings and configs that are required to be used during grouping of the alerts.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.read`&lt;br /&gt;</td>
+    <td>List all of your alert grouping settings including both single service settings and global content based settings.<br /><br />The settings part of Alert Grouper service allows us to create Alert Grouping Settings and configs that are required to be used during grouping of the alerts.<br /><br />Scoped OAuth requires: `services.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-alert_grouping_setting"><code>alert_grouping_setting</code></a></td>
     <td></td>
-    <td>Create a new Alert Grouping Setting.&lt;br /&gt;&lt;br /&gt;The settings part of Alert Grouper service allows us to create Alert Grouping Settings and configs that are required to be used during grouping of the alerts.&lt;br /&gt;&lt;br /&gt;This endpoint will be used to create an instance of AlertGroupingSettings for either one service or many services that are in the alert group setting.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;</td>
+    <td>Create a new Alert Grouping Setting.<br /><br />The settings part of Alert Grouper service allows us to create Alert Grouping Settings and configs that are required to be used during grouping of the alerts.<br /><br />This endpoint will be used to create an instance of AlertGroupingSettings for either one service or many services that are in the alert group setting.<br /><br />Scoped OAuth requires: `services.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#replace"><CopyableCode code="replace" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-alert_grouping_setting"><code>alert_grouping_setting</code></a></td>
     <td></td>
-    <td>Update an Alert Grouping Setting.&lt;br /&gt;&lt;br /&gt;The settings part of Alert Grouper service allows us to create Alert Grouping Settings and configs that are required to be used during grouping of the alerts.&lt;br /&gt;&lt;br /&gt;if `services` are not provided in the request, then the existing services will not be removed from the setting.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;</td>
+    <td>Update an Alert Grouping Setting.<br /><br />The settings part of Alert Grouper service allows us to create Alert Grouping Settings and configs that are required to be used during grouping of the alerts.<br /><br />if `services` are not provided in the request, then the existing services will not be removed from the setting.<br /><br />Scoped OAuth requires: `services.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Delete an existing Alert Grouping Setting.&lt;br /&gt;&lt;br /&gt;The settings part of Alert Grouper service allows us to create Alert Grouping Settings and configs that are required to be used during grouping of the alerts.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;</td>
+    <td>Delete an existing Alert Grouping Setting.<br /><br />The settings part of Alert Grouper service allows us to create Alert Grouping Settings and configs that are required to be used during grouping of the alerts.<br /><br />Scoped OAuth requires: `services.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -263,7 +263,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get an existing Alert Grouping Setting.&lt;br /&gt;&lt;br /&gt;The settings part of Alert Grouper service allows us to create Alert Grouping Settings and configs that are required to be used during grouping of the alerts.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.read`&lt;br /&gt;
+Get an existing Alert Grouping Setting.<br /><br />The settings part of Alert Grouper service allows us to create Alert Grouping Settings and configs that are required to be used during grouping of the alerts.<br /><br />Scoped OAuth requires: `services.read`<br />
 
 ```sql
 SELECT
@@ -282,7 +282,7 @@ WHERE id = '{{ id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List all of your alert grouping settings including both single service settings and global content based settings.&lt;br /&gt;&lt;br /&gt;The settings part of Alert Grouper service allows us to create Alert Grouping Settings and configs that are required to be used during grouping of the alerts.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.read`&lt;br /&gt;
+List all of your alert grouping settings including both single service settings and global content based settings.<br /><br />The settings part of Alert Grouper service allows us to create Alert Grouping Settings and configs that are required to be used during grouping of the alerts.<br /><br />Scoped OAuth requires: `services.read`<br />
 
 ```sql
 SELECT
@@ -317,7 +317,7 @@ AND service_ids[] = '{{ service_ids[] }}'
 >
 <TabItem value="create">
 
-Create a new Alert Grouping Setting.&lt;br /&gt;&lt;br /&gt;The settings part of Alert Grouper service allows us to create Alert Grouping Settings and configs that are required to be used during grouping of the alerts.&lt;br /&gt;&lt;br /&gt;This endpoint will be used to create an instance of AlertGroupingSettings for either one service or many services that are in the alert group setting.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;
+Create a new Alert Grouping Setting.<br /><br />The settings part of Alert Grouper service allows us to create Alert Grouping Settings and configs that are required to be used during grouping of the alerts.<br /><br />This endpoint will be used to create an instance of AlertGroupingSettings for either one service or many services that are in the alert group setting.<br /><br />Scoped OAuth requires: `services.write`<br />
 
 ```sql
 INSERT INTO pagerduty.alert_grouping_settings.alert_grouping_settings (
@@ -376,7 +376,7 @@ alert_grouping_setting
 >
 <TabItem value="replace">
 
-Update an Alert Grouping Setting.&lt;br /&gt;&lt;br /&gt;The settings part of Alert Grouper service allows us to create Alert Grouping Settings and configs that are required to be used during grouping of the alerts.&lt;br /&gt;&lt;br /&gt;if `services` are not provided in the request, then the existing services will not be removed from the setting.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;
+Update an Alert Grouping Setting.<br /><br />The settings part of Alert Grouper service allows us to create Alert Grouping Settings and configs that are required to be used during grouping of the alerts.<br /><br />if `services` are not provided in the request, then the existing services will not be removed from the setting.<br /><br />Scoped OAuth requires: `services.write`<br />
 
 ```sql
 REPLACE pagerduty.alert_grouping_settings.alert_grouping_settings
@@ -402,7 +402,7 @@ alert_grouping_setting;
 >
 <TabItem value="delete">
 
-Delete an existing Alert Grouping Setting.&lt;br /&gt;&lt;br /&gt;The settings part of Alert Grouper service allows us to create Alert Grouping Settings and configs that are required to be used during grouping of the alerts.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;
+Delete an existing Alert Grouping Setting.<br /><br />The settings part of Alert Grouper service allows us to create Alert Grouping Settings and configs that are required to be used during grouping of the alerts.<br /><br />Scoped OAuth requires: `services.write`<br />
 
 ```sql
 DELETE FROM pagerduty.alert_grouping_settings.alert_grouping_settings

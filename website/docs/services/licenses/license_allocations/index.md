@@ -91,7 +91,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a></td>
-    <td>List the Licenses allocated to Users within your Account&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `licenses.read`&lt;br /&gt;</td>
+    <td>List the Licenses allocated to Users within your Account<br /><br />Scoped OAuth requires: `licenses.read`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -132,7 +132,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-List the Licenses allocated to Users within your Account&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `licenses.read`&lt;br /&gt;
+List the Licenses allocated to Users within your Account<br /><br />Scoped OAuth requires: `licenses.read`<br />
 
 ```sql
 SELECT

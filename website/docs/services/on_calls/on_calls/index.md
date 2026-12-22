@@ -106,7 +106,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-time_zone"><code>time_zone</code></a>, <a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a>, <a href="#parameter-total"><code>total</code></a>, <a href="#parameter-include[]"><code>include[]</code></a>, <a href="#parameter-user_ids[]"><code>user_ids[]</code></a>, <a href="#parameter-escalation_policy_ids[]"><code>escalation_policy_ids[]</code></a>, <a href="#parameter-schedule_ids[]"><code>schedule_ids[]</code></a>, <a href="#parameter-since"><code>since</code></a>, <a href="#parameter-until"><code>until</code></a>, <a href="#parameter-earliest"><code>earliest</code></a></td>
-    <td>List the on-call entries during a given time range.&lt;br /&gt;&lt;br /&gt;An on-call represents a contiguous unit of time for which a User will be on call for a given Escalation Policy and Escalation Rules.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#on-calls)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `oncalls.read`&lt;br /&gt;&lt;br /&gt;This API operation has operation specific rate limits. See the &#91;Rate Limits&#93;(https:​//developer.pagerduty.com/docs/72d3b724589e3-rest-api-rate-limits) page for more information.&lt;br /&gt;</td>
+    <td>List the on-call entries during a given time range.<br /><br />An on-call represents a contiguous unit of time for which a User will be on call for a given Escalation Policy and Escalation Rules.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#on-calls)<br /><br />Scoped OAuth requires: `oncalls.read`<br /><br />This API operation has operation specific rate limits. See the &#91;Rate Limits&#93;(https:​//developer.pagerduty.com/docs/72d3b724589e3-rest-api-rate-limits) page for more information.<br /></td>
 </tr>
 </tbody>
 </table>
@@ -192,7 +192,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-List the on-call entries during a given time range.&lt;br /&gt;&lt;br /&gt;An on-call represents a contiguous unit of time for which a User will be on call for a given Escalation Policy and Escalation Rules.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#on-calls)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `oncalls.read`&lt;br /&gt;&lt;br /&gt;This API operation has operation specific rate limits. See the &#91;Rate Limits&#93;(https:​//developer.pagerduty.com/docs/72d3b724589e3-rest-api-rate-limits) page for more information.&lt;br /&gt;
+List the on-call entries during a given time range.<br /><br />An on-call represents a contiguous unit of time for which a User will be on call for a given Escalation Policy and Escalation Rules.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#on-calls)<br /><br />Scoped OAuth requires: `oncalls.read`<br /><br />This API operation has operation specific rate limits. See the &#91;Rate Limits&#93;(https:​//developer.pagerduty.com/docs/72d3b724589e3-rest-api-rate-limits) page for more information.<br />
 
 ```sql
 SELECT

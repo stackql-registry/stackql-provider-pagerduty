@@ -213,35 +213,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Get an Automation Action&lt;br /&gt;</td>
+    <td>Get an Automation Action<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-cursor"><code>cursor</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-runner_id"><code>runner_id</code></a>, <a href="#parameter-classification"><code>classification</code></a>, <a href="#parameter-team_id"><code>team_id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-action_type"><code>action_type</code></a></td>
-    <td>Lists Automation Actions matching provided query params.&lt;br /&gt;&lt;br /&gt;The returned records are sorted by action name in alphabetical order.&lt;br /&gt;&lt;br /&gt;See &#91;`Cursor-based pagination`&#93;(https:​//developer.pagerduty.com/docs/rest-api-v2/pagination/) for instructions on how to paginate through the result set.&lt;br /&gt;</td>
+    <td>Lists Automation Actions matching provided query params.<br /><br />The returned records are sorted by action name in alphabetical order.<br /><br />See &#91;`Cursor-based pagination`&#93;(https:​//developer.pagerduty.com/docs/rest-api-v2/pagination/) for instructions on how to paginate through the result set.<br /></td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-action"><code>action</code></a></td>
     <td></td>
-    <td>Create a Script, Process Automation, or Runbook Automation action&lt;br /&gt;</td>
+    <td>Create a Script, Process Automation, or Runbook Automation action<br /></td>
 </tr>
 <tr>
     <td><a href="#replace"><CopyableCode code="replace" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-action"><code>action</code></a></td>
     <td></td>
-    <td>Updates an Automation Action&lt;br /&gt;</td>
+    <td>Updates an Automation Action<br /></td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Delete an Automation Action&lt;br /&gt;</td>
+    <td>Delete an Automation Action<br /></td>
 </tr>
 </tbody>
 </table>
@@ -318,7 +318,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get an Automation Action&lt;br /&gt;
+Get an Automation Action<br />
 
 ```sql
 SELECT
@@ -353,7 +353,7 @@ WHERE id = '{{ id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-Lists Automation Actions matching provided query params.&lt;br /&gt;&lt;br /&gt;The returned records are sorted by action name in alphabetical order.&lt;br /&gt;&lt;br /&gt;See &#91;`Cursor-based pagination`&#93;(https:​//developer.pagerduty.com/docs/rest-api-v2/pagination/) for instructions on how to paginate through the result set.&lt;br /&gt;
+Lists Automation Actions matching provided query params.<br /><br />The returned records are sorted by action name in alphabetical order.<br /><br />See &#91;`Cursor-based pagination`&#93;(https:​//developer.pagerduty.com/docs/rest-api-v2/pagination/) for instructions on how to paginate through the result set.<br />
 
 ```sql
 SELECT
@@ -384,7 +384,7 @@ AND action_type = '{{ action_type }}'
 >
 <TabItem value="create">
 
-Create a Script, Process Automation, or Runbook Automation action&lt;br /&gt;
+Create a Script, Process Automation, or Runbook Automation action<br />
 
 ```sql
 INSERT INTO pagerduty.automation_actions.actions (
@@ -444,7 +444,7 @@ action
 >
 <TabItem value="replace">
 
-Updates an Automation Action&lt;br /&gt;
+Updates an Automation Action<br />
 
 ```sql
 REPLACE pagerduty.automation_actions.actions
@@ -470,7 +470,7 @@ action;
 >
 <TabItem value="delete">
 
-Delete an Automation Action&lt;br /&gt;
+Delete an Automation Action<br />
 
 ```sql
 DELETE FROM pagerduty.automation_actions.actions

@@ -223,28 +223,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Get details about an existing Change Event.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `change_events.read`&lt;br /&gt;</td>
+    <td>Get details about an existing Change Event.<br /><br />Scoped OAuth requires: `change_events.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a>, <a href="#parameter-total"><code>total</code></a>, <a href="#parameter-team_ids[]"><code>team_ids[]</code></a>, <a href="#parameter-integration_ids[]"><code>integration_ids[]</code></a>, <a href="#parameter-since"><code>since</code></a>, <a href="#parameter-until"><code>until</code></a></td>
-    <td>List all of the existing Change Events.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `change_events.read`&lt;br /&gt;</td>
+    <td>List all of the existing Change Events.<br /><br />Scoped OAuth requires: `change_events.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td></td>
     <td></td>
-    <td>Sending Change Events is documented as part of the V2 Events API. See &#91;`Send Change Event`&#93;(https:​//developer.pagerduty.com/api-reference/b3A6Mjc0ODI2Ng-send-change-events-to-the-pager-duty-events-api).&lt;br /&gt;</td>
+    <td>Sending Change Events is documented as part of the V2 Events API. See &#91;`Send Change Event`&#93;(https:​//developer.pagerduty.com/api-reference/b3A6Mjc0ODI2Ng-send-change-events-to-the-pager-duty-events-api).<br /></td>
 </tr>
 <tr>
     <td><a href="#replace"><CopyableCode code="replace" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-change_event"><code>change_event</code></a></td>
     <td></td>
-    <td>Update an existing Change Event&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `change_events.write`&lt;br /&gt;</td>
+    <td>Update an existing Change Event<br /><br />Scoped OAuth requires: `change_events.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -316,7 +316,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get details about an existing Change Event.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `change_events.read`&lt;br /&gt;
+Get details about an existing Change Event.<br /><br />Scoped OAuth requires: `change_events.read`<br />
 
 ```sql
 SELECT
@@ -340,7 +340,7 @@ WHERE id = '{{ id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List all of the existing Change Events.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `change_events.read`&lt;br /&gt;
+List all of the existing Change Events.<br /><br />Scoped OAuth requires: `change_events.read`<br />
 
 ```sql
 SELECT
@@ -382,7 +382,7 @@ AND until = '{{ until }}'
 >
 <TabItem value="create">
 
-Sending Change Events is documented as part of the V2 Events API. See &#91;`Send Change Event`&#93;(https:​//developer.pagerduty.com/api-reference/b3A6Mjc0ODI2Ng-send-change-events-to-the-pager-duty-events-api).&lt;br /&gt;
+Sending Change Events is documented as part of the V2 Events API. See &#91;`Send Change Event`&#93;(https:​//developer.pagerduty.com/api-reference/b3A6Mjc0ODI2Ng-send-change-events-to-the-pager-duty-events-api).<br />
 
 ```sql
 INSERT INTO pagerduty.change_events.change_events (
@@ -414,7 +414,7 @@ SELECT
 >
 <TabItem value="replace">
 
-Update an existing Change Event&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `change_events.write`&lt;br /&gt;
+Update an existing Change Event<br /><br />Scoped OAuth requires: `change_events.write`<br />
 
 ```sql
 REPLACE pagerduty.change_events.change_events

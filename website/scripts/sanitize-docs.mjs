@@ -36,6 +36,10 @@ const BACKTICKED = /`<([A-Za-z][A-Za-z0-9_.:-]*)>`/g;
 // Control-char sentinels: cannot occur in generated markdown.
 const OPEN = '';
 const CLOSE = '';
+// The generator joins multi-paragraph descriptions with <br /> (valid,
+// self-closing JSX); kept as markup instead of escaped into visible text.
+const BREAK = '\u0003';
+const LINE_BREAK = /<br\s*\/?>/gi;
 
 let filesChanged = 0;
 let cellsEscaped = 0;
@@ -58,7 +62,7 @@ function aliasFrom(line) {
 }
 
 function escapeDescription(inner) {
-  let out = inner.replace(BACKTICKED, (m, name) => OPEN + name + CLOSE);
+  let out = inner.replace(BACKTICKED, (m, name) => OPEN + name + CLOSE).replace(LINE_BREAK, BREAK);
   out = out
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
@@ -72,7 +76,7 @@ function escapeDescription(inner) {
     // (entity escapes cannot evade it). A zero-width space inside "://" is
     // invisible in rendering but breaks the autolink prefix match.
     .replace(/:\/\//g, ':​//');
-  out = out.split(OPEN).join('<code>&lt;').split(CLOSE).join('&gt;</code>');
+  out = out.split(OPEN).join('<code>&lt;').split(CLOSE).join('&gt;</code>').split(BREAK).join('<br />');
   return out;
 }
 

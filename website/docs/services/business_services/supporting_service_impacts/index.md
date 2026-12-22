@@ -99,7 +99,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td><a href="#parameter-additional_fields[]"><code>additional_fields[]</code></a>, <a href="#parameter-ids[]"><code>ids[]</code></a></td>
-    <td>Retrieve of Business Services that support the given Business Service sorted by highest Impact with `status` included.&lt;br /&gt;This endpoint does not return an exhaustive list of Business Services but rather provides access to the most impacted up to the limit of 200.&lt;br /&gt;&lt;br /&gt;The returned Business Services are sorted first by Impact, secondarily by most recently impacted, and finally by name.&lt;br /&gt;&lt;br /&gt;To get impact information about a specific set of Business Services, use the `ids&#91;&#93;` parameter on the `/business_services/impacts` endpoint.&lt;br /&gt;Scoped OAuth requires: `services.read`&lt;br /&gt;</td>
+    <td>Retrieve of Business Services that support the given Business Service sorted by highest Impact with `status` included.<br />This endpoint does not return an exhaustive list of Business Services but rather provides access to the most impacted up to the limit of 200.<br /><br />The returned Business Services are sorted first by Impact, secondarily by most recently impacted, and finally by name.<br /><br />To get impact information about a specific set of Business Services, use the `ids&#91;&#93;` parameter on the `/business_services/impacts` endpoint.<br />Scoped OAuth requires: `services.read`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -145,7 +145,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Retrieve of Business Services that support the given Business Service sorted by highest Impact with `status` included.&lt;br /&gt;This endpoint does not return an exhaustive list of Business Services but rather provides access to the most impacted up to the limit of 200.&lt;br /&gt;&lt;br /&gt;The returned Business Services are sorted first by Impact, secondarily by most recently impacted, and finally by name.&lt;br /&gt;&lt;br /&gt;To get impact information about a specific set of Business Services, use the `ids&#91;&#93;` parameter on the `/business_services/impacts` endpoint.&lt;br /&gt;Scoped OAuth requires: `services.read`&lt;br /&gt;
+Retrieve of Business Services that support the given Business Service sorted by highest Impact with `status` included.<br />This endpoint does not return an exhaustive list of Business Services but rather provides access to the most impacted up to the limit of 200.<br /><br />The returned Business Services are sorted first by Impact, secondarily by most recently impacted, and finally by name.<br /><br />To get impact information about a specific set of Business Services, use the `ids&#91;&#93;` parameter on the `/business_services/impacts` endpoint.<br />Scoped OAuth requires: `services.read`<br />
 
 ```sql
 SELECT

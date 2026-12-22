@@ -55,7 +55,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-incident_workflow_instance"><code>incident_workflow_instance</code></a></td>
     <td></td>
-    <td>Start an Instance of an Incident Workflow. Sometimes referred to as "triggering a workflow on an incident."&lt;br /&gt;&lt;br /&gt;An Incident Workflow is a sequence of configurable Steps and associated Triggers that can execute automated Actions for a given Incident.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_workflows:instances.write`&lt;br /&gt;</td>
+    <td>Start an Instance of an Incident Workflow. Sometimes referred to as "triggering a workflow on an incident."<br /><br />An Incident Workflow is a sequence of configurable Steps and associated Triggers that can execute automated Actions for a given Incident.<br /><br />Scoped OAuth requires: `incident_workflows:instances.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -92,7 +92,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="create">
 
-Start an Instance of an Incident Workflow. Sometimes referred to as "triggering a workflow on an incident."&lt;br /&gt;&lt;br /&gt;An Incident Workflow is a sequence of configurable Steps and associated Triggers that can execute automated Actions for a given Incident.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_workflows:instances.write`&lt;br /&gt;
+Start an Instance of an Incident Workflow. Sometimes referred to as "triggering a workflow on an incident."<br /><br />An Incident Workflow is a sequence of configurable Steps and associated Triggers that can execute automated Actions for a given Incident.<br /><br />Scoped OAuth requires: `incident_workflows:instances.write`<br />
 
 ```sql
 INSERT INTO pagerduty.incident_workflows.instances (

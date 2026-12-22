@@ -55,14 +55,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-service"><code>service</code></a></td>
     <td></td>
-    <td>Associate a Service with an existing Incident Workflow Trigger&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_workflows.write`&lt;br /&gt;</td>
+    <td>Associate a Service with an existing Incident Workflow Trigger<br /><br />Scoped OAuth requires: `incident_workflows.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-trigger_id"><code>trigger_id</code></a>, <a href="#parameter-service_id"><code>service_id</code></a></td>
     <td></td>
-    <td>Remove a an existing Service from an Incident Workflow Trigger&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_workflows.write`&lt;br /&gt;</td>
+    <td>Remove a an existing Service from an Incident Workflow Trigger<br /><br />Scoped OAuth requires: `incident_workflows.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -109,7 +109,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="create">
 
-Associate a Service with an existing Incident Workflow Trigger&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_workflows.write`&lt;br /&gt;
+Associate a Service with an existing Incident Workflow Trigger<br /><br />Scoped OAuth requires: `incident_workflows.write`<br />
 
 ```sql
 INSERT INTO pagerduty.incident_workflows.trigger_services (
@@ -151,7 +151,7 @@ trigger
 >
 <TabItem value="delete">
 
-Remove a an existing Service from an Incident Workflow Trigger&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_workflows.write`&lt;br /&gt;
+Remove a an existing Service from an Incident Workflow Trigger<br /><br />Scoped OAuth requires: `incident_workflows.write`<br />
 
 ```sql
 DELETE FROM pagerduty.incident_workflows.trigger_services

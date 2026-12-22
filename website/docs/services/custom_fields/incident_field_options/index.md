@@ -101,28 +101,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-field_id"><code>field_id</code></a></td>
     <td></td>
-    <td>&lt;br /&gt;&lt;!-- theme: warning --&gt;&lt;br /&gt;&gt; ### Deprecated&lt;br /&gt;&gt; This endpoint is deprecated and only works for fields on the Base Incident Type. \&lt;br /&gt;&gt; For more flexibility, we recommend using the Incident Types endpoint: \&lt;br /&gt;&gt; /incidents/types/&#123;type_id_or_name&#125;/custom_fields/&#123;field_id&#125;/field_options&lt;br /&gt;&lt;br /&gt;List all enabled Field Options for a Custom Field on the Base Incident Type.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.read`&lt;br /&gt;</td>
+    <td><br />&lt;!-- theme: warning --&gt;<br />&gt; ### Deprecated<br />&gt; This endpoint is deprecated and only works for fields on the Base Incident Type. \<br />&gt; For more flexibility, we recommend using the Incident Types endpoint: \<br />&gt; /incidents/types/&#123;type_id_or_name&#125;/custom_fields/&#123;field_id&#125;/field_options<br /><br />List all enabled Field Options for a Custom Field on the Base Incident Type.<br /><br />Scoped OAuth requires: `custom_fields.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-field_id"><code>field_id</code></a>, <a href="#parameter-field_option"><code>field_option</code></a></td>
     <td></td>
-    <td>&lt;br /&gt;&lt;!-- theme: warning --&gt;&lt;br /&gt;&gt; ### Deprecated&lt;br /&gt;&gt; This endpoint is deprecated and only works for fields on the Base Incident Type. \&lt;br /&gt;&gt; For more flexibility, we recommend using the Incident Types endpoint: \&lt;br /&gt;&gt; /incidents/types/&#123;type_id_or_name&#125;/custom_fields/&#123;field_id&#125;/field_options&lt;br /&gt;&lt;br /&gt;Create a new Field Option for a Custom Field on the Base Incident Type. Field Options may only be created for Fields that have `field_options`. A Field may have no more than 10 enabled options.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.write`&lt;br /&gt;</td>
+    <td><br />&lt;!-- theme: warning --&gt;<br />&gt; ### Deprecated<br />&gt; This endpoint is deprecated and only works for fields on the Base Incident Type. \<br />&gt; For more flexibility, we recommend using the Incident Types endpoint: \<br />&gt; /incidents/types/&#123;type_id_or_name&#125;/custom_fields/&#123;field_id&#125;/field_options<br /><br />Create a new Field Option for a Custom Field on the Base Incident Type. Field Options may only be created for Fields that have `field_options`. A Field may have no more than 10 enabled options.<br /><br />Scoped OAuth requires: `custom_fields.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#replace"><CopyableCode code="replace" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-field_id"><code>field_id</code></a>, <a href="#parameter-field_option_id"><code>field_option_id</code></a>, <a href="#parameter-field_option"><code>field_option</code></a></td>
     <td></td>
-    <td>&lt;br /&gt;&lt;!-- theme: warning --&gt;&lt;br /&gt;&gt; ### Deprecated&lt;br /&gt;&gt; This endpoint is deprecated and only works for fields on the Base Incident Type. \&lt;br /&gt;&gt; For more flexibility, we recommend using the Incident Types endpoint: \&lt;br /&gt;&gt; /incidents/types/&#123;type_id_or_name&#125;/custom_fields/&#123;field_id&#125;/field_options/&#123;field_option_id&#125;&lt;br /&gt;&lt;br /&gt;Update a Field Option for a Custom Field on the Base Incident Type.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.write`&lt;br /&gt;</td>
+    <td><br />&lt;!-- theme: warning --&gt;<br />&gt; ### Deprecated<br />&gt; This endpoint is deprecated and only works for fields on the Base Incident Type. \<br />&gt; For more flexibility, we recommend using the Incident Types endpoint: \<br />&gt; /incidents/types/&#123;type_id_or_name&#125;/custom_fields/&#123;field_id&#125;/field_options/&#123;field_option_id&#125;<br /><br />Update a Field Option for a Custom Field on the Base Incident Type.<br /><br />Scoped OAuth requires: `custom_fields.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-field_id"><code>field_id</code></a>, <a href="#parameter-field_option_id"><code>field_option_id</code></a></td>
     <td></td>
-    <td>&lt;br /&gt;&lt;!-- theme: warning --&gt;&lt;br /&gt;&gt; ### Deprecated&lt;br /&gt;&gt; This endpoint is deprecated and only works for fields on the Base Incident Type. \&lt;br /&gt;&gt; For more flexibility, we recommend using the Incident Types endpoint: \&lt;br /&gt;&gt; /incidents/types/&#123;type_id_or_name&#125;/custom_fields/&#123;field_id&#125;/field_options/&#123;field_option_id&#125;&lt;br /&gt;&lt;br /&gt;Delete a Field Option for a Custom Field on the Base Incident Type.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `custom_fields.write`&lt;br /&gt;</td>
+    <td><br />&lt;!-- theme: warning --&gt;<br />&gt; ### Deprecated<br />&gt; This endpoint is deprecated and only works for fields on the Base Incident Type. \<br />&gt; For more flexibility, we recommend using the Incident Types endpoint: \<br />&gt; /incidents/types/&#123;type_id_or_name&#125;/custom_fields/&#123;field_id&#125;/field_options/&#123;field_option_id&#125;<br /><br />Delete a Field Option for a Custom Field on the Base Incident Type.<br /><br />Scoped OAuth requires: `custom_fields.write`<br /></td>
 </tr>
 </tbody>
 </table>

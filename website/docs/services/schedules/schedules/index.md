@@ -243,42 +243,42 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td><a href="#parameter-time_zone"><code>time_zone</code></a>, <a href="#parameter-since"><code>since</code></a>, <a href="#parameter-until"><code>until</code></a>, <a href="#parameter-overflow"><code>overflow</code></a>, <a href="#parameter-include_next_oncall_for_user"><code>include_next_oncall_for_user</code></a></td>
-    <td>Show detailed information about a schedule, including entries for each layer.&lt;br /&gt;Scoped OAuth requires: `schedules.read`&lt;br /&gt;</td>
+    <td>Show detailed information about a schedule, including entries for each layer.<br />Scoped OAuth requires: `schedules.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a>, <a href="#parameter-total"><code>total</code></a>, <a href="#parameter-query"><code>query</code></a>, <a href="#parameter-include[]"><code>include[]</code></a>, <a href="#parameter-time_zone"><code>time_zone</code></a>, <a href="#parameter-include_next_oncall_for_user"><code>include_next_oncall_for_user</code></a>, <a href="#parameter-since"><code>since</code></a>, <a href="#parameter-until"><code>until</code></a>, <a href="#parameter-team_ids[]"><code>team_ids[]</code></a></td>
-    <td>List the on-call schedules.&lt;br /&gt;&lt;br /&gt;A Schedule determines the time periods that users are On-Call.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#schedules)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `schedules.read`&lt;br /&gt;</td>
+    <td>List the on-call schedules.<br /><br />A Schedule determines the time periods that users are On-Call.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#schedules)<br /><br />Scoped OAuth requires: `schedules.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-schedule"><code>schedule</code></a></td>
     <td><a href="#parameter-overflow"><code>overflow</code></a></td>
-    <td>Create a new on-call schedule.&lt;br /&gt;&lt;br /&gt;A Schedule determines the time periods that users are On-Call.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#schedules)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `schedules.write`&lt;br /&gt;</td>
+    <td>Create a new on-call schedule.<br /><br />A Schedule determines the time periods that users are On-Call.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#schedules)<br /><br />Scoped OAuth requires: `schedules.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#replace"><CopyableCode code="replace" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-schedule"><code>schedule</code></a></td>
     <td><a href="#parameter-overflow"><code>overflow</code></a></td>
-    <td>Update an existing on-call schedule.&lt;br /&gt;&lt;br /&gt;A Schedule determines the time periods that users are On-Call.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#schedules)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `schedules.write`&lt;br /&gt;</td>
+    <td>Update an existing on-call schedule.<br /><br />A Schedule determines the time periods that users are On-Call.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#schedules)<br /><br />Scoped OAuth requires: `schedules.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Delete an on-call schedule.&lt;br /&gt;&lt;br /&gt;A Schedule determines the time periods that users are On-Call.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#schedules)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `schedules.write`&lt;br /&gt;</td>
+    <td>Delete an on-call schedule.<br /><br />A Schedule determines the time periods that users are On-Call.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#schedules)<br /><br />Scoped OAuth requires: `schedules.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#preview"><CopyableCode code="preview" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-schedule"><code>schedule</code></a></td>
     <td><a href="#parameter-since"><code>since</code></a>, <a href="#parameter-until"><code>until</code></a>, <a href="#parameter-overflow"><code>overflow</code></a></td>
-    <td>Preview what an on-call schedule would look like without saving it.&lt;br /&gt;&lt;br /&gt;A Schedule determines the time periods that users are On-Call.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#schedules)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `schedules.write`&lt;br /&gt;</td>
+    <td>Preview what an on-call schedule would look like without saving it.<br /><br />A Schedule determines the time periods that users are On-Call.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#schedules)<br /><br />Scoped OAuth requires: `schedules.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -370,7 +370,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Show detailed information about a schedule, including entries for each layer.&lt;br /&gt;Scoped OAuth requires: `schedules.read`&lt;br /&gt;
+Show detailed information about a schedule, including entries for each layer.<br />Scoped OAuth requires: `schedules.read`<br />
 
 ```sql
 SELECT
@@ -401,7 +401,7 @@ AND include_next_oncall_for_user = '{{ include_next_oncall_for_user }}'
 </TabItem>
 <TabItem value="list">
 
-List the on-call schedules.&lt;br /&gt;&lt;br /&gt;A Schedule determines the time periods that users are On-Call.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#schedules)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `schedules.read`&lt;br /&gt;
+List the on-call schedules.<br /><br />A Schedule determines the time periods that users are On-Call.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#schedules)<br /><br />Scoped OAuth requires: `schedules.read`<br />
 
 ```sql
 SELECT
@@ -448,7 +448,7 @@ AND team_ids[] = '{{ team_ids[] }}'
 >
 <TabItem value="create">
 
-Create a new on-call schedule.&lt;br /&gt;&lt;br /&gt;A Schedule determines the time periods that users are On-Call.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#schedules)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `schedules.write`&lt;br /&gt;
+Create a new on-call schedule.<br /><br />A Schedule determines the time periods that users are On-Call.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#schedules)<br /><br />Scoped OAuth requires: `schedules.write`<br />
 
 ```sql
 INSERT INTO pagerduty.schedules.schedules (
@@ -560,7 +560,7 @@ schedule
 >
 <TabItem value="replace">
 
-Update an existing on-call schedule.&lt;br /&gt;&lt;br /&gt;A Schedule determines the time periods that users are On-Call.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#schedules)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `schedules.write`&lt;br /&gt;
+Update an existing on-call schedule.<br /><br />A Schedule determines the time periods that users are On-Call.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#schedules)<br /><br />Scoped OAuth requires: `schedules.write`<br />
 
 ```sql
 REPLACE pagerduty.schedules.schedules
@@ -587,7 +587,7 @@ schedule;
 >
 <TabItem value="delete">
 
-Delete an on-call schedule.&lt;br /&gt;&lt;br /&gt;A Schedule determines the time periods that users are On-Call.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#schedules)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `schedules.write`&lt;br /&gt;
+Delete an on-call schedule.<br /><br />A Schedule determines the time periods that users are On-Call.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#schedules)<br /><br />Scoped OAuth requires: `schedules.write`<br />
 
 ```sql
 DELETE FROM pagerduty.schedules.schedules
@@ -608,7 +608,7 @@ WHERE id = '{{ id }}' --required
 >
 <TabItem value="preview">
 
-Preview what an on-call schedule would look like without saving it.&lt;br /&gt;&lt;br /&gt;A Schedule determines the time periods that users are On-Call.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#schedules)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `schedules.write`&lt;br /&gt;
+Preview what an on-call schedule would look like without saving it.<br /><br />A Schedule determines the time periods that users are On-Call.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#schedules)<br /><br />Scoped OAuth requires: `schedules.write`<br />
 
 ```sql
 EXEC pagerduty.schedules.schedules.preview 

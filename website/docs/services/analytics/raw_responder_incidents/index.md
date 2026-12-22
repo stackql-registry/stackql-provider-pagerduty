@@ -209,7 +209,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-responder_id"><code>responder_id</code></a></td>
     <td></td>
-    <td>Provides enriched incident data and metrics for a specific responder.&lt;br /&gt;&lt;br /&gt;Example metrics include Mean Seconds to Resolve, Mean Seconds to Engage, Snoozed Seconds, and Sleep Hour Interruptions. Metric definitions can be found in our &#91;Knowledge Base&#93;(https:​//support.pagerduty.com/docs/insights#incidents-list).&lt;br /&gt;&lt;br /&gt;&lt;!-- theme: info --&gt;&lt;br /&gt;&gt; **Note:** Data availability reflects &#91;pipeline processing cycles&#93;(https:​//support.pagerduty.com/main/docs/insights#:~:text=Data%20Update%20Schedule) and is generally within 24 hours under normal conditions.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `analytics.write`&lt;br /&gt;</td>
+    <td>Provides enriched incident data and metrics for a specific responder.<br /><br />Example metrics include Mean Seconds to Resolve, Mean Seconds to Engage, Snoozed Seconds, and Sleep Hour Interruptions. Metric definitions can be found in our &#91;Knowledge Base&#93;(https:​//support.pagerduty.com/docs/insights#incidents-list).<br /><br />&lt;!-- theme: info --&gt;<br />&gt; **Note:** Data availability reflects &#91;pipeline processing cycles&#93;(https:​//support.pagerduty.com/main/docs/insights#:~:text=Data%20Update%20Schedule) and is generally within 24 hours under normal conditions.<br /><br />Scoped OAuth requires: `analytics.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -245,7 +245,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Provides enriched incident data and metrics for a specific responder.&lt;br /&gt;&lt;br /&gt;Example metrics include Mean Seconds to Resolve, Mean Seconds to Engage, Snoozed Seconds, and Sleep Hour Interruptions. Metric definitions can be found in our &#91;Knowledge Base&#93;(https:​//support.pagerduty.com/docs/insights#incidents-list).&lt;br /&gt;&lt;br /&gt;&lt;!-- theme: info --&gt;&lt;br /&gt;&gt; **Note:** Data availability reflects &#91;pipeline processing cycles&#93;(https:​//support.pagerduty.com/main/docs/insights#:~:text=Data%20Update%20Schedule) and is generally within 24 hours under normal conditions.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `analytics.write`&lt;br /&gt;
+Provides enriched incident data and metrics for a specific responder.<br /><br />Example metrics include Mean Seconds to Resolve, Mean Seconds to Engage, Snoozed Seconds, and Sleep Hour Interruptions. Metric definitions can be found in our &#91;Knowledge Base&#93;(https:​//support.pagerduty.com/docs/insights#incidents-list).<br /><br />&lt;!-- theme: info --&gt;<br />&gt; **Note:** Data availability reflects &#91;pipeline processing cycles&#93;(https:​//support.pagerduty.com/main/docs/insights#:~:text=Data%20Update%20Schedule) and is generally within 24 hours under normal conditions.<br /><br />Scoped OAuth requires: `analytics.write`<br />
 
 ```sql
 SELECT

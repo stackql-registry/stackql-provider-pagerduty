@@ -188,21 +188,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td><a href="#parameter-time_zone"><code>time_zone</code></a>, <a href="#parameter-include[]"><code>include[]</code></a></td>
-    <td>Get details for a specific incident log entry. This method provides additional information you can use to get at raw event data.&lt;br /&gt;&lt;br /&gt;A log of all the events that happen to an Incident, and these are exposed as Log Entries.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#log-entries)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incidents.read`&lt;br /&gt;</td>
+    <td>Get details for a specific incident log entry. This method provides additional information you can use to get at raw event data.<br /><br />A log of all the events that happen to an Incident, and these are exposed as Log Entries.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#log-entries)<br /><br />Scoped OAuth requires: `incidents.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a>, <a href="#parameter-total"><code>total</code></a>, <a href="#parameter-time_zone"><code>time_zone</code></a>, <a href="#parameter-since"><code>since</code></a>, <a href="#parameter-until"><code>until</code></a>, <a href="#parameter-is_overview"><code>is_overview</code></a>, <a href="#parameter-include[]"><code>include[]</code></a>, <a href="#parameter-team_ids[]"><code>team_ids[]</code></a></td>
-    <td>List all of the incident log entries across the entire account.&lt;br /&gt;&lt;br /&gt;A log of all the events that happen to an Incident, and these are exposed as Log Entries.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#log-entries)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incidents.read`&lt;br /&gt;</td>
+    <td>List all of the incident log entries across the entire account.<br /><br />A log of all the events that happen to an Incident, and these are exposed as Log Entries.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#log-entries)<br /><br />Scoped OAuth requires: `incidents.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#update_channel"><CopyableCode code="update_channel" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-channel"><code>channel</code></a></td>
     <td><a href="#parameter-From"><code>From</code></a></td>
-    <td>Update an existing incident log entry channel.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#log-entries)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incidents.write`&lt;br /&gt;</td>
+    <td>Update an existing incident log entry channel.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#log-entries)<br /><br />Scoped OAuth requires: `incidents.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -289,7 +289,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get details for a specific incident log entry. This method provides additional information you can use to get at raw event data.&lt;br /&gt;&lt;br /&gt;A log of all the events that happen to an Incident, and these are exposed as Log Entries.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#log-entries)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incidents.read`&lt;br /&gt;
+Get details for a specific incident log entry. This method provides additional information you can use to get at raw event data.<br /><br />A log of all the events that happen to an Incident, and these are exposed as Log Entries.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#log-entries)<br /><br />Scoped OAuth requires: `incidents.read`<br />
 
 ```sql
 SELECT
@@ -321,7 +321,7 @@ AND include[] = '{{ include[] }}'
 </TabItem>
 <TabItem value="list">
 
-List all of the incident log entries across the entire account.&lt;br /&gt;&lt;br /&gt;A log of all the events that happen to an Incident, and these are exposed as Log Entries.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#log-entries)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incidents.read`&lt;br /&gt;
+List all of the incident log entries across the entire account.<br /><br />A log of all the events that happen to an Incident, and these are exposed as Log Entries.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#log-entries)<br /><br />Scoped OAuth requires: `incidents.read`<br />
 
 ```sql
 SELECT
@@ -352,7 +352,7 @@ AND team_ids[] = '{{ team_ids[] }}'
 >
 <TabItem value="update_channel">
 
-Update an existing incident log entry channel.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#log-entries)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incidents.write`&lt;br /&gt;
+Update an existing incident log entry channel.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#log-entries)<br /><br />Scoped OAuth requires: `incidents.write`<br />
 
 ```sql
 EXEC pagerduty.log_entries.log_entries.update_channel 

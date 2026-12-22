@@ -116,7 +116,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Get a list of fields that can be used on the account templates.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `templates.read`&lt;br /&gt;</td>
+    <td>Get a list of fields that can be used on the account templates.<br /><br />Scoped OAuth requires: `templates.read`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -147,7 +147,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Get a list of fields that can be used on the account templates.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `templates.read`&lt;br /&gt;
+Get a list of fields that can be used on the account templates.<br /><br />Scoped OAuth requires: `templates.read`<br />
 
 ```sql
 SELECT

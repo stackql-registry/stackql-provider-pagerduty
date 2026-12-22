@@ -149,14 +149,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-impact_id"><code>impact_id</code></a></td>
     <td></td>
-    <td>Get an Impact for a Status Page by Status Page ID and Impact ID.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_pages.read`&lt;br /&gt;</td>
+    <td>Get an Impact for a Status Page by Status Page ID and Impact ID.<br /><br />Scoped OAuth requires: `status_pages.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td><a href="#parameter-post_type"><code>post_type</code></a>, <a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a>, <a href="#parameter-total"><code>total</code></a></td>
-    <td>List Impacts for a Status Page by Status Page ID.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_pages.read`&lt;br /&gt;</td>
+    <td>List Impacts for a Status Page by Status Page ID.<br /><br />Scoped OAuth requires: `status_pages.read`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -218,7 +218,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get an Impact for a Status Page by Status Page ID and Impact ID.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_pages.read`&lt;br /&gt;
+Get an Impact for a Status Page by Status Page ID and Impact ID.<br /><br />Scoped OAuth requires: `status_pages.read`<br />
 
 ```sql
 SELECT
@@ -236,7 +236,7 @@ AND impact_id = '{{ impact_id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List Impacts for a Status Page by Status Page ID.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_pages.read`&lt;br /&gt;
+List Impacts for a Status Page by Status Page ID.<br /><br />Scoped OAuth requires: `status_pages.read`<br />
 
 ```sql
 SELECT

@@ -395,42 +395,42 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-integration_id"><code>integration_id</code></a>, <a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Get details about a Workflow Integration Connection.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `workflow_integrations:connections.read`&lt;br /&gt;</td>
+    <td>Get details about a Workflow Integration Connection.<br /><br />Scoped OAuth requires: `workflow_integrations:connections.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list_by_integration"><CopyableCode code="list_by_integration" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-integration_id"><code>integration_id</code></a></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-cursor"><code>cursor</code></a>, <a href="#parameter-name"><code>name</code></a></td>
-    <td>List all Workflow Integration Connections for a specific Workflow Integration.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `workflow_integrations:connections.read`&lt;br /&gt;</td>
+    <td>List all Workflow Integration Connections for a specific Workflow Integration.<br /><br />Scoped OAuth requires: `workflow_integrations:connections.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-cursor"><code>cursor</code></a>, <a href="#parameter-name"><code>name</code></a></td>
-    <td>List all Workflow Integration Connections.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `workflow_integrations:connections.read`&lt;br /&gt;</td>
+    <td>List all Workflow Integration Connections.<br /><br />Scoped OAuth requires: `workflow_integrations:connections.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-integration_id"><code>integration_id</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-secrets"><code>secrets</code></a></td>
     <td></td>
-    <td>Create a new Workflow Integration Connection.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `workflow_integrations:connections.write`&lt;br /&gt;</td>
+    <td>Create a new Workflow Integration Connection.<br /><br />Scoped OAuth requires: `workflow_integrations:connections.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="update" /></td>
     <td><a href="#parameter-integration_id"><code>integration_id</code></a>, <a href="#parameter-id"><code>id</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-secrets"><code>secrets</code></a></td>
     <td></td>
-    <td>Update an existing Workflow Integration Connection.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `workflow_integrations:connections.write`&lt;br /&gt;</td>
+    <td>Update an existing Workflow Integration Connection.<br /><br />Scoped OAuth requires: `workflow_integrations:connections.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-integration_id"><code>integration_id</code></a>, <a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Delete a Workflow Integration Connection.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `workflow_integrations:connections.write`&lt;br /&gt;</td>
+    <td>Delete a Workflow Integration Connection.<br /><br />Scoped OAuth requires: `workflow_integrations:connections.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -488,7 +488,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get details about a Workflow Integration Connection.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `workflow_integrations:connections.read`&lt;br /&gt;
+Get details about a Workflow Integration Connection.<br /><br />Scoped OAuth requires: `workflow_integrations:connections.read`<br />
 
 ```sql
 SELECT
@@ -519,7 +519,7 @@ AND id = '{{ id }}' -- required
 </TabItem>
 <TabItem value="list_by_integration">
 
-List all Workflow Integration Connections for a specific Workflow Integration.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `workflow_integrations:connections.read`&lt;br /&gt;
+List all Workflow Integration Connections for a specific Workflow Integration.<br /><br />Scoped OAuth requires: `workflow_integrations:connections.read`<br />
 
 ```sql
 SELECT
@@ -552,7 +552,7 @@ AND name = '{{ name }}'
 </TabItem>
 <TabItem value="list">
 
-List all Workflow Integration Connections.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `workflow_integrations:connections.read`&lt;br /&gt;
+List all Workflow Integration Connections.<br /><br />Scoped OAuth requires: `workflow_integrations:connections.read`<br />
 
 ```sql
 SELECT
@@ -596,7 +596,7 @@ AND name = '{{ name }}'
 >
 <TabItem value="create">
 
-Create a new Workflow Integration Connection.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `workflow_integrations:connections.write`&lt;br /&gt;
+Create a new Workflow Integration Connection.<br /><br />Scoped OAuth requires: `workflow_integrations:connections.write`<br />
 
 ```sql
 INSERT INTO pagerduty.workflow_integrations.connections (
@@ -721,7 +721,7 @@ type
 >
 <TabItem value="update">
 
-Update an existing Workflow Integration Connection.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `workflow_integrations:connections.write`&lt;br /&gt;
+Update an existing Workflow Integration Connection.<br /><br />Scoped OAuth requires: `workflow_integrations:connections.write`<br />
 
 ```sql
 UPDATE pagerduty.workflow_integrations.connections
@@ -776,7 +776,7 @@ type;
 >
 <TabItem value="delete">
 
-Delete a Workflow Integration Connection.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `workflow_integrations:connections.write`&lt;br /&gt;
+Delete a Workflow Integration Connection.<br /><br />Scoped OAuth requires: `workflow_integrations:connections.write`<br />
 
 ```sql
 DELETE FROM pagerduty.workflow_integrations.connections

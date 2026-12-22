@@ -55,14 +55,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Subscribe your Account to a Business Service.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `subscribers.write`&lt;br /&gt;</td>
+    <td>Subscribe your Account to a Business Service.<br /><br />Scoped OAuth requires: `subscribers.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Unsubscribe your Account from a Business Service.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `subscribers.write`&lt;br /&gt;</td>
+    <td>Unsubscribe your Account from a Business Service.<br /><br />Scoped OAuth requires: `subscribers.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -99,7 +99,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="create">
 
-Subscribe your Account to a Business Service.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `subscribers.write`&lt;br /&gt;
+Subscribe your Account to a Business Service.<br /><br />Scoped OAuth requires: `subscribers.write`<br />
 
 ```sql
 INSERT INTO pagerduty.business_services.account_subscriptions (
@@ -136,7 +136,7 @@ account_is_subscribed
 >
 <TabItem value="delete">
 
-Unsubscribe your Account from a Business Service.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `subscribers.write`&lt;br /&gt;
+Unsubscribe your Account from a Business Service.<br /><br />Scoped OAuth requires: `subscribers.write`<br />
 
 ```sql
 DELETE FROM pagerduty.business_services.account_subscriptions

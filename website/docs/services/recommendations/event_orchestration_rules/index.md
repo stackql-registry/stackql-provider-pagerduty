@@ -126,28 +126,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-service_ids[]"><code>service_ids[]</code></a>, <a href="#parameter-team_ids[]"><code>team_ids[]</code></a>, <a href="#parameter-actions[]"><code>actions[]</code></a>, <a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-cursor"><code>cursor</code></a></td>
-    <td>List AI-generated recommended rules available for an account's Service Event Orchestrations.&lt;br /&gt;&lt;br /&gt;Results can be filtered by service or team. Use cursor-based pagination to retrieve large result sets.&lt;br /&gt;&lt;br /&gt;Note: `service_id` and `service_ids&#91;&#93;` cannot be used together in the same request.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `recommendations.read`&lt;br /&gt;</td>
+    <td>List AI-generated recommended rules available for an account's Service Event Orchestrations.<br /><br />Results can be filtered by service or team. Use cursor-based pagination to retrieve large result sets.<br /><br />Note: `service_id` and `service_ids&#91;&#93;` cannot be used together in the same request.<br /><br />Scoped OAuth requires: `recommendations.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#dismiss"><CopyableCode code="dismiss" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-recommendation_id"><code>recommendation_id</code></a>, <a href="#parameter-decision"><code>decision</code></a></td>
     <td></td>
-    <td>Dismiss a recommended rule for a service, recording feedback on whether the recommendation was useful.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `recommendations.write`&lt;br /&gt;</td>
+    <td>Dismiss a recommended rule for a service, recording feedback on whether the recommendation was useful.<br /><br />Scoped OAuth requires: `recommendations.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#accept"><CopyableCode code="accept" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-recommendation_id"><code>recommendation_id</code></a></td>
     <td></td>
-    <td>Accept a recommended rule and apply it to the service's Event Orchestration.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `recommendations.write`&lt;br /&gt;</td>
+    <td>Accept a recommended rule and apply it to the service's Event Orchestration.<br /><br />Scoped OAuth requires: `recommendations.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#delete_accepted_rule"><CopyableCode code="delete_accepted_rule" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-rule_id"><code>rule_id</code></a></td>
     <td></td>
-    <td>Remove a previously accepted recommended rule from a service's Event Orchestration.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `recommendations.write`&lt;br /&gt;</td>
+    <td>Remove a previously accepted recommended rule from a service's Event Orchestration.<br /><br />Scoped OAuth requires: `recommendations.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -223,7 +223,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-List AI-generated recommended rules available for an account's Service Event Orchestrations.&lt;br /&gt;&lt;br /&gt;Results can be filtered by service or team. Use cursor-based pagination to retrieve large result sets.&lt;br /&gt;&lt;br /&gt;Note: `service_id` and `service_ids&#91;&#93;` cannot be used together in the same request.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `recommendations.read`&lt;br /&gt;
+List AI-generated recommended rules available for an account's Service Event Orchestrations.<br /><br />Results can be filtered by service or team. Use cursor-based pagination to retrieve large result sets.<br /><br />Note: `service_id` and `service_ids&#91;&#93;` cannot be used together in the same request.<br /><br />Scoped OAuth requires: `recommendations.read`<br />
 
 ```sql
 SELECT
@@ -262,7 +262,7 @@ AND cursor = '{{ cursor }}'
 >
 <TabItem value="dismiss">
 
-Dismiss a recommended rule for a service, recording feedback on whether the recommendation was useful.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `recommendations.write`&lt;br /&gt;
+Dismiss a recommended rule for a service, recording feedback on whether the recommendation was useful.<br /><br />Scoped OAuth requires: `recommendations.write`<br />
 
 ```sql
 EXEC pagerduty.recommendations.event_orchestration_rules.dismiss 
@@ -277,7 +277,7 @@ EXEC pagerduty.recommendations.event_orchestration_rules.dismiss
 </TabItem>
 <TabItem value="accept">
 
-Accept a recommended rule and apply it to the service's Event Orchestration.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `recommendations.write`&lt;br /&gt;
+Accept a recommended rule and apply it to the service's Event Orchestration.<br /><br />Scoped OAuth requires: `recommendations.write`<br />
 
 ```sql
 EXEC pagerduty.recommendations.event_orchestration_rules.accept 
@@ -288,7 +288,7 @@ EXEC pagerduty.recommendations.event_orchestration_rules.accept
 </TabItem>
 <TabItem value="delete_accepted_rule">
 
-Remove a previously accepted recommended rule from a service's Event Orchestration.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `recommendations.write`&lt;br /&gt;
+Remove a previously accepted recommended rule from a service's Event Orchestration.<br /><br />Scoped OAuth requires: `recommendations.write`<br />
 
 ```sql
 EXEC pagerduty.recommendations.event_orchestration_rules.delete_accepted_rule 

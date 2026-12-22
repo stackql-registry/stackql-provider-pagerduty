@@ -303,14 +303,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Get an Incident Workflow Action&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_workflows.read`&lt;br /&gt;</td>
+    <td>Get an Incident Workflow Action<br /><br />Scoped OAuth requires: `incident_workflows.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-cursor"><code>cursor</code></a>, <a href="#parameter-keyword"><code>keyword</code></a></td>
-    <td>List Incident Workflow Actions&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_workflows.read`&lt;br /&gt;</td>
+    <td>List Incident Workflow Actions<br /><br />Scoped OAuth requires: `incident_workflows.read`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -362,7 +362,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get an Incident Workflow Action&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_workflows.read`&lt;br /&gt;
+Get an Incident Workflow Action<br /><br />Scoped OAuth requires: `incident_workflows.read`<br />
 
 ```sql
 SELECT
@@ -394,7 +394,7 @@ WHERE id = '{{ id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List Incident Workflow Actions&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_workflows.read`&lt;br /&gt;
+List Incident Workflow Actions<br /><br />Scoped OAuth requires: `incident_workflows.read`<br />
 
 ```sql
 SELECT

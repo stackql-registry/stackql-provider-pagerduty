@@ -203,42 +203,42 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Get a single template on the account&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `templates.read`&lt;br /&gt;</td>
+    <td>Get a single template on the account<br /><br />Scoped OAuth requires: `templates.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a>, <a href="#parameter-total"><code>total</code></a>, <a href="#parameter-query"><code>query</code></a>, <a href="#parameter-template_type"><code>template_type</code></a>, <a href="#parameter-sort_by"><code>sort_by</code></a></td>
-    <td>Get a list of all the template on an account&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `templates.read`&lt;br /&gt;</td>
+    <td>Get a list of all the template on an account<br /><br />Scoped OAuth requires: `templates.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-template"><code>template</code></a></td>
     <td></td>
-    <td>Create a new template&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `templates.write`&lt;br /&gt;</td>
+    <td>Create a new template<br /><br />Scoped OAuth requires: `templates.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#replace"><CopyableCode code="replace" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-template"><code>template</code></a></td>
     <td></td>
-    <td>Update an existing template&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `templates.write`&lt;br /&gt;</td>
+    <td>Update an existing template<br /><br />Scoped OAuth requires: `templates.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Delete a specific of templates on the account&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `templates.write`&lt;br /&gt;</td>
+    <td>Delete a specific of templates on the account<br /><br />Scoped OAuth requires: `templates.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#render"><CopyableCode code="render" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Render a template. This endpoint has a variable request body depending on the template type. For the `status_update` template type, the caller will provide the incident id, and a status update message.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `templates.read`&lt;br /&gt;</td>
+    <td>Render a template. This endpoint has a variable request body depending on the template type. For the `status_update` template type, the caller will provide the incident id, and a status update message.<br /><br />Scoped OAuth requires: `templates.read`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -305,7 +305,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a single template on the account&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `templates.read`&lt;br /&gt;
+Get a single template on the account<br /><br />Scoped OAuth requires: `templates.read`<br />
 
 ```sql
 SELECT
@@ -327,7 +327,7 @@ WHERE id = '{{ id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-Get a list of all the template on an account&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `templates.read`&lt;br /&gt;
+Get a list of all the template on an account<br /><br />Scoped OAuth requires: `templates.read`<br />
 
 ```sql
 SELECT
@@ -366,7 +366,7 @@ AND sort_by = '{{ sort_by }}'
 >
 <TabItem value="create">
 
-Create a new template&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `templates.write`&lt;br /&gt;
+Create a new template<br /><br />Scoped OAuth requires: `templates.write`<br />
 
 ```sql
 INSERT INTO pagerduty.templates.templates (
@@ -409,7 +409,7 @@ template
 >
 <TabItem value="replace">
 
-Update an existing template&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `templates.write`&lt;br /&gt;
+Update an existing template<br /><br />Scoped OAuth requires: `templates.write`<br />
 
 ```sql
 REPLACE pagerduty.templates.templates
@@ -435,7 +435,7 @@ template;
 >
 <TabItem value="delete">
 
-Delete a specific of templates on the account&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `templates.write`&lt;br /&gt;
+Delete a specific of templates on the account<br /><br />Scoped OAuth requires: `templates.write`<br />
 
 ```sql
 DELETE FROM pagerduty.templates.templates
@@ -456,7 +456,7 @@ WHERE id = '{{ id }}' --required
 >
 <TabItem value="render">
 
-Render a template. This endpoint has a variable request body depending on the template type. For the `status_update` template type, the caller will provide the incident id, and a status update message.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `templates.read`&lt;br /&gt;
+Render a template. This endpoint has a variable request body depending on the template type. For the `status_update` template type, the caller will provide the incident id, and a status update message.<br /><br />Scoped OAuth requires: `templates.read`<br />
 
 ```sql
 EXEC pagerduty.templates.templates.render 

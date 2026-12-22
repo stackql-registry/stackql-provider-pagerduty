@@ -116,14 +116,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Get custom field values for a service.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.read`&lt;br /&gt;</td>
+    <td>Get custom field values for a service.<br /><br />Scoped OAuth requires: `services.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#replace"><CopyableCode code="replace" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-custom_fields"><code>custom_fields</code></a></td>
     <td></td>
-    <td>Set custom field values for a service.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;</td>
+    <td>Set custom field values for a service.<br /><br />Scoped OAuth requires: `services.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -159,7 +159,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Get custom field values for a service.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.read`&lt;br /&gt;
+Get custom field values for a service.<br /><br />Scoped OAuth requires: `services.read`<br />
 
 ```sql
 SELECT
@@ -189,7 +189,7 @@ WHERE id = '{{ id }}' -- required
 >
 <TabItem value="replace">
 
-Set custom field values for a service.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;
+Set custom field values for a service.<br /><br />Scoped OAuth requires: `services.write`<br />
 
 ```sql
 REPLACE pagerduty.services.custom_field_values

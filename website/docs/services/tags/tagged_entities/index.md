@@ -111,7 +111,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-entity_type"><code>entity_type</code></a></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a>, <a href="#parameter-total"><code>total</code></a></td>
-    <td>Get related Users, Teams or Escalation Policies for the Tag.&lt;br /&gt;&lt;br /&gt;A Tag is applied to Escalation Policies, Teams or Users and can be used to filter them.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#tags)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `tags.read`&lt;br /&gt;</td>
+    <td>Get related Users, Teams or Escalation Policies for the Tag.<br /><br />A Tag is applied to Escalation Policies, Teams or Users and can be used to filter them.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#tags)<br /><br />Scoped OAuth requires: `tags.read`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -167,7 +167,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Get related Users, Teams or Escalation Policies for the Tag.&lt;br /&gt;&lt;br /&gt;A Tag is applied to Escalation Policies, Teams or Users and can be used to filter them.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#tags)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `tags.read`&lt;br /&gt;
+Get related Users, Teams or Escalation Policies for the Tag.<br /><br />A Tag is applied to Escalation Policies, Teams or Users and can be used to filter them.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#tags)<br /><br />Scoped OAuth requires: `tags.read`<br />
 
 ```sql
 SELECT

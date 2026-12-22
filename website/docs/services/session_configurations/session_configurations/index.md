@@ -91,21 +91,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-type"><code>type</code></a></td>
-    <td>Retrieves session configurations for a PagerDuty account. Returns an array containing&lt;br /&gt;the requested configurations. If a specific type is requested, the array contains one item.&lt;br /&gt;If no type is specified, the array contains all available configurations (mobile and web).&lt;br /&gt;If no configurations exist, a 404 Not Found error will be returned.&lt;br /&gt;&lt;br /&gt;A Session Configuration needs to be created before it can be retrieved and used.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `session_configurations.read`&lt;br /&gt;</td>
+    <td>Retrieves session configurations for a PagerDuty account. Returns an array containing<br />the requested configurations. If a specific type is requested, the array contains one item.<br />If no type is specified, the array contains all available configurations (mobile and web).<br />If no configurations exist, a 404 Not Found error will be returned.<br /><br />A Session Configuration needs to be created before it can be retrieved and used.<br /><br />Scoped OAuth requires: `session_configurations.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#replace"><CopyableCode code="replace" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-type"><code>type</code></a>, <a href="#parameter-session_configuration"><code>session_configuration</code></a></td>
     <td></td>
-    <td>Creates or updates session configurations for a PagerDuty Account. The configurations will take effect immediately for new sessions, while existing sessions for the specified `types` are immediately revoked.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `session_configurations.write`&lt;br /&gt;</td>
+    <td>Creates or updates session configurations for a PagerDuty Account. The configurations will take effect immediately for new sessions, while existing sessions for the specified `types` are immediately revoked.<br /><br />Scoped OAuth requires: `session_configurations.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-type"><code>type</code></a></td>
     <td></td>
-    <td>Deletes the session configurations for a PagerDuty account that was previously set.&lt;br /&gt;The type parameter is required and specifies which configurations to delete.&lt;br /&gt;A single type ('mobile' or 'web') or comma-separated list may be passed in.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `session_configurations.write`&lt;br /&gt;</td>
+    <td>Deletes the session configurations for a PagerDuty account that was previously set.<br />The type parameter is required and specifies which configurations to delete.<br />A single type ('mobile' or 'web') or comma-separated list may be passed in.<br /><br />Scoped OAuth requires: `session_configurations.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -146,7 +146,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Retrieves session configurations for a PagerDuty account. Returns an array containing&lt;br /&gt;the requested configurations. If a specific type is requested, the array contains one item.&lt;br /&gt;If no type is specified, the array contains all available configurations (mobile and web).&lt;br /&gt;If no configurations exist, a 404 Not Found error will be returned.&lt;br /&gt;&lt;br /&gt;A Session Configuration needs to be created before it can be retrieved and used.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `session_configurations.read`&lt;br /&gt;
+Retrieves session configurations for a PagerDuty account. Returns an array containing<br />the requested configurations. If a specific type is requested, the array contains one item.<br />If no type is specified, the array contains all available configurations (mobile and web).<br />If no configurations exist, a 404 Not Found error will be returned.<br /><br />A Session Configuration needs to be created before it can be retrieved and used.<br /><br />Scoped OAuth requires: `session_configurations.read`<br />
 
 ```sql
 SELECT
@@ -171,7 +171,7 @@ WHERE type = '{{ type }}'
 >
 <TabItem value="replace">
 
-Creates or updates session configurations for a PagerDuty Account. The configurations will take effect immediately for new sessions, while existing sessions for the specified `types` are immediately revoked.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `session_configurations.write`&lt;br /&gt;
+Creates or updates session configurations for a PagerDuty Account. The configurations will take effect immediately for new sessions, while existing sessions for the specified `types` are immediately revoked.<br /><br />Scoped OAuth requires: `session_configurations.write`<br />
 
 ```sql
 REPLACE pagerduty.session_configurations.session_configurations
@@ -197,7 +197,7 @@ session_configurations;
 >
 <TabItem value="delete">
 
-Deletes the session configurations for a PagerDuty account that was previously set.&lt;br /&gt;The type parameter is required and specifies which configurations to delete.&lt;br /&gt;A single type ('mobile' or 'web') or comma-separated list may be passed in.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `session_configurations.write`&lt;br /&gt;
+Deletes the session configurations for a PagerDuty account that was previously set.<br />The type parameter is required and specifies which configurations to delete.<br />A single type ('mobile' or 'web') or comma-separated list may be passed in.<br /><br />Scoped OAuth requires: `session_configurations.write`<br />
 
 ```sql
 DELETE FROM pagerduty.session_configurations.session_configurations

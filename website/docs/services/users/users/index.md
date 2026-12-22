@@ -293,42 +293,42 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td><a href="#parameter-include[]"><code>include[]</code></a></td>
-    <td>Get details about an existing user.&lt;br /&gt;&lt;br /&gt;Users are members of a PagerDuty account that have the ability to interact with Incidents and other data on the account.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#users)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `users.read`&lt;br /&gt;</td>
+    <td>Get details about an existing user.<br /><br />Users are members of a PagerDuty account that have the ability to interact with Incidents and other data on the account.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#users)<br /><br />Scoped OAuth requires: `users.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-query"><code>query</code></a>, <a href="#parameter-team_ids[]"><code>team_ids[]</code></a>, <a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a>, <a href="#parameter-total"><code>total</code></a>, <a href="#parameter-include[]"><code>include[]</code></a></td>
-    <td>List users of your PagerDuty account, optionally filtered by a search query.&lt;br /&gt;&lt;br /&gt;Users are members of a PagerDuty account that have the ability to interact with Incidents and other data on the account.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#users)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `users.read`&lt;br /&gt;</td>
+    <td>List users of your PagerDuty account, optionally filtered by a search query.<br /><br />Users are members of a PagerDuty account that have the ability to interact with Incidents and other data on the account.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#users)<br /><br />Scoped OAuth requires: `users.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-user"><code>user</code></a></td>
     <td><a href="#parameter-From"><code>From</code></a></td>
-    <td>Create a new user.&lt;br /&gt;&lt;br /&gt;Users are members of a PagerDuty account that have the ability to interact with Incidents and other data on the account.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#users)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `users.write`&lt;br /&gt;</td>
+    <td>Create a new user.<br /><br />Users are members of a PagerDuty account that have the ability to interact with Incidents and other data on the account.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#users)<br /><br />Scoped OAuth requires: `users.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#replace"><CopyableCode code="replace" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-user"><code>user</code></a></td>
     <td></td>
-    <td>Update an existing user.&lt;br /&gt;&lt;br /&gt;Users are members of a PagerDuty account that have the ability to interact with Incidents and other data on the account.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#users)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `users.write`&lt;br /&gt;</td>
+    <td>Update an existing user.<br /><br />Users are members of a PagerDuty account that have the ability to interact with Incidents and other data on the account.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#users)<br /><br />Scoped OAuth requires: `users.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Remove an existing user.&lt;br /&gt;&lt;br /&gt;Returns 400 if the user has assigned incidents unless your &#91;pricing plan&#93;(https:​//www.pagerduty.com/pricing) has the `offboarding` feature and the account is &#91;configured&#93;(https:​//support.pagerduty.com/docs/offboarding#section-additional-configurations) appropriately.&lt;br /&gt;&lt;br /&gt;Note that the incidents reassignment process is asynchronous and has no guarantee to complete before the api call return.&lt;br /&gt;&lt;br /&gt;&#91;*Learn more about `offboarding` feature*&#93;(https:​//support.pagerduty.com/docs/offboarding).&lt;br /&gt;&lt;br /&gt;Users are members of a PagerDuty account that have the ability to interact with Incidents and other data on the account.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#users)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `users.write`&lt;br /&gt;</td>
+    <td>Remove an existing user.<br /><br />Returns 400 if the user has assigned incidents unless your &#91;pricing plan&#93;(https:​//www.pagerduty.com/pricing) has the `offboarding` feature and the account is &#91;configured&#93;(https:​//support.pagerduty.com/docs/offboarding#section-additional-configurations) appropriately.<br /><br />Note that the incidents reassignment process is asynchronous and has no guarantee to complete before the api call return.<br /><br />&#91;*Learn more about `offboarding` feature*&#93;(https:​//support.pagerduty.com/docs/offboarding).<br /><br />Users are members of a PagerDuty account that have the ability to interact with Incidents and other data on the account.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#users)<br /><br />Scoped OAuth requires: `users.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#regenerate_private_url_key"><CopyableCode code="regenerate_private_url_key" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Regenerate the private URL key used to construct a user's personal iCal calendar feed URLs&lt;br /&gt;(`http_cal_url` and `web_cal_url`). The old key is immediately invalidated; callers should&lt;br /&gt;update any stored feed subscriptions with the new key.&lt;br /&gt;&lt;br /&gt;A user may only regenerate their own key. Account admins may regenerate on behalf of any user.&lt;br /&gt;&lt;br /&gt;The calendar feed URLs act as bearer credentials: anyone with the URL can read that user's&lt;br /&gt;on-call calendar without further authentication. Rotate the key here whenever a URL may&lt;br /&gt;have been exposed (for example, if it was shared outside the intended audience or if an&lt;br /&gt;admin with `can_update_user` retrieved it via `GET /users/&#123;id&#125;?include&#91;&#93;=calendar_urls`).&lt;br /&gt;&lt;br /&gt;Users are members of a PagerDuty account that have the ability to interact with Incidents and&lt;br /&gt;other data on the account.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#users)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `users.write`&lt;br /&gt;</td>
+    <td>Regenerate the private URL key used to construct a user's personal iCal calendar feed URLs<br />(`http_cal_url` and `web_cal_url`). The old key is immediately invalidated; callers should<br />update any stored feed subscriptions with the new key.<br /><br />A user may only regenerate their own key. Account admins may regenerate on behalf of any user.<br /><br />The calendar feed URLs act as bearer credentials: anyone with the URL can read that user's<br />on-call calendar without further authentication. Rotate the key here whenever a URL may<br />have been exposed (for example, if it was shared outside the intended audience or if an<br />admin with `can_update_user` retrieved it via `GET /users/&#123;id&#125;?include&#91;&#93;=calendar_urls`).<br /><br />Users are members of a PagerDuty account that have the ability to interact with Incidents and<br />other data on the account.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#users)<br /><br />Scoped OAuth requires: `users.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -400,7 +400,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get details about an existing user.&lt;br /&gt;&lt;br /&gt;Users are members of a PagerDuty account that have the ability to interact with Incidents and other data on the account.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#users)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `users.read`&lt;br /&gt;
+Get details about an existing user.<br /><br />Users are members of a PagerDuty account that have the ability to interact with Incidents and other data on the account.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#users)<br /><br />Scoped OAuth requires: `users.read`<br />
 
 ```sql
 SELECT
@@ -432,7 +432,7 @@ AND include[] = '{{ include[] }}'
 </TabItem>
 <TabItem value="list">
 
-List users of your PagerDuty account, optionally filtered by a search query.&lt;br /&gt;&lt;br /&gt;Users are members of a PagerDuty account that have the ability to interact with Incidents and other data on the account.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#users)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `users.read`&lt;br /&gt;
+List users of your PagerDuty account, optionally filtered by a search query.<br /><br />Users are members of a PagerDuty account that have the ability to interact with Incidents and other data on the account.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#users)<br /><br />Scoped OAuth requires: `users.read`<br />
 
 ```sql
 SELECT
@@ -480,7 +480,7 @@ AND include[] = '{{ include[] }}'
 >
 <TabItem value="create">
 
-Create a new user.&lt;br /&gt;&lt;br /&gt;Users are members of a PagerDuty account that have the ability to interact with Incidents and other data on the account.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#users)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `users.write`&lt;br /&gt;
+Create a new user.<br /><br />Users are members of a PagerDuty account that have the ability to interact with Incidents and other data on the account.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#users)<br /><br />Scoped OAuth requires: `users.write`<br />
 
 ```sql
 INSERT INTO pagerduty.users.users (
@@ -563,7 +563,7 @@ user
 >
 <TabItem value="replace">
 
-Update an existing user.&lt;br /&gt;&lt;br /&gt;Users are members of a PagerDuty account that have the ability to interact with Incidents and other data on the account.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#users)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `users.write`&lt;br /&gt;
+Update an existing user.<br /><br />Users are members of a PagerDuty account that have the ability to interact with Incidents and other data on the account.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#users)<br /><br />Scoped OAuth requires: `users.write`<br />
 
 ```sql
 REPLACE pagerduty.users.users
@@ -589,7 +589,7 @@ user;
 >
 <TabItem value="delete">
 
-Remove an existing user.&lt;br /&gt;&lt;br /&gt;Returns 400 if the user has assigned incidents unless your &#91;pricing plan&#93;(https:​//www.pagerduty.com/pricing) has the `offboarding` feature and the account is &#91;configured&#93;(https:​//support.pagerduty.com/docs/offboarding#section-additional-configurations) appropriately.&lt;br /&gt;&lt;br /&gt;Note that the incidents reassignment process is asynchronous and has no guarantee to complete before the api call return.&lt;br /&gt;&lt;br /&gt;&#91;*Learn more about `offboarding` feature*&#93;(https:​//support.pagerduty.com/docs/offboarding).&lt;br /&gt;&lt;br /&gt;Users are members of a PagerDuty account that have the ability to interact with Incidents and other data on the account.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#users)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `users.write`&lt;br /&gt;
+Remove an existing user.<br /><br />Returns 400 if the user has assigned incidents unless your &#91;pricing plan&#93;(https:​//www.pagerduty.com/pricing) has the `offboarding` feature and the account is &#91;configured&#93;(https:​//support.pagerduty.com/docs/offboarding#section-additional-configurations) appropriately.<br /><br />Note that the incidents reassignment process is asynchronous and has no guarantee to complete before the api call return.<br /><br />&#91;*Learn more about `offboarding` feature*&#93;(https:​//support.pagerduty.com/docs/offboarding).<br /><br />Users are members of a PagerDuty account that have the ability to interact with Incidents and other data on the account.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#users)<br /><br />Scoped OAuth requires: `users.write`<br />
 
 ```sql
 DELETE FROM pagerduty.users.users
@@ -610,7 +610,7 @@ WHERE id = '{{ id }}' --required
 >
 <TabItem value="regenerate_private_url_key">
 
-Regenerate the private URL key used to construct a user's personal iCal calendar feed URLs&lt;br /&gt;(`http_cal_url` and `web_cal_url`). The old key is immediately invalidated; callers should&lt;br /&gt;update any stored feed subscriptions with the new key.&lt;br /&gt;&lt;br /&gt;A user may only regenerate their own key. Account admins may regenerate on behalf of any user.&lt;br /&gt;&lt;br /&gt;The calendar feed URLs act as bearer credentials: anyone with the URL can read that user's&lt;br /&gt;on-call calendar without further authentication. Rotate the key here whenever a URL may&lt;br /&gt;have been exposed (for example, if it was shared outside the intended audience or if an&lt;br /&gt;admin with `can_update_user` retrieved it via `GET /users/&#123;id&#125;?include&#91;&#93;=calendar_urls`).&lt;br /&gt;&lt;br /&gt;Users are members of a PagerDuty account that have the ability to interact with Incidents and&lt;br /&gt;other data on the account.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#users)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `users.write`&lt;br /&gt;
+Regenerate the private URL key used to construct a user's personal iCal calendar feed URLs<br />(`http_cal_url` and `web_cal_url`). The old key is immediately invalidated; callers should<br />update any stored feed subscriptions with the new key.<br /><br />A user may only regenerate their own key. Account admins may regenerate on behalf of any user.<br /><br />The calendar feed URLs act as bearer credentials: anyone with the URL can read that user's<br />on-call calendar without further authentication. Rotate the key here whenever a URL may<br />have been exposed (for example, if it was shared outside the intended audience or if an<br />admin with `can_update_user` retrieved it via `GET /users/&#123;id&#125;?include&#91;&#93;=calendar_urls`).<br /><br />Users are members of a PagerDuty account that have the ability to interact with Incidents and<br />other data on the account.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#users)<br /><br />Scoped OAuth requires: `users.write`<br />
 
 ```sql
 EXEC pagerduty.users.users.regenerate_private_url_key 

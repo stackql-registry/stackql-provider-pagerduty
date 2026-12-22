@@ -183,28 +183,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-type_id_or_name"><code>type_id_or_name</code></a></td>
     <td></td>
-    <td>Get detailed information about a single incident type. Accepts either an incident type id, or an incident type name.&lt;br /&gt;&lt;br /&gt;Incident Types are a feature which will allow customers to categorize incidents, such as a security incident, a major incident, or a fraud incident.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incident)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_types.read`&lt;br /&gt;</td>
+    <td>Get detailed information about a single incident type. Accepts either an incident type id, or an incident type name.<br /><br />Incident Types are a feature which will allow customers to categorize incidents, such as a security incident, a major incident, or a fraud incident.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incident)<br /><br />Scoped OAuth requires: `incident_types.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-filter"><code>filter</code></a></td>
-    <td>List the available incident types&lt;br /&gt;&lt;br /&gt;Incident Types are a feature which will allow customers to categorize incidents, such as a security incident, a major incident, or a fraud incident.&lt;br /&gt;These can be filtered by enabled or disabled types.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidentType)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_types.read`&lt;br /&gt;</td>
+    <td>List the available incident types<br /><br />Incident Types are a feature which will allow customers to categorize incidents, such as a security incident, a major incident, or a fraud incident.<br />These can be filtered by enabled or disabled types.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidentType)<br /><br />Scoped OAuth requires: `incident_types.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-incident_type"><code>incident_type</code></a></td>
     <td></td>
-    <td>Create a new incident type.&lt;br /&gt;&lt;br /&gt;Incident Types are a feature which will allow customers to categorize incidents, such as a security incident, a major incident, or a fraud incident.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidentType)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_types.write`&lt;br /&gt;</td>
+    <td>Create a new incident type.<br /><br />Incident Types are a feature which will allow customers to categorize incidents, such as a security incident, a major incident, or a fraud incident.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidentType)<br /><br />Scoped OAuth requires: `incident_types.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#replace"><CopyableCode code="replace" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-type_id_or_name"><code>type_id_or_name</code></a>, <a href="#parameter-incident_type"><code>incident_type</code></a></td>
     <td></td>
-    <td>Update an Incident Type.&lt;br /&gt;&lt;br /&gt;Incident Types are a feature which will allow customers to categorize incidents, such as a security incident, a major incident, or a fraud incident.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incident)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_types.write`&lt;br /&gt;</td>
+    <td>Update an Incident Type.<br /><br />Incident Types are a feature which will allow customers to categorize incidents, such as a security incident, a major incident, or a fraud incident.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incident)<br /><br />Scoped OAuth requires: `incident_types.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -246,7 +246,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get detailed information about a single incident type. Accepts either an incident type id, or an incident type name.&lt;br /&gt;&lt;br /&gt;Incident Types are a feature which will allow customers to categorize incidents, such as a security incident, a major incident, or a fraud incident.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incident)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_types.read`&lt;br /&gt;
+Get detailed information about a single incident type. Accepts either an incident type id, or an incident type name.<br /><br />Incident Types are a feature which will allow customers to categorize incidents, such as a security incident, a major incident, or a fraud incident.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incident)<br /><br />Scoped OAuth requires: `incident_types.read`<br />
 
 ```sql
 SELECT
@@ -266,7 +266,7 @@ WHERE type_id_or_name = '{{ type_id_or_name }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List the available incident types&lt;br /&gt;&lt;br /&gt;Incident Types are a feature which will allow customers to categorize incidents, such as a security incident, a major incident, or a fraud incident.&lt;br /&gt;These can be filtered by enabled or disabled types.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidentType)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_types.read`&lt;br /&gt;
+List the available incident types<br /><br />Incident Types are a feature which will allow customers to categorize incidents, such as a security incident, a major incident, or a fraud incident.<br />These can be filtered by enabled or disabled types.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidentType)<br /><br />Scoped OAuth requires: `incident_types.read`<br />
 
 ```sql
 SELECT
@@ -298,7 +298,7 @@ WHERE filter = '{{ filter }}'
 >
 <TabItem value="create">
 
-Create a new incident type.&lt;br /&gt;&lt;br /&gt;Incident Types are a feature which will allow customers to categorize incidents, such as a security incident, a major incident, or a fraud incident.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidentType)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_types.write`&lt;br /&gt;
+Create a new incident type.<br /><br />Incident Types are a feature which will allow customers to categorize incidents, such as a security incident, a major incident, or a fraud incident.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incidentType)<br /><br />Scoped OAuth requires: `incident_types.write`<br />
 
 ```sql
 INSERT INTO pagerduty.incident_types.incident_types (
@@ -341,7 +341,7 @@ incident_type
 >
 <TabItem value="replace">
 
-Update an Incident Type.&lt;br /&gt;&lt;br /&gt;Incident Types are a feature which will allow customers to categorize incidents, such as a security incident, a major incident, or a fraud incident.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incident)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident_types.write`&lt;br /&gt;
+Update an Incident Type.<br /><br />Incident Types are a feature which will allow customers to categorize incidents, such as a security incident, a major incident, or a fraud incident.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#incident)<br /><br />Scoped OAuth requires: `incident_types.write`<br />
 
 ```sql
 REPLACE pagerduty.incident_types.incident_types

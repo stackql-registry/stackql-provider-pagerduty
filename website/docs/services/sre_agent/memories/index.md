@@ -101,21 +101,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-service_id"><code>service_id</code></a>, <a href="#parameter-incident_id"><code>incident_id</code></a>, <a href="#parameter-type"><code>type</code></a></td>
-    <td>Search SRE Agent memories for the account.&lt;br /&gt;&lt;br /&gt;Memories are knowledge learned by the SRE Agent, including service runbooks, service profiles,&lt;br /&gt;incident playbooks, and incident summaries. Filter by service ID, incident ID, or memory type to retrieve&lt;br /&gt;relevant memories.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident.read`&lt;br /&gt;</td>
+    <td>Search SRE Agent memories for the account.<br /><br />Memories are knowledge learned by the SRE Agent, including service runbooks, service profiles,<br />incident playbooks, and incident summaries. Filter by service ID, incident ID, or memory type to retrieve<br />relevant memories.<br /><br />Scoped OAuth requires: `incident.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#replace"><CopyableCode code="replace" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-memory"><code>memory</code></a></td>
     <td></td>
-    <td>Update an existing SRE Agent memory. Changes to the runbook may not update in a currently ongoing conversation, but will be available to new conversations. To modify the runbook for an in progress conversation update the runbook via the agent instead.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `sre_agent.write`&lt;br /&gt;</td>
+    <td>Update an existing SRE Agent memory. Changes to the runbook may not update in a currently ongoing conversation, but will be available to new conversations. To modify the runbook for an in progress conversation update the runbook via the agent instead.<br /><br />Scoped OAuth requires: `sre_agent.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Permanently delete an SRE Agent memory. Deleting a runbook may not delete it immediately from a currently running conversation, but will remove it from all future conversations. To modify an in progress conversation ask the agent to delete the runbook instead.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `sre_agent.write`&lt;br /&gt;</td>
+    <td>Permanently delete an SRE Agent memory. Deleting a runbook may not delete it immediately from a currently running conversation, but will remove it from all future conversations. To modify an in progress conversation ask the agent to delete the runbook instead.<br /><br />Scoped OAuth requires: `sre_agent.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -171,7 +171,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Search SRE Agent memories for the account.&lt;br /&gt;&lt;br /&gt;Memories are knowledge learned by the SRE Agent, including service runbooks, service profiles,&lt;br /&gt;incident playbooks, and incident summaries. Filter by service ID, incident ID, or memory type to retrieve&lt;br /&gt;relevant memories.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `incident.read`&lt;br /&gt;
+Search SRE Agent memories for the account.<br /><br />Memories are knowledge learned by the SRE Agent, including service runbooks, service profiles,<br />incident playbooks, and incident summaries. Filter by service ID, incident ID, or memory type to retrieve<br />relevant memories.<br /><br />Scoped OAuth requires: `incident.read`<br />
 
 ```sql
 SELECT
@@ -201,7 +201,7 @@ AND type = '{{ type }}'
 >
 <TabItem value="replace">
 
-Update an existing SRE Agent memory. Changes to the runbook may not update in a currently ongoing conversation, but will be available to new conversations. To modify the runbook for an in progress conversation update the runbook via the agent instead.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `sre_agent.write`&lt;br /&gt;
+Update an existing SRE Agent memory. Changes to the runbook may not update in a currently ongoing conversation, but will be available to new conversations. To modify the runbook for an in progress conversation update the runbook via the agent instead.<br /><br />Scoped OAuth requires: `sre_agent.write`<br />
 
 ```sql
 REPLACE pagerduty.sre_agent.memories
@@ -227,7 +227,7 @@ memory;
 >
 <TabItem value="delete">
 
-Permanently delete an SRE Agent memory. Deleting a runbook may not delete it immediately from a currently running conversation, but will remove it from all future conversations. To modify an in progress conversation ask the agent to delete the runbook instead.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `sre_agent.write`&lt;br /&gt;
+Permanently delete an SRE Agent memory. Deleting a runbook may not delete it immediately from a currently running conversation, but will remove it from all future conversations. To modify an in progress conversation ask the agent to delete the runbook instead.<br /><br />Scoped OAuth requires: `sre_agent.write`<br />
 
 ```sql
 DELETE FROM pagerduty.sre_agent.memories

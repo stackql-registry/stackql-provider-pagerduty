@@ -116,21 +116,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-since"><code>since</code></a>, <a href="#parameter-until"><code>until</code></a></td>
     <td><a href="#parameter-editable"><code>editable</code></a>, <a href="#parameter-overflow"><code>overflow</code></a></td>
-    <td>List overrides for a given time range.&lt;br /&gt;&lt;br /&gt;A Schedule determines the time periods that users are On-Call.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#schedules)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `schedules.read`&lt;br /&gt;</td>
+    <td>List overrides for a given time range.<br /><br />A Schedule determines the time periods that users are On-Call.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#schedules)<br /><br />Scoped OAuth requires: `schedules.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Create one or more overrides, each for a specific user covering a specified time range. If you create an override on top of an existing override, the last created override will have priority.&lt;br /&gt;&lt;br /&gt;A Schedule determines the time periods that users are On-Call.&lt;br /&gt;&lt;br /&gt;Note: An older implementation of this endpoint only supported creating a single ocverride per request. That functionality is still supported, but deprecated and may be removed in the future.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#schedules)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `schedules.write`&lt;br /&gt;</td>
+    <td>Create one or more overrides, each for a specific user covering a specified time range. If you create an override on top of an existing override, the last created override will have priority.<br /><br />A Schedule determines the time periods that users are On-Call.<br /><br />Note: An older implementation of this endpoint only supported creating a single ocverride per request. That functionality is still supported, but deprecated and may be removed in the future.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#schedules)<br /><br />Scoped OAuth requires: `schedules.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-override_id"><code>override_id</code></a></td>
     <td></td>
-    <td>Remove an override.&lt;br /&gt;&lt;br /&gt;You cannot remove a past override.&lt;br /&gt;&lt;br /&gt;If the override start time is before the current time, but the end time is after the current time, the override will be truncated to the current time.&lt;br /&gt;&lt;br /&gt;If the override is truncated, the status code will be 200 OK, as opposed to a 204 No Content for a successful delete.&lt;br /&gt;&lt;br /&gt;A Schedule determines the time periods that users are On-Call.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#schedules)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `schedules.write`&lt;br /&gt;</td>
+    <td>Remove an override.<br /><br />You cannot remove a past override.<br /><br />If the override start time is before the current time, but the end time is after the current time, the override will be truncated to the current time.<br /><br />If the override is truncated, the status code will be 200 OK, as opposed to a 204 No Content for a successful delete.<br /><br />A Schedule determines the time periods that users are On-Call.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#schedules)<br /><br />Scoped OAuth requires: `schedules.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -191,7 +191,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-List overrides for a given time range.&lt;br /&gt;&lt;br /&gt;A Schedule determines the time periods that users are On-Call.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#schedules)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `schedules.read`&lt;br /&gt;
+List overrides for a given time range.<br /><br />A Schedule determines the time periods that users are On-Call.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#schedules)<br /><br />Scoped OAuth requires: `schedules.read`<br />
 
 ```sql
 SELECT
@@ -226,7 +226,7 @@ AND overflow = '{{ overflow }}'
 >
 <TabItem value="create">
 
-Create one or more overrides, each for a specific user covering a specified time range. If you create an override on top of an existing override, the last created override will have priority.&lt;br /&gt;&lt;br /&gt;A Schedule determines the time periods that users are On-Call.&lt;br /&gt;&lt;br /&gt;Note: An older implementation of this endpoint only supported creating a single ocverride per request. That functionality is still supported, but deprecated and may be removed in the future.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#schedules)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `schedules.write`&lt;br /&gt;
+Create one or more overrides, each for a specific user covering a specified time range. If you create an override on top of an existing override, the last created override will have priority.<br /><br />A Schedule determines the time periods that users are On-Call.<br /><br />Note: An older implementation of this endpoint only supported creating a single ocverride per request. That functionality is still supported, but deprecated and may be removed in the future.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#schedules)<br /><br />Scoped OAuth requires: `schedules.write`<br />
 
 ```sql
 INSERT INTO pagerduty.schedules.overrides (
@@ -282,7 +282,7 @@ status
 >
 <TabItem value="delete">
 
-Remove an override.&lt;br /&gt;&lt;br /&gt;You cannot remove a past override.&lt;br /&gt;&lt;br /&gt;If the override start time is before the current time, but the end time is after the current time, the override will be truncated to the current time.&lt;br /&gt;&lt;br /&gt;If the override is truncated, the status code will be 200 OK, as opposed to a 204 No Content for a successful delete.&lt;br /&gt;&lt;br /&gt;A Schedule determines the time periods that users are On-Call.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#schedules)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `schedules.write`&lt;br /&gt;
+Remove an override.<br /><br />You cannot remove a past override.<br /><br />If the override start time is before the current time, but the end time is after the current time, the override will be truncated to the current time.<br /><br />If the override is truncated, the status code will be 200 OK, as opposed to a 204 No Content for a successful delete.<br /><br />A Schedule determines the time periods that users are On-Call.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#schedules)<br /><br />Scoped OAuth requires: `schedules.write`<br />
 
 ```sql
 DELETE FROM pagerduty.schedules.overrides

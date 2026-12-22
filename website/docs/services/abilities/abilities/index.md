@@ -76,14 +76,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>List all of your account's abilities, by name.&lt;br /&gt;&lt;br /&gt;"Abilities" describes your account's capabilities by feature name. For example `"teams"`.&lt;br /&gt;&lt;br /&gt;An ability may be available to your account based on things like your pricing plan or account state.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#abilities)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `abilities.read`&lt;br /&gt;</td>
+    <td>List all of your account's abilities, by name.<br /><br />"Abilities" describes your account's capabilities by feature name. For example `"teams"`.<br /><br />An ability may be available to your account based on things like your pricing plan or account state.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#abilities)<br /><br />Scoped OAuth requires: `abilities.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#check"><CopyableCode code="check" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Test whether your account has a given ability.&lt;br /&gt;&lt;br /&gt;"Abilities" describes your account's capabilities by feature name. For example `"teams"`.&lt;br /&gt;&lt;br /&gt;An ability may be available to your account based on things like your pricing plan or account state.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#abilities)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `abilities.read`&lt;br /&gt;</td>
+    <td>Test whether your account has a given ability.<br /><br />"Abilities" describes your account's capabilities by feature name. For example `"teams"`.<br /><br />An ability may be available to your account based on things like your pricing plan or account state.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#abilities)<br /><br />Scoped OAuth requires: `abilities.read`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -119,7 +119,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-List all of your account's abilities, by name.&lt;br /&gt;&lt;br /&gt;"Abilities" describes your account's capabilities by feature name. For example `"teams"`.&lt;br /&gt;&lt;br /&gt;An ability may be available to your account based on things like your pricing plan or account state.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#abilities)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `abilities.read`&lt;br /&gt;
+List all of your account's abilities, by name.<br /><br />"Abilities" describes your account's capabilities by feature name. For example `"teams"`.<br /><br />An ability may be available to your account based on things like your pricing plan or account state.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#abilities)<br /><br />Scoped OAuth requires: `abilities.read`<br />
 
 ```sql
 SELECT
@@ -141,7 +141,7 @@ FROM pagerduty.abilities.abilities
 >
 <TabItem value="check">
 
-Test whether your account has a given ability.&lt;br /&gt;&lt;br /&gt;"Abilities" describes your account's capabilities by feature name. For example `"teams"`.&lt;br /&gt;&lt;br /&gt;An ability may be available to your account based on things like your pricing plan or account state.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#abilities)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `abilities.read`&lt;br /&gt;
+Test whether your account has a given ability.<br /><br />"Abilities" describes your account's capabilities by feature name. For example `"teams"`.<br /><br />An ability may be available to your account based on things like your pricing plan or account state.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#abilities)<br /><br />Scoped OAuth requires: `abilities.read`<br />
 
 ```sql
 EXEC pagerduty.abilities.abilities.check 

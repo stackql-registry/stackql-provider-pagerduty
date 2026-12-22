@@ -84,21 +84,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td></td>
-    <td>Retrieves the priority threshold information for an account.  Currently, there is a `global_threshold` that can be set for the account.  Incidents that have a priority meeting or exceeding this threshold will be considered impacting on any Business Service that depends on the Service to which the Incident belongs.&lt;br /&gt;Scoped OAuth requires: `services.read`&lt;br /&gt;</td>
+    <td>Retrieves the priority threshold information for an account.  Currently, there is a `global_threshold` that can be set for the account.  Incidents that have a priority meeting or exceeding this threshold will be considered impacting on any Business Service that depends on the Service to which the Incident belongs.<br />Scoped OAuth requires: `services.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#replace"><CopyableCode code="replace" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-global_threshold"><code>global_threshold</code></a></td>
     <td></td>
-    <td>Set the Account-level priority threshold for Business Service.&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;</td>
+    <td>Set the Account-level priority threshold for Business Service.<br />Scoped OAuth requires: `services.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td></td>
     <td></td>
-    <td>Clears the Priority Threshold for the account.  If the priority threshold is cleared, any Incident with a Priority set will be able to impact Business Services.&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;</td>
+    <td>Clears the Priority Threshold for the account.  If the priority threshold is cleared, any Incident with a Priority set will be able to impact Business Services.<br />Scoped OAuth requires: `services.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -129,7 +129,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Retrieves the priority threshold information for an account.  Currently, there is a `global_threshold` that can be set for the account.  Incidents that have a priority meeting or exceeding this threshold will be considered impacting on any Business Service that depends on the Service to which the Incident belongs.&lt;br /&gt;Scoped OAuth requires: `services.read`&lt;br /&gt;
+Retrieves the priority threshold information for an account.  Currently, there is a `global_threshold` that can be set for the account.  Incidents that have a priority meeting or exceeding this threshold will be considered impacting on any Business Service that depends on the Service to which the Incident belongs.<br />Scoped OAuth requires: `services.read`<br />
 
 ```sql
 SELECT
@@ -152,7 +152,7 @@ FROM pagerduty.business_services.priority_thresholds
 >
 <TabItem value="replace">
 
-Set the Account-level priority threshold for Business Service.&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;
+Set the Account-level priority threshold for Business Service.<br />Scoped OAuth requires: `services.write`<br />
 
 ```sql
 REPLACE pagerduty.business_services.priority_thresholds
@@ -177,7 +177,7 @@ global_threshold;
 >
 <TabItem value="delete">
 
-Clears the Priority Threshold for the account.  If the priority threshold is cleared, any Incident with a Priority set will be able to impact Business Services.&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;
+Clears the Priority Threshold for the account.  If the priority threshold is cleared, any Incident with a Priority set will be able to impact Business Services.<br />Scoped OAuth requires: `services.write`<br />
 
 ```sql
 DELETE FROM pagerduty.business_services.priority_thresholds

@@ -99,7 +99,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td><a href="#parameter-additional_fields[]"><code>additional_fields[]</code></a></td>
-    <td>Get impacted Business Services for a Status Dashboard by `id`&lt;br /&gt;&lt;br /&gt;This endpoint does not return an exhaustive list of Business Services but rather provides access to the most impacted on the specified Status Dashboard up to the limit of 200.&lt;br /&gt;&lt;br /&gt;The returned Business Services are sorted first by Impact, secondarily by most recently impacted, and finally by name.&lt;br /&gt;&lt;br /&gt;To get Impact information about a specific Business Service on the Status Dashboard that does not appear in the Impact-sorted response, use the `ids&#91;&#93;` parameter on the `/business_services/impacts` endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_dashboards.read`&lt;br /&gt;</td>
+    <td>Get impacted Business Services for a Status Dashboard by `id`<br /><br />This endpoint does not return an exhaustive list of Business Services but rather provides access to the most impacted on the specified Status Dashboard up to the limit of 200.<br /><br />The returned Business Services are sorted first by Impact, secondarily by most recently impacted, and finally by name.<br /><br />To get Impact information about a specific Business Service on the Status Dashboard that does not appear in the Impact-sorted response, use the `ids&#91;&#93;` parameter on the `/business_services/impacts` endpoint.<br /><br />Scoped OAuth requires: `status_dashboards.read`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -140,7 +140,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-Get impacted Business Services for a Status Dashboard by `id`&lt;br /&gt;&lt;br /&gt;This endpoint does not return an exhaustive list of Business Services but rather provides access to the most impacted on the specified Status Dashboard up to the limit of 200.&lt;br /&gt;&lt;br /&gt;The returned Business Services are sorted first by Impact, secondarily by most recently impacted, and finally by name.&lt;br /&gt;&lt;br /&gt;To get Impact information about a specific Business Service on the Status Dashboard that does not appear in the Impact-sorted response, use the `ids&#91;&#93;` parameter on the `/business_services/impacts` endpoint.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_dashboards.read`&lt;br /&gt;
+Get impacted Business Services for a Status Dashboard by `id`<br /><br />This endpoint does not return an exhaustive list of Business Services but rather provides access to the most impacted on the specified Status Dashboard up to the limit of 200.<br /><br />The returned Business Services are sorted first by Impact, secondarily by most recently impacted, and finally by name.<br /><br />To get Impact information about a specific Business Service on the Status Dashboard that does not appear in the Impact-sorted response, use the `ids&#91;&#93;` parameter on the `/business_services/impacts` endpoint.<br /><br />Scoped OAuth requires: `status_dashboards.read`<br />
 
 ```sql
 SELECT

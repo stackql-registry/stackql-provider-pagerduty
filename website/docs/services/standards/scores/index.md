@@ -129,14 +129,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-resource_type"><code>resource_type</code></a></td>
     <td></td>
-    <td>List standards applied to a specific resource&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `standards.read`&lt;br /&gt;</td>
+    <td>List standards applied to a specific resource<br /><br />Scoped OAuth requires: `standards.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-ids"><code>ids</code></a>, <a href="#parameter-resource_type"><code>resource_type</code></a></td>
     <td></td>
-    <td>List standards applied to a set of resources&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `standards.read`&lt;br /&gt;</td>
+    <td>List standards applied to a set of resources<br /><br />Scoped OAuth requires: `standards.read`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -183,7 +183,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-List standards applied to a specific resource&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `standards.read`&lt;br /&gt;
+List standards applied to a specific resource<br /><br />Scoped OAuth requires: `standards.read`<br />
 
 ```sql
 SELECT
@@ -199,7 +199,7 @@ AND resource_type = '{{ resource_type }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List standards applied to a set of resources&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `standards.read`&lt;br /&gt;
+List standards applied to a set of resources<br /><br />Scoped OAuth requires: `standards.read`<br />
 
 ```sql
 SELECT

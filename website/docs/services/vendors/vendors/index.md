@@ -203,14 +203,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Get details about one specific vendor.&lt;br /&gt;&lt;br /&gt;A PagerDuty Vendor represents a specific type of integration. AWS Cloudwatch, Splunk, Datadog are all examples of vendors&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#vendors)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `vendors.read`&lt;br /&gt;</td>
+    <td>Get details about one specific vendor.<br /><br />A PagerDuty Vendor represents a specific type of integration. AWS Cloudwatch, Splunk, Datadog are all examples of vendors<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#vendors)<br /><br />Scoped OAuth requires: `vendors.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a>, <a href="#parameter-total"><code>total</code></a></td>
-    <td>List all vendors.&lt;br /&gt;&lt;br /&gt;A PagerDuty Vendor represents a specific type of integration. AWS Cloudwatch, Splunk, Datadog are all examples of vendors&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#vendors)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `vendors.read`&lt;br /&gt;</td>
+    <td>List all vendors.<br /><br />A PagerDuty Vendor represents a specific type of integration. AWS Cloudwatch, Splunk, Datadog are all examples of vendors<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#vendors)<br /><br />Scoped OAuth requires: `vendors.read`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -262,7 +262,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get details about one specific vendor.&lt;br /&gt;&lt;br /&gt;A PagerDuty Vendor represents a specific type of integration. AWS Cloudwatch, Splunk, Datadog are all examples of vendors&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#vendors)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `vendors.read`&lt;br /&gt;
+Get details about one specific vendor.<br /><br />A PagerDuty Vendor represents a specific type of integration. AWS Cloudwatch, Splunk, Datadog are all examples of vendors<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#vendors)<br /><br />Scoped OAuth requires: `vendors.read`<br />
 
 ```sql
 SELECT
@@ -284,7 +284,7 @@ WHERE id = '{{ id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List all vendors.&lt;br /&gt;&lt;br /&gt;A PagerDuty Vendor represents a specific type of integration. AWS Cloudwatch, Splunk, Datadog are all examples of vendors&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#vendors)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `vendors.read`&lt;br /&gt;
+List all vendors.<br /><br />A PagerDuty Vendor represents a specific type of integration. AWS Cloudwatch, Splunk, Datadog are all examples of vendors<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#vendors)<br /><br />Scoped OAuth requires: `vendors.read`<br />
 
 ```sql
 SELECT

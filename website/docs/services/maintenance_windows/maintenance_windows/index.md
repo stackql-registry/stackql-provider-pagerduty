@@ -213,35 +213,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td><a href="#parameter-include[]"><code>include[]</code></a></td>
-    <td>Get an existing maintenance window.&lt;br /&gt;&lt;br /&gt;A Maintenance Window is used to temporarily disable one or more Services for a set period of time.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#maintenance-windows)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.read`&lt;br /&gt;</td>
+    <td>Get an existing maintenance window.<br /><br />A Maintenance Window is used to temporarily disable one or more Services for a set period of time.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#maintenance-windows)<br /><br />Scoped OAuth requires: `services.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-query"><code>query</code></a>, <a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a>, <a href="#parameter-total"><code>total</code></a>, <a href="#parameter-team_ids[]"><code>team_ids[]</code></a>, <a href="#parameter-service_ids[]"><code>service_ids[]</code></a>, <a href="#parameter-include[]"><code>include[]</code></a>, <a href="#parameter-filter"><code>filter</code></a></td>
-    <td>List existing maintenance windows, optionally filtered by service and/or team, or whether they are from the past, present or future.&lt;br /&gt;&lt;br /&gt;A Maintenance Window is used to temporarily disable one or more Services for a set period of time.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#maintenance-windows)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.read`&lt;br /&gt;</td>
+    <td>List existing maintenance windows, optionally filtered by service and/or team, or whether they are from the past, present or future.<br /><br />A Maintenance Window is used to temporarily disable one or more Services for a set period of time.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#maintenance-windows)<br /><br />Scoped OAuth requires: `services.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-maintenance_window"><code>maintenance_window</code></a></td>
     <td><a href="#parameter-From"><code>From</code></a></td>
-    <td>Create a new maintenance window for the specified services. No new incidents will be created for a service that is in maintenance.&lt;br /&gt;&lt;br /&gt;A Maintenance Window is used to temporarily disable one or more Services for a set period of time.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#maintenance-windows)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;</td>
+    <td>Create a new maintenance window for the specified services. No new incidents will be created for a service that is in maintenance.<br /><br />A Maintenance Window is used to temporarily disable one or more Services for a set period of time.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#maintenance-windows)<br /><br />Scoped OAuth requires: `services.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#replace"><CopyableCode code="replace" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-maintenance_window"><code>maintenance_window</code></a></td>
     <td></td>
-    <td>Update an existing maintenance window.&lt;br /&gt;&lt;br /&gt;A Maintenance Window is used to temporarily disable one or more Services for a set period of time.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#maintenance-windows)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;</td>
+    <td>Update an existing maintenance window.<br /><br />A Maintenance Window is used to temporarily disable one or more Services for a set period of time.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#maintenance-windows)<br /><br />Scoped OAuth requires: `services.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Delete an existing maintenance window if it's in the future, or end it if it's currently on-going. If the maintenance window has already ended it cannot be deleted.&lt;br /&gt;&lt;br /&gt;A Maintenance Window is used to temporarily disable one or more Services for a set period of time.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#maintenance-windows)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;</td>
+    <td>Delete an existing maintenance window if it's in the future, or end it if it's currently on-going. If the maintenance window has already ended it cannot be deleted.<br /><br />A Maintenance Window is used to temporarily disable one or more Services for a set period of time.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#maintenance-windows)<br /><br />Scoped OAuth requires: `services.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -323,7 +323,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get an existing maintenance window.&lt;br /&gt;&lt;br /&gt;A Maintenance Window is used to temporarily disable one or more Services for a set period of time.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#maintenance-windows)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.read`&lt;br /&gt;
+Get an existing maintenance window.<br /><br />A Maintenance Window is used to temporarily disable one or more Services for a set period of time.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#maintenance-windows)<br /><br />Scoped OAuth requires: `services.read`<br />
 
 ```sql
 SELECT
@@ -347,7 +347,7 @@ AND include[] = '{{ include[] }}'
 </TabItem>
 <TabItem value="list">
 
-List existing maintenance windows, optionally filtered by service and/or team, or whether they are from the past, present or future.&lt;br /&gt;&lt;br /&gt;A Maintenance Window is used to temporarily disable one or more Services for a set period of time.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#maintenance-windows)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.read`&lt;br /&gt;
+List existing maintenance windows, optionally filtered by service and/or team, or whether they are from the past, present or future.<br /><br />A Maintenance Window is used to temporarily disable one or more Services for a set period of time.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#maintenance-windows)<br /><br />Scoped OAuth requires: `services.read`<br />
 
 ```sql
 SELECT
@@ -389,7 +389,7 @@ AND filter = '{{ filter }}'
 >
 <TabItem value="create">
 
-Create a new maintenance window for the specified services. No new incidents will be created for a service that is in maintenance.&lt;br /&gt;&lt;br /&gt;A Maintenance Window is used to temporarily disable one or more Services for a set period of time.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#maintenance-windows)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;
+Create a new maintenance window for the specified services. No new incidents will be created for a service that is in maintenance.<br /><br />A Maintenance Window is used to temporarily disable one or more Services for a set period of time.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#maintenance-windows)<br /><br />Scoped OAuth requires: `services.write`<br />
 
 ```sql
 INSERT INTO pagerduty.maintenance_windows.maintenance_windows (
@@ -458,7 +458,7 @@ maintenance_window
 >
 <TabItem value="replace">
 
-Update an existing maintenance window.&lt;br /&gt;&lt;br /&gt;A Maintenance Window is used to temporarily disable one or more Services for a set period of time.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#maintenance-windows)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;
+Update an existing maintenance window.<br /><br />A Maintenance Window is used to temporarily disable one or more Services for a set period of time.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#maintenance-windows)<br /><br />Scoped OAuth requires: `services.write`<br />
 
 ```sql
 REPLACE pagerduty.maintenance_windows.maintenance_windows
@@ -484,7 +484,7 @@ maintenance_window;
 >
 <TabItem value="delete">
 
-Delete an existing maintenance window if it's in the future, or end it if it's currently on-going. If the maintenance window has already ended it cannot be deleted.&lt;br /&gt;&lt;br /&gt;A Maintenance Window is used to temporarily disable one or more Services for a set period of time.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#maintenance-windows)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `services.write`&lt;br /&gt;
+Delete an existing maintenance window if it's in the future, or end it if it's currently on-going. If the maintenance window has already ended it cannot be deleted.<br /><br />A Maintenance Window is used to temporarily disable one or more Services for a set period of time.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#maintenance-windows)<br /><br />Scoped OAuth requires: `services.write`<br />
 
 ```sql
 DELETE FROM pagerduty.maintenance_windows.maintenance_windows

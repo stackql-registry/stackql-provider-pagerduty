@@ -109,21 +109,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-post_id"><code>post_id</code></a></td>
     <td></td>
-    <td>Get a Postmortem for a Post by Post ID.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_pages.read`&lt;br /&gt;</td>
+    <td>Get a Postmortem for a Post by Post ID.<br /><br />Scoped OAuth requires: `status_pages.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#replace"><CopyableCode code="replace" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-post_id"><code>post_id</code></a>, <a href="#parameter-postmortem"><code>postmortem</code></a></td>
     <td></td>
-    <td>Create or Update a Postmortem for a Post by Post ID.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_pages.write`&lt;br /&gt;</td>
+    <td>Create or Update a Postmortem for a Post by Post ID.<br /><br />Scoped OAuth requires: `status_pages.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a>, <a href="#parameter-post_id"><code>post_id</code></a></td>
     <td></td>
-    <td>Delete a Postmortem for a Post by Post ID.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_pages.write`&lt;br /&gt;</td>
+    <td>Delete a Postmortem for a Post by Post ID.<br /><br />Scoped OAuth requires: `status_pages.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -164,7 +164,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get a Postmortem for a Post by Post ID.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_pages.read`&lt;br /&gt;
+Get a Postmortem for a Post by Post ID.<br /><br />Scoped OAuth requires: `status_pages.read`<br />
 
 ```sql
 SELECT
@@ -194,7 +194,7 @@ AND post_id = '{{ post_id }}' -- required
 >
 <TabItem value="replace">
 
-Create or Update a Postmortem for a Post by Post ID.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_pages.write`&lt;br /&gt;
+Create or Update a Postmortem for a Post by Post ID.<br /><br />Scoped OAuth requires: `status_pages.write`<br />
 
 ```sql
 REPLACE pagerduty.status_pages.postmortems
@@ -221,7 +221,7 @@ postmortem;
 >
 <TabItem value="delete">
 
-Delete a Postmortem for a Post by Post ID.&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `status_pages.write`&lt;br /&gt;
+Delete a Postmortem for a Post by Post ID.<br /><br />Scoped OAuth requires: `status_pages.write`<br />
 
 ```sql
 DELETE FROM pagerduty.status_pages.postmortems

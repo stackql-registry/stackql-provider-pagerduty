@@ -153,28 +153,28 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Get details about an existing Tag.&lt;br /&gt;&lt;br /&gt;A Tag is applied to Escalation Policies, Teams or Users and can be used to filter them.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#tags)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `tags.read`&lt;br /&gt;</td>
+    <td>Get details about an existing Tag.<br /><br />A Tag is applied to Escalation Policies, Teams or Users and can be used to filter them.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#tags)<br /><br />Scoped OAuth requires: `tags.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-limit"><code>limit</code></a>, <a href="#parameter-offset"><code>offset</code></a>, <a href="#parameter-total"><code>total</code></a>, <a href="#parameter-query"><code>query</code></a></td>
-    <td>List all of your account's tags.&lt;br /&gt;&lt;br /&gt;A Tag is applied to Escalation Policies, Teams or Users and can be used to filter them.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#tags)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `tags.read`&lt;br /&gt;</td>
+    <td>List all of your account's tags.<br /><br />A Tag is applied to Escalation Policies, Teams or Users and can be used to filter them.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#tags)<br /><br />Scoped OAuth requires: `tags.read`<br /></td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-tag"><code>tag</code></a></td>
     <td></td>
-    <td>Create a Tag.&lt;br /&gt;&lt;br /&gt;A Tag is applied to Escalation Policies, Teams or Users and can be used to filter them.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#tags)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `tags.write`&lt;br /&gt;</td>
+    <td>Create a Tag.<br /><br />A Tag is applied to Escalation Policies, Teams or Users and can be used to filter them.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#tags)<br /><br />Scoped OAuth requires: `tags.write`<br /></td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-id"><code>id</code></a></td>
     <td></td>
-    <td>Remove an existing Tag.&lt;br /&gt;&lt;br /&gt;A Tag is applied to Escalation Policies, Teams or Users and can be used to filter them.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#tags)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `tags.write`&lt;br /&gt;</td>
+    <td>Remove an existing Tag.<br /><br />A Tag is applied to Escalation Policies, Teams or Users and can be used to filter them.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#tags)<br /><br />Scoped OAuth requires: `tags.write`<br /></td>
 </tr>
 </tbody>
 </table>
@@ -231,7 +231,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-Get details about an existing Tag.&lt;br /&gt;&lt;br /&gt;A Tag is applied to Escalation Policies, Teams or Users and can be used to filter them.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#tags)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `tags.read`&lt;br /&gt;
+Get details about an existing Tag.<br /><br />A Tag is applied to Escalation Policies, Teams or Users and can be used to filter them.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#tags)<br /><br />Scoped OAuth requires: `tags.read`<br />
 
 ```sql
 SELECT
@@ -248,7 +248,7 @@ WHERE id = '{{ id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-List all of your account's tags.&lt;br /&gt;&lt;br /&gt;A Tag is applied to Escalation Policies, Teams or Users and can be used to filter them.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#tags)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `tags.read`&lt;br /&gt;
+List all of your account's tags.<br /><br />A Tag is applied to Escalation Policies, Teams or Users and can be used to filter them.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#tags)<br /><br />Scoped OAuth requires: `tags.read`<br />
 
 ```sql
 SELECT
@@ -280,7 +280,7 @@ AND query = '{{ query }}'
 >
 <TabItem value="create">
 
-Create a Tag.&lt;br /&gt;&lt;br /&gt;A Tag is applied to Escalation Policies, Teams or Users and can be used to filter them.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#tags)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `tags.write`&lt;br /&gt;
+Create a Tag.<br /><br />A Tag is applied to Escalation Policies, Teams or Users and can be used to filter them.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#tags)<br /><br />Scoped OAuth requires: `tags.write`<br />
 
 ```sql
 INSERT INTO pagerduty.tags.tags (
@@ -322,7 +322,7 @@ tag
 >
 <TabItem value="delete">
 
-Remove an existing Tag.&lt;br /&gt;&lt;br /&gt;A Tag is applied to Escalation Policies, Teams or Users and can be used to filter them.&lt;br /&gt;&lt;br /&gt;For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#tags)&lt;br /&gt;&lt;br /&gt;Scoped OAuth requires: `tags.write`&lt;br /&gt;
+Remove an existing Tag.<br /><br />A Tag is applied to Escalation Policies, Teams or Users and can be used to filter them.<br /><br />For more information see the &#91;API Concepts Document&#93;(https:​//developer.pagerduty.com/api-reference/a47605517c19a-api-concepts#tags)<br /><br />Scoped OAuth requires: `tags.write`<br />
 
 ```sql
 DELETE FROM pagerduty.tags.tags
